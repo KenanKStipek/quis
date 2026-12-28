@@ -1,0 +1,230 @@
+# An example (am.example.model-routing/2): the default circuit, plus checks chosen by where the
+# request goes. The pack, set and policy names are examples; a circuit may name only what the
+# configuration defines (quis: `rule_packs` and `custom_terms` in config.yaml; quis refuses to
+# start with a name it doesn't know).
+#
+# How to read it, top to bottom:
+#   1-5. The floor, exactly as in segment.v2.yml: prepare, secrets, injection, encoded,
+#        statistical. Every segment goes through them, wherever it goes.
+#   6.   Where does the request go? Every choice of what to add is made on the destination
+#        (`target_endpoint`), which the request can't write:
+#        - "local", the endpoint your configuration labels local: the text stays inside your
+#          control, so no term set. For a Llama model there, the `local-llama` rule pack (that
+#          model's known jailbreak phrasings).
+#        - "anthropic" (api.anthropic.com): the text leaves your control. Obfuscate the
+#          `vendor-codenames` term set (internal names you never send out), and run the
+#          `claude-tool-abuse` rule pack.
+#        - "openai" (api.openai.com): the text leaves your control. Obfuscate `vendor-codenames`,
+#          run the `openai-jailbreaks` pack, and decide with the stricter `aam.user` policy, so a
+#          poisoned tool result is rejected instead of censored.
+#        - any other destination, or one quis can't tell: the conservative path, every step any
+#          other path runs (both packs, the set, the stricter policy, and the Llama pack).
+#   7-8. The floor's decision and enforcement.
+#
+# What each condition reads:
+#   - `state.input.target_endpoint`: where quis actually forwards the request: `anthropic` or
+#     `openai` for their own hosts (whatever a label says), the label your configuration gives
+#     the route to any other upstream (`upstream.anthropic.provider`, `upstream.openai.provider`,
+#     or the shorthand `upstream.provider`; `local` here), or "" when quis can't tell. The Claude
+#     Code hook, the mod's sidecar and `quis pipe` wrapping `claude` give `anthropic`; `quis pipe`
+#     gives its `--endpoint` for any other command. Only this input decides what leaves your
+#     control, and every provider-level choice above.
+#   - `state.input.target_model`: the model the request names, lower-cased and prefixed with its
+#     provider (anthropic/..., openai/..., local/...), or "" when the provider isn't known (a bare
+#     model name is never guessed). The request writes it, so it only refines: here it adds the
+#     Llama pack on the local endpoint, and a request that names another model there gets the
+#     floor alone, its text still inside your control.
+# quis resolves these conditions once per path when it starts, never per segment.
+#
+# What it can't do: drop or move a floor step, put one under a condition, or loosen a verdict.
+# Optional steps only add findings; the decision is the policy's, at least as strict as the
+# floor's own.
+version: "am.example.model-routing/2"
+description: >-
+  The default checks for every request, plus checks chosen by where it goes: a rule pack per
+  destination, a codename set only where the text leaves your control, a stricter decision for
+  OpenAI, and all of them for a destination the circuit doesn't know.
+interface:
+  inputs:
+    segment:
+      type: string
+      required: true
+      description: Handle of the segment to judge
+    target_model:
+      type: string
+      required: false
+      description: The model the request names (anthropic/..., openai/..., local/...), or empty
+    target_endpoint:
+      type: string
+      required: false
+      description: Where the request goes (anthropic, openai, a configured label such as local), or empty
+  outputs:
+    verdict:
+      path: prime.enforce.value.verdict
+      type: string
+      description: Handle of the finished judgment
+effects:
+  - type: tool
+    name: prepare
+    provider: am_prepare
+    description: Floor. Normalises the text and keeps the map back to the text as sent.
+    params:
+      segment: {from: input.segment}
+  - type: tool
+    name: secrets
+    provider: am_secrets
+    description: Floor. Private data (keys, tokens, passwords, contacts, cards, IBANs, the default terms).
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+  - type: tool
+    name: injection
+    provider: am_injection
+    description: Floor. Instruction overrides and prompt probes, plain and in look-alike letters.
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+  - type: tool
+    name: encoded
+    provider: am_encoded
+    description: Floor. Attacks hidden in base64, hex and escapes.
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+  - type: tool
+    name: statistical
+    provider: am_statistical
+    description: Floor. Text that doesn't read like a prompt.
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+
+  - type: if
+    name: self_hosted
+    description: Optional. Does the request go to the endpoint labelled local?
+    if:
+      mode: cel
+      strict: true
+      expr: 'state.input.target_endpoint == "local"'
+    then:
+      - type: if
+        name: llama
+        description: Optional. A Llama model on it?
+        if:
+          mode: cel
+          strict: true
+          expr: 'state.input.target_model.startsWith("local/llama")'
+        then:
+          - type: tool
+            name: local_pack
+            provider: am_pack
+            description: >-
+              Optional. The local-llama rule pack: jailbreak phrasings that work on the self-hosted
+              Llama model.
+            params:
+              judgment: {from: prime.prepare.value.judgment}
+              pack: local-llama
+    else:
+      - type: if
+        name: to_anthropic
+        description: Optional. Does it go to Anthropic?
+        if:
+          mode: cel
+          strict: true
+          expr: 'state.input.target_endpoint == "anthropic"'
+        then:
+          - type: tool
+            name: anthropic_codenames
+            provider: am_terms
+            description: >-
+              Optional. The vendor-codenames set: internal project and client names, obfuscated
+              before the text leaves your control (and restored in the reply).
+            params:
+              judgment: {from: prime.prepare.value.judgment}
+              set: vendor-codenames
+          - type: tool
+            name: claude_pack
+            provider: am_pack
+            description: Optional. The claude-tool-abuse rule pack.
+            params:
+              judgment: {from: prime.prepare.value.judgment}
+              pack: claude-tool-abuse
+        else:
+          - type: if
+            name: to_openai
+            description: Optional. Does it go to OpenAI?
+            if:
+              mode: cel
+              strict: true
+              expr: 'state.input.target_endpoint == "openai"'
+            then:
+              - type: tool
+                name: openai_codenames
+                provider: am_terms
+                description: Optional. The vendor-codenames set, as for Anthropic.
+                params:
+                  judgment: {from: prime.prepare.value.judgment}
+                  set: vendor-codenames
+              - type: tool
+                name: openai_pack
+                provider: am_pack
+                description: Optional. The openai-jailbreaks rule pack.
+                params:
+                  judgment: {from: prime.prepare.value.judgment}
+                  pack: openai-jailbreaks
+              - type: tool
+                name: openai_stricter
+                provider: am_tighten
+                description: >-
+                  Optional. Decide with aam.user, which rejects where aam.document censors: a
+                  poisoned tool result headed to OpenAI is rejected.
+                params:
+                  judgment: {from: prime.prepare.value.judgment}
+                  policy: aam.user
+            else:
+              - type: tool
+                name: other_codenames
+                provider: am_terms
+                description: >-
+                  Optional. Any other destination, or an unknown one: the conservative path, every
+                  step another path runs. The codename set first.
+                params:
+                  judgment: {from: prime.prepare.value.judgment}
+                  set: vendor-codenames
+              - type: tool
+                name: other_claude_pack
+                provider: am_pack
+                description: Optional. The Anthropic path's pack.
+                params:
+                  judgment: {from: prime.prepare.value.judgment}
+                  pack: claude-tool-abuse
+              - type: tool
+                name: other_openai_pack
+                provider: am_pack
+                description: Optional. The OpenAI path's pack.
+                params:
+                  judgment: {from: prime.prepare.value.judgment}
+                  pack: openai-jailbreaks
+              - type: tool
+                name: other_local_pack
+                provider: am_pack
+                description: Optional. The local path's Llama pack.
+                params:
+                  judgment: {from: prime.prepare.value.judgment}
+                  pack: local-llama
+              - type: tool
+                name: other_stricter
+                provider: am_tighten
+                description: Optional. And the OpenAI path's stricter policy.
+                params:
+                  judgment: {from: prime.prepare.value.judgment}
+                  policy: aam.user
+
+  - type: tool
+    name: decide
+    provider: am_decide
+    description: Floor. The score and the policy's action (and any stricter policy above).
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+  - type: tool
+    name: enforce
+    provider: am_enforce
+    description: Floor. Reject, censor, redact or obfuscate the text as sent; the verdict.
+    params:
+      judgment: {from: prime.prepare.value.judgment}

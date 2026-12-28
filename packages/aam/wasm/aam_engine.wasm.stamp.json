@@ -1,0 +1,7 @@
+{
+  "inputs": "974601c1a062045ffc25d359f1adcd5ce7313dc35da1703e0d097050df3bdcba",
+  "wasm": "55e1832a63f90bee0b3d07155d50dd64476bea8710705db4dc884a1ed56e3dbf",
+  "toolchain": "1.94.0",
+  "image": "rust:1.94.0-slim-trixie@sha256:f7bf1c266d9e48c8d724733fd97ba60464c44b743eb4f46f935577d3242d81d0",
+  "platform": "linux/arm64"
+}

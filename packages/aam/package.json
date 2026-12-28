@@ -1,0 +1,67 @@
+{
+  "name": "@archangelmichael/aam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AAM — judge prompts locally (gate-core compiled to WebAssembly), keep session-stable placeholders, restore them in replies.",
+  "keywords": [
+    "ai",
+    "llm",
+    "prompt-injection",
+    "redaction",
+    "privacy",
+    "webassembly"
+  ],
+  "homepage": "https://archangelmichael.app",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts",
+    "./engine.wasm": "./wasm/aam_engine.wasm",
+    "./testing": "./src/testing.ts",
+    "./testing/node": "./src/testing-node.ts"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "wasm/aam_engine.wasm",
+    "wasm/aam_engine.wasm.stamp.json",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "build:wasm": "sh scripts/build-wasm.sh",
+    "verify:wasm": "sh scripts/verify-wasm.sh",
+    "test": "vitest run --root ../.. packages/aam/",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:node22",
+    "@typescript/typescript6": "6.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./node": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      },
+      "./engine.wasm": "./wasm/aam_engine.wasm",
+      "./package.json": "./package.json"
+    }
+  }
+}

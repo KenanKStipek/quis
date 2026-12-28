@@ -1,0 +1,59 @@
+{
+  "name": "@archangelmichael/aam-pi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AAM extension for pi — judge every prompt before it leaves the machine, restore placeholders in replies.",
+  "keywords": [
+    "pi-package",
+    "ai",
+    "llm",
+    "prompt-injection",
+    "redaction",
+    "privacy"
+  ],
+  "homepage": "https://archangelmichael.app",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "pi": {
+    "extensions": [
+      "./dist/extension.js"
+    ]
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run --root ../.. packages/aam-pi/",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "peerDependencies": {
+    "@archangelmichael/aam": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@archangelmichael/aam": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@archangelmichael/aam": "workspace:*",
+    "@types/node": "catalog:node22"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  }
+}

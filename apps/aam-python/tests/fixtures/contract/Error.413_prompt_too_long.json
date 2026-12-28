@@ -1,0 +1,4 @@
+{
+  "code": "prompt_too_long",
+  "error": "prompt exceeds GATE_MAX_PROMPT_CHARS limit (10 chars)"
+}

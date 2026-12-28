@@ -1,0 +1,33 @@
+Tools on this computer, and what setup does:
+
+ 1 [x] Claude Code         Tests it.
+ 2 [x] Claude Code (work)  Tests it.
+ 3 [x] Codex               Tests it.
+ 4 [x] pi                  Tests it. Your own pi in ~/.config/shell/interactive.zsh loads quis's extension itself. Where it doesn't, quis isn't there.
+ 5 [x] Quis app            Takes the place of the older Quis app in the menu bar.
+ 6 [ ] Open at login       Opens the app when you log in.
+
+The copies that your editors bring (Claude Code in Zed, Codex in Zed, Codex in Cursor) aren't tested. quis status says how they stand.
+
+quis is off for Claude Code in these folders (quis folder on <folder> turns it on):
+  ~/code/shop
+  ~/code/shop-wt
+  ~/work/shop
+  /T
+
+Each tool is then tested with a made-up key: no model is asked, and no sign-in is used. The cloud sees one sentence of the test, without the key, and what the tool adds by itself, such as your CLAUDE.md and the names of your skills.
+quis uninstall puts back every file that setup changes.
+
+Go ahead? y for yes, a number to tick or untick it, q to stop: y
+
+✓ Claude Code: protected in your terminal and in the Claude app.
+✓ Claude Code (work): protected in your terminal.
+✓ Codex: protected in the ChatGPT app.
+✓ pi: protected in your terminal.
+✓ Quis app: in place. Quit the older one from its icon, then open Quis from ~/Applications.
+– pi: what you load in ~/.config/shell/interactive.zsh is of another build. To have it follow every update, point it at ~/.local/share/quis/current/aam-pi/node_modules/@archangelmichael/aam-pi/dist/extension.js.
+
+Your editors bring copies of their own. If you don't use these, there is nothing to do:
+– Claude Code in Zed (2.1.274): only what you type is checked, not what it reads. Claude Code works with quis from 2.1.287 on, though nobody tested that in Zed: update it in Zed.
+– Codex in Zed (0.9.3): not checked. It goes straight to OpenAI, past quis. From 2.0.0 on it reads Codex's settings, which point at quis: update it in Zed.
+– Codex in Cursor (26.513.21555): not tested. It reads Codex's settings, which point at quis; whether it keeps to them isn't known, so don't count on quis there.

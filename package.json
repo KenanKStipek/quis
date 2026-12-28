@@ -1,0 +1,21 @@
+{
+  "name": "quis",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "The workspace root for the TypeScript AAM packages in the public quis repository (written by the export tool).",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "lint": "oxlint --type-aware --deny-warnings apps/aam-browser packages",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2008",
+    "typescript": "7.0.2",
+    "vitest": "^4.1.0"
+  },
+  "packageManager": "pnpm@10.34.5+sha512.a4ee05f2f73658255bd6a89859c065a45c28a57daefae2c893a168ee2b73168c37b91e83e57ea67654ad03f03031746430e8bce38e362e042605fb8abc80192e"
+}

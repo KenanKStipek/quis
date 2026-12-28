@@ -1,0 +1,264 @@
+# Release Quis ut Deus: build `quis` for four platforms, rebuild the engine wasm and check that it is the committed one, and
+# publish a GitHub Release. It holds what a person or the Claude Code plugin downloads, and nothing else: the four archives
+# with their .sha256, install.sh (the one line leads to it), SHA256SUMS and quis-release.json (what the plugin pins), with
+# build-provenance attestations, and every size in the notes.
+# Written by the export tool from the upstream repository.
+#
+# It needs no variable and no secret. A user-owned private repository cannot store attestations: there the attest step is
+# skipped, with a warning. Every other repository attests.
+#
+# Nothing a pusher controls is expanded inside `run:`; values reach scripts through `env:`. The tag
+# is used only after the guard job has checked it is exactly `v` + the workspace version. The one job
+# with write access (release) checks out nothing and runs none of the repository's code: it publishes
+# what the read-only jobs made.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      trial: ${{ steps.version.outputs.trial }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag is v + the workspace version of apps/aam
+        id: version
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("apps/aam/Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          if ! printf '%s\n' "$version" | grep -Eqx '(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?'; then
+            echo "::error::apps/aam/Cargo.toml: the workspace version is not MAJOR.MINOR.PATCH[-PRERELEASE]"; exit 1
+          fi
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::this tag is not v$version, the workspace version of apps/aam (apps/aam/Cargo.toml)"; exit 1
+          fi
+          case $version in
+            *-*) trial=true; echo "::notice::quis $version is a trial version: a pre-release, which the one line never hands out" ;;
+            *) trial=false; echo "::notice::quis $version becomes the latest release: the one line hands it out" ;;
+          esac
+          printf 'version=%s\ntrial=%s\n' "$version" "$trial" >> "$GITHUB_OUTPUT"
+      - name: Refuse to release without a license
+        run: |
+          if grep -q QUIS-LICENSE-PLACEHOLDER LICENSE; then
+            echo "::error::LICENSE is still the placeholder"; exit 1
+          fi
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: The third-party notices are current
+        # packaging/notices/notices.py regenerates every artefact's notices from the lockfiles and the
+        # crates' own licence files and compares them with the committed ones, so a dependency change
+        # without refreshed notices stops here. It reads cargo's cache only: fetch first.
+        run: |
+          set -euo pipefail
+          for manifest in apps/aam/Cargo.toml packages/aam/wasm/Cargo.toml apps/aam-python/Cargo.toml; do
+            cargo fetch --locked --manifest-path "$manifest"
+          done
+          python3 packaging/notices/notices.py --check --public
+
+  # Read-only: quis's extension for pi, which every archive carries beside quis: the two packages it is
+  # made of, packed and checked, and the one package they need.
+  pi:
+    needs: guard
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.guard.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Install (frozen lockfile; pnpm from packageManager via corepack)
+        run: corepack enable && pnpm install --frozen-lockfile
+      - name: The packages, packed and checked
+        run: |
+          set -euo pipefail
+          node packages/aam/scripts/npm-pack.mjs --out pi/packs --license LICENSE
+          for pkg in aam aam-pi; do
+            [ -f "pi/packs/archangelmichael-$pkg-$VERSION.tgz" ] || { echo "::error::packages/$pkg is not version $VERSION"; exit 1; }
+          done
+          cp -RL packages/aam/node_modules/yaml pi/yaml
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pi
+          path: pi
+          if-no-files-found: error
+
+  build:
+    needs: [guard, pi]
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { target: aarch64-apple-darwin, os: macos-15 }
+          - { target: x86_64-apple-darwin, os: macos-15 }
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-24.04 }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.os }}
+    env:
+      TARGET: ${{ matrix.target }}
+      VERSION: ${{ needs.guard.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --target "$TARGET"
+          rustup default stable
+      - name: musl tools
+        if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - name: Build quis
+        env:
+          # Apple's linker signs arm64 output ad hoc by itself but leaves x86_64 unsigned: ask it to.
+          CARGO_TARGET_X86_64_APPLE_DARWIN_RUSTFLAGS: -C link-arg=-Wl,-adhoc_codesign
+        run: cargo build --release --locked --manifest-path apps/aam/Cargo.toml --bin quis --target "$TARGET"
+      - name: The macOS binary carries a valid (ad-hoc) signature
+        if: contains(matrix.target, 'apple-darwin')
+        run: codesign --verify --strict --verbose=2 "apps/aam/target/$TARGET/release/quis"
+      - name: The binary reports this version
+        # x86_64-apple-darwin is cross-built on an arm64 runner; it is checked on the others.
+        if: matrix.target != 'x86_64-apple-darwin'
+        run: |
+          set -euo pipefail
+          reported=$("apps/aam/target/$TARGET/release/quis" --version)
+          [ "$reported" = "quis $VERSION" ] || { echo "::error::quis --version says something else"; exit 1; }
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: pi
+          path: pi
+      - name: Package
+        # One folder with every piece of this build, as `quis setup` and `quis update --from` take it:
+        # build.json names each file with its SHA-256 (apps/aam/scripts/build-folder.py).
+        run: |
+          set -euo pipefail
+          name="quis-v${VERSION}-${TARGET}"
+          bin="apps/aam/target/${TARGET}/release/quis"
+          mkdir dist
+          # NOTICE: the personal-name lexicon's attributions travel with every distribution, and
+          # THIRD_PARTY_NOTICES, those of everything this platform's quis links (generated by
+          # packaging/notices/notices.py; the binary embeds both: `quis licenses`).
+          case "$TARGET" in
+            *-apple-darwin) notices="apps/aam/notices/quis-apple-darwin.txt" ;;
+            *-unknown-linux-musl) notices="apps/aam/notices/quis-linux-musl.txt" ;;
+            *) echo "::error::no third-party notices for $TARGET"; exit 1 ;;
+          esac
+          python3 -I -B apps/aam/scripts/build-folder.py --quis "$bin" --packs pi/packs --yaml pi/yaml \
+            --version "$VERSION" --commit "${GITHUB_SHA:0:12}" --out "dist/$name" --tar "dist/$name.tar.gz" \
+            --beside LICENSE --beside README.md --beside apps/gate/NOTICE --beside "$notices=THIRD_PARTY_NOTICES"
+          (cd dist && shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256")
+          wc -c < "$bin" | tr -d ' ' > "dist/size-${TARGET}.txt"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: quis-${{ matrix.target }}
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+            dist/size-*.txt
+          if-no-files-found: error
+
+  # Read-only: the committed engine wasm (what the TypeScript packages, and so pi's extension, run) must
+  # be what its sources build. verify-wasm.sh rebuilds it in the digest-pinned container at a fixed
+  # path and compares it byte for byte. A difference stops the release.
+  engine:
+    needs: guard
+    # arm64, natively: only linux/arm64 output is canonical (packages/aam/scripts/build-wasm.sh).
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Rebuild the engine wasm and compare it with the committed one
+        run: sh packages/aam/scripts/verify-wasm.sh
+
+  # Read-only: writes install.sh, quis-release.json, SHA256SUMS and the notes. The job with write
+  # permissions runs none of the repository's code.
+  assemble:
+    needs: [guard, build, engine]
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.guard.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: quis-*
+          path: dist
+          merge-multiple: true
+      - name: install.sh, quis-release.json, SHA256SUMS and the release notes with the sizes
+        run: |
+          python3 packaging/release/quis_release.py files --dist dist --version "$VERSION" \
+            --repository "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+            dist/SHA256SUMS
+            dist/install.sh
+            dist/quis-release.json
+            dist/release-notes.md
+          if-no-files-found: error
+
+  release:
+    needs: [guard, assemble]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: release
+          path: dist
+      - name: Attest the release files (every repository but a user-owned private one, which cannot store it)
+        if: github.event.repository.private != true
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/SHA256SUMS
+            dist/install.sh
+            dist/quis-release.json
+      - name: No attestation in a private repository
+        if: github.event.repository.private == true
+        run: echo "::warning::private repository (a rehearsal), so the release files are not attested; a public release attests them"
+      - name: Publish the GitHub Release
+        # GitHub leads the one line to the latest release, and makes a new one the latest unless it is told not to.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIAL: ${{ needs.guard.outputs.trial }}
+        run: |
+          set -euo pipefail
+          case $TRIAL in
+            true) set -- --prerelease ;;
+            false) set -- --latest ;;
+            *) echo "::error::the guard didn't say whether this is a trial version"; exit 1 ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.tar.gz.sha256 \
+            dist/SHA256SUMS dist/install.sh dist/quis-release.json \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "quis $GITHUB_REF_NAME" \
+            --notes-file dist/release-notes.md "$@"

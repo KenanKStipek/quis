@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Something that could be misused
+    url: https://github.com/KenanKStipek/quis/security/advisories/new
+    about: Please report it privately. SECURITY.md says how.

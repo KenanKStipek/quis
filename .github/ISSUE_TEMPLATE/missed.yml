@@ -1,0 +1,24 @@
+name: It missed something, or replaced too much
+description: A key, a number or a phrase
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: A made-up text of the same shape
+      description: Never the real value. Keep its length, its letters and digits, and the words around it.
+      placeholder: "The staging key is abc_CANARY0123456789"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did `quis judge "…"` answer, and what should it be?
+      description: "For an attack phrase in a page or a file: `quis judge --policy aam.document \"…\"`"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "`quis --version`"
+    validations:
+      required: true

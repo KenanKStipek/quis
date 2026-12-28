@@ -1,0 +1,12 @@
+# Items used as family name (P734) by at least 5 humans (P31 = Q5), with the number of humans
+# and every label in mul/en/de/es/fr plus the native label (P1705). Latin-script filtering,
+# splitting and folding happen in build.py. Paginated with LIMIT/OFFSET over a total order.
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?name ?humans ?label WHERE {
+  { SELECT ?name (COUNT(DISTINCT ?h) AS ?humans) WHERE { ?h wdt:P31 wd:Q5 ; wdt:P734 ?name . } GROUP BY ?name HAVING (COUNT(DISTINCT ?h) >= 5) }
+  { ?name rdfs:label ?l . FILTER(LANG(?l) IN ("mul", "en", "de", "es", "fr")) } UNION { ?name wdt:P1705 ?l . }
+  BIND(STR(?l) AS ?label)
+}
+ORDER BY ?name ?label

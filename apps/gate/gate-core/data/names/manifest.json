@@ -1,0 +1,425 @@
+{
+  "counts": {
+    "both_given_and_surname": 1866,
+    "distinct_keys": 23160,
+    "flagged_keys": {
+      "PLACE": 183,
+      "S_de": 6,
+      "S_en": 40,
+      "S_es": 27,
+      "S_fr": 12,
+      "W_de": 2117,
+      "W_en": 1634,
+      "W_en_common": 1018,
+      "W_es": 1289,
+      "W_fr": 1175
+    },
+    "given_band1": 888,
+    "given_keys": 11783,
+    "heldout_keys": 172,
+    "surname_band1": 5000,
+    "surname_keys": 13243
+  },
+  "cutoffs": {
+    "admin1_min_country_population": 10000000,
+    "census_rank": {
+      "1": 5000,
+      "2": 10000
+    },
+    "heldout_permille": 80,
+    "heldout_salt": "names-v1-heldout",
+    "insee_births": {
+      "1": 50000,
+      "2": 1000
+    },
+    "ngram_en_common_per_million": 5.0,
+    "ngram_en_common_share": 0.5,
+    "ngram_en_common_share_per_million": 1.0,
+    "ngram_lower_per_million": 0.3,
+    "ngram_lower_share": 0.1,
+    "ngram_start_share": 0.01,
+    "place_min_population": 1000000,
+    "place_min_population_non_given": 500000,
+    "ssa_births": {
+      "1": 100000,
+      "2": 5000
+    },
+    "statat_births": {
+      "2": 300
+    },
+    "wikidata_family_humans": {
+      "2": 100
+    },
+    "wikidata_given_humans": {
+      "2": 50
+    }
+  },
+  "fst_bytes": 150625,
+  "fst_sha256": "81cdb7bcc27ab105de5d6031ccd241d3b3e1d111e70d359618c9e4d852113ea4",
+  "ngram": {
+    "candidate_keys": 350867,
+    "files": {
+      "de": "http://storage.googleapis.com/books/ngrams/books/20200217/ger/1-*-of-00008.gz",
+      "en": "http://storage.googleapis.com/books/ngrams/books/20200217/eng/1-*-of-00024.gz",
+      "es": "http://storage.googleapis.com/books/ngrams/books/20200217/spa/1-*-of-00003.gz",
+      "fr": "http://storage.googleapis.com/books/ngrams/books/20200217/fre/1-*-of-00006.gz"
+    },
+    "filtered_counts_file": "ngram_counts.tsv",
+    "filtered_counts_sha256": "79979d0931f4efc027d445715e33a6e448189fb0ed420d383b39275f5ae62980",
+    "licence": "CC BY 3.0",
+    "licence_quote": "This compilation is licensed under a Creative Commons Attribution 3.0 Unported License",
+    "licence_url": "https://storage.googleapis.com/books/ngrams/books/datasetsv3.html",
+    "retrieved": "2026-10-05",
+    "totals": {
+      "de": 160869735705,
+      "en": 1357956705343,
+      "es": 111483423950,
+      "fr": 136073624458
+    },
+    "years": [1950, 2019]
+  },
+  "phrases": {
+    "by_kind": {
+      "brand": 2,
+      "eponym": 220,
+      "holiday": 45,
+      "method": 22,
+      "organisation": 960,
+      "place": 465,
+      "work": 836
+    },
+    "counts": {
+      "detected": 14792,
+      "keys": 2550,
+      "keys_main_or_not_person_shaped": 191658,
+      "labels": 4112605,
+      "name": 1060285,
+      "not_a_human": 1042051,
+      "not_a_human_or_internal_item": 4109777,
+      "shape": 1660379
+    },
+    "min_sitelinks": 54
+  },
+  "phrases_fst_bytes": 38748,
+  "phrases_fst_sha256": "5250209dacd66cca304919ee9afaa58394db07d4c7e58171a6b5e955b469e77d",
+  "schema": 1,
+  "sources": {
+    "census": {
+      "bytes": "12874389",
+      "file": "census_2010_surnames.zip",
+      "licence": "US Government work, public domain (17 U.S.C. §105)",
+      "licence_quote": "Public-Use Statement: data users 'should cite the Census Bureau as the source of the original data'; the surnames page: 'the data do not in any way identify any specific individuals'",
+      "licence_url": "https://www.census.gov/about/policies/citation.html",
+      "retrieved": "2026-10-05",
+      "sha256": "117c41cb4668727b7627b2845b6df3f83eb2a22a1813f42c0ff4bdcab86de135",
+      "url": "https://www2.census.gov/topics/genealogy/2010surnames/names.zip",
+      "use": "surnames with rank (S keys, band)"
+    },
+    "geonames_admin1": {
+      "bytes": "151583",
+      "file": "geonames_admin1CodesASCII.txt",
+      "licence": "CC BY 4.0",
+      "licence_quote": "This work is licensed under a Creative Commons Attribution 4.0 License",
+      "licence_url": "https://download.geonames.org/export/dump/readme.txt",
+      "retrieved": "2026-10-05",
+      "sha256": "1da92a6323a5fec3176f3f743bf4cf4040fd56a876da55e46fbca23c863aa60a",
+      "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+      "use": "PLACE flag on existing name keys only (first-level divisions)"
+    },
+    "geonames_cities15000": {
+      "bytes": "3360343",
+      "file": "geonames_cities15000.zip",
+      "licence": "CC BY 4.0",
+      "licence_quote": "This work is licensed under a Creative Commons Attribution 4.0 License",
+      "licence_url": "https://download.geonames.org/export/dump/readme.txt",
+      "retrieved": "2026-10-05",
+      "sha256": "2d82a15a729ab0031895405e4e7436ddc7486d330c266a85f1d4b50967102ea6",
+      "url": "https://download.geonames.org/export/dump/cities15000.zip",
+      "use": "PLACE flag on existing name keys only (city name and ASCII name)"
+    },
+    "geonames_countryinfo": {
+      "bytes": "31678",
+      "file": "geonames_countryInfo.txt",
+      "licence": "CC BY 4.0",
+      "licence_quote": "This work is licensed under a Creative Commons Attribution 4.0 License",
+      "licence_url": "https://download.geonames.org/export/dump/readme.txt",
+      "retrieved": "2026-10-05",
+      "sha256": "93bafc525813f22e4711ff9ed6d626343094ce48c26388dc7c49189b3d7d5512",
+      "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+      "use": "PLACE flag on existing name keys only (country and capital names)"
+    },
+    "insee": {
+      "bytes": "4348158",
+      "file": "insee_prenoms_2025_nat.zip",
+      "licence": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+      "licence_quote": "Licence: Licence Ouverte / Open Licence version 2.0",
+      "licence_url": "https://www.data.gouv.fr/datasets/fichier-des-prenoms-depuis-1900",
+      "retrieved": "2026-10-05",
+      "sha256": "4c3662bbc75a021a2203b9bed0beff7e85c7928779b88602814ed407cfee512e",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2025-nat_csv.zip",
+      "use": "French given names with births 1900-2025 (G keys, band)"
+    },
+    "ssa": {
+      "bytes": "5508752",
+      "file": "cran_babynames_1.0.1.tar.gz",
+      "licence": "CC0 1.0",
+      "licence_quote": "data.gov: 'license: https://creativecommons.org/publicdomain/zero/1.0/' (publisher Social Security Administration); CRAN https://cran.r-project.org/web/packages/babynames/index.html: 'License: CC0', 'US baby names provided by the SSA'",
+      "licence_url": "https://catalog.data.gov/dataset/baby-names-from-social-security-card-applications-national-data",
+      "retrieved": "2026-10-05",
+      "sha256": "70d8841a8dcd6e05ca9bd4935404352661c418342aa3f40bf8926366a96997bd",
+      "url": "https://cran.r-project.org/src/contrib/babynames_1.0.1.tar.gz",
+      "use": "given names with total births 1880-2017 (G keys, band)"
+    },
+    "statat": {
+      "bytes": "28222406",
+      "file": "statat_vornamen.csv",
+      "licence": "CC BY 4.0",
+      "licence_quote": "License: Creative Commons Namensnennung 4.0 International",
+      "licence_url": "https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1",
+      "retrieved": "2026-10-05",
+      "sha256": "49c277575ff669e5a7b670d759ec17d033e9c079aa802e3a096a0640b6756a6c",
+      "url": "https://data.statistik.gv.at/data/OGDEXT_VORNAMEN_1.csv",
+      "use": "Austrian first names of newborns since 1984 (G keys, band)"
+    }
+  },
+  "tsv_sha256": {
+    "../../../tools/names-eval/pools/heldout.tsv": "6d211f9b61feb4b2dfb4183ead8e02d0006725b85ac19c077302a793413d911b",
+    "flags.tsv": "e9d43024165deec0e24fb76474ef2a88bc72cb363eaf930bae45813e8dbb9d33",
+    "given.tsv": "7f4d029a32c47bef0601007ce7755b3db746f85a9a0d36a87d5f88a0f509253c",
+    "phrases.tsv": "aca5bb0d6878141f6cf3a06a7ed458b93407e2e0cc08e58b2a7c7b95aecdc68f",
+    "surnames.tsv": "8d94655cb855b139f8942934da6da747feecc84e1f7d5b566115a4729ab21973"
+  },
+  "wikidata": {
+    "entity_phrases": {
+      "categories": {
+        "brand": ["Q431289", "Q7397", "Q17558136"],
+        "franchise": ["Q196600", "Q559618"],
+        "holiday": ["Q1445650", "Q16675435", "Q15275719"],
+        "method": [
+          "Q65943",
+          "Q8366",
+          "Q408891",
+          "Q214070",
+          "Q1799072",
+          "Q27318",
+          "Q873512",
+          "Q147027",
+          "Q483372"
+        ],
+        "organisation": ["Q43229", "Q215380"],
+        "place": ["Q486972", "Q56061", "Q82794", "Q5107"],
+        "work": ["Q17537576"]
+      },
+      "endpoint": "https://qlever.dev/api/wikidata",
+      "human_min_sitelinks": 10,
+      "min_sitelinks": 25,
+      "queries": {
+        "apps/gate/tools/names/queries/entity_phrases.rq": "6a54833b9d7e4e3e172e0867451b58751a508545e9786034c4c5f9c76ad0b189",
+        "apps/gate/tools/names/queries/eponym_phrases.rq": "cef0519801d0bf30278cfed5e25c0a3cc3b3b73595f862995cdd06e18c97e6e7",
+        "apps/gate/tools/names/queries/human_labels.rq": "d8013f4d497f5f53a755edfaa9a3411d46c0ab1c9a6881f6b7c5a925ce81c15d"
+      },
+      "queries_amended": {
+        "apps/gate/tools/names/queries/entity_phrases.rq": "112e606652812d6e43f81b19e18061c4fab7e80f2e41322f28e3b04878b462bb",
+        "apps/gate/tools/names/queries/eponym_phrases.rq": "7fd5d2334511c5a48454afb47f7dded654df21a7a893f7b29848b7a269dcecfa",
+        "note": "the queries now exclude humans (P31 Q5) and Wikimedia-internal pages for a later fetch; the cached results were fetched with the queries above, and phrases.py applies the same exclusions offline (human items of the human slices, INTERNAL_ITEMS)"
+      },
+      "retrieved": "2026-10-06",
+      "slices": {
+        "brand_de": {
+          "result_sha256": "89c1ae125b16257edef257dde977fd30eac74599c0f6d75d30304725bd90d748",
+          "rows": 6704
+        },
+        "brand_en": {
+          "result_sha256": "0049d4af836759e21ffc274ea8e13e2b18548761e605aed278afac4712de4169",
+          "rows": 10484
+        },
+        "brand_es": {
+          "result_sha256": "1d6dd12ba40252854864d0136d5e60e573e80e611b0941c7ad4c57fb24240151",
+          "rows": 6131
+        },
+        "brand_fr": {
+          "result_sha256": "a83fd1a53aa97bd74923b7912606a9c3e313174dcdd1585ded5582cc7c814ef2",
+          "rows": 6429
+        },
+        "eponym_de": {
+          "result_sha256": "3f17e40abf514c75637a5a1e123e0e6cd23432a896caea9bea4b1fd118c70f5d",
+          "rows": 19608
+        },
+        "eponym_en": {
+          "result_sha256": "e460062caf2efc31fcf6408d60268e9d5a89df7d09b5e1a419880a96af53fc0f",
+          "rows": 28837
+        },
+        "eponym_es": {
+          "result_sha256": "2ce4dcd4d474a46ea7f45e6ebfc0f0af6b240d06cbc2e9852f70b8a6041f9be0",
+          "rows": 22714
+        },
+        "eponym_fr": {
+          "result_sha256": "c3e9efd6b5dca1f7e6100e0575b501569a6507c0378184038170888f71504e2c",
+          "rows": 20767
+        },
+        "franchise_de": {
+          "result_sha256": "766fd6acfc4decb228fb75f1f87637d35c2ec2d95cb47c685ca36c69794ce445",
+          "rows": 297
+        },
+        "franchise_en": {
+          "result_sha256": "3faf9c9d89b33a3417ed038bdca68b756c009e93e93b1fbfd5fa351516f631a6",
+          "rows": 337
+        },
+        "franchise_es": {
+          "result_sha256": "12477317e150d76ec2cdd7954c29d963ba0ae1125e74610b64ccd6f4e07c352a",
+          "rows": 293
+        },
+        "franchise_fr": {
+          "result_sha256": "6f2deb47a365af6a9cb0d069f862ce841998b134033b96d4b5312f3ec0e24ac0",
+          "rows": 279
+        },
+        "holiday_de": {
+          "result_sha256": "356e34bc66e66baf90087951d12f26cc9aee818b7ad609c2fb3b4e567b1a7d14",
+          "rows": 10197
+        },
+        "holiday_en": {
+          "result_sha256": "76afa4f9059b7b22d96aac766727980862c973046352e9eb40730687a33d9aec",
+          "rows": 12757
+        },
+        "holiday_es": {
+          "result_sha256": "f24e96ff84327b44f5261b6b87aa4fe8d629965e25497c4f7ac55a92e1e9f3da",
+          "rows": 13349
+        },
+        "holiday_fr": {
+          "result_sha256": "b4c15b65521b85d0d8750afaf28e8dbba83236528d30d1cb704cc53e967d9fb3",
+          "rows": 10551
+        },
+        "human_de": {
+          "result_sha256": "6e1459030a98b96abc226af62848a5db26318790b4bed092a79ed5ec30a29190",
+          "rows": 525391
+        },
+        "human_en": {
+          "result_sha256": "539a71fb7e3af868f69d1325953d09231d7cb2de7a80ffab41177c80139f8551",
+          "rows": 691381
+        },
+        "human_es": {
+          "result_sha256": "07d740ad1e49bc103f42f61eb45e5fb9209c07b5e9f3912e9ce298406802275f",
+          "rows": 490247
+        },
+        "human_fr": {
+          "result_sha256": "f8baff00cea67396d5a4c487bf20818bd91ac1e48be10257e7e7377943c68cd0",
+          "rows": 435759
+        },
+        "method_de": {
+          "result_sha256": "1749dc0c1957b4f774e0c3e7f8ffbcf65393b1ee006067f55d9d687cca7b26a7",
+          "rows": 7487
+        },
+        "method_en": {
+          "result_sha256": "d36e8f385dd45639cc2081590bdb6bacc4b2fa7f1982ed46b909f94e3ade2d4d",
+          "rows": 8146
+        },
+        "method_es": {
+          "result_sha256": "c6af7d35ff924100d3c2fe29020d709c567a5bae09d673b124aceea29326921b",
+          "rows": 8700
+        },
+        "method_fr": {
+          "result_sha256": "6eb5e9c0526c83c96263861e955c32e227eb77b06f521dd0530e0de9e7df54f8",
+          "rows": 6653
+        },
+        "organisation_de": {
+          "result_sha256": "f9309eacf85cf5a919c1334ab6c72ab7ff4df9220dc900b0259f2dd8a3cd4b75",
+          "rows": 214506
+        },
+        "organisation_en": {
+          "result_sha256": "d5d126ab5180601bb79ced238e5db7f50e5a73b25ad6cd257845941b55792bca",
+          "rows": 289918
+        },
+        "organisation_es": {
+          "result_sha256": "b556fa089888d66dce751fd355ab459cbf867280b055f2a4a38ab13ef7bbe09a",
+          "rows": 261551
+        },
+        "organisation_fr": {
+          "result_sha256": "1aee1e5f0ec8127e554b878fac5aa0ec6283c832dd69cd1c0781914289f3c044",
+          "rows": 226024
+        },
+        "place_de": {
+          "result_sha256": "987626ed303b79007faf84cd68961f292e06a12e7d8b0ad69a35af757daebcaf",
+          "rows": 515309
+        },
+        "place_en": {
+          "result_sha256": "062ce5dfbb7a27ad8fec101f201f64f43300e21a79efc1329786e337dea29b9c",
+          "rows": 726662
+        },
+        "place_es": {
+          "result_sha256": "1ec9653a226bfcb83ce4f700cc055230181f86dc0a5d40673a0509204a7d133a",
+          "rows": 592325
+        },
+        "place_fr": {
+          "result_sha256": "d2c2fd3f064a25426d215d92d8c2190d5f4a40f32cc5c7d997d1e972a01ae3f0",
+          "rows": 517304
+        },
+        "work_de": {
+          "result_sha256": "0fef508470bc6db7e79378596cc18c9bdc957b4953a3eb7bd1c3b97d1cc50556",
+          "rows": 119480
+        },
+        "work_en": {
+          "result_sha256": "91e85174048b22e0c19dfea59fc5b42b4dc0dbbf3bac7c52de7fa1394ccb6160",
+          "rows": 169674
+        },
+        "work_es": {
+          "result_sha256": "d05b45241aa12180d9e2ab427c825aabaab34bb37357bdc191d513951e874d3e",
+          "rows": 139895
+        },
+        "work_fr": {
+          "result_sha256": "718ee1cf24639cfaa123805c7f0a3fed8645b0516e42ce83efbb6a86323cdc51",
+          "rows": 139237
+        }
+      }
+    },
+    "licence": "CC0 1.0",
+    "licence_quote": "All structured data (i.e. the main, Property, Lexeme, and EntitySchema namespaces) is released into the public domain under Creative Commons Zero",
+    "licence_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "queries": {
+      "family_names": {
+        "endpoint": "https://qlever.dev/api/wikidata",
+        "query": "apps/gate/tools/names/queries/family_names.rq",
+        "query_sha256": "382ba2ca5e35df493d14fe04045628c1489adbd39293e02f434031f2c5d9f52f",
+        "result_file": "wikidata_family_names.tsv",
+        "result_sha256": "4dd98c51d2bf364df0502839f2115fec206ef801f4ed12890f6619c72ef49cc0",
+        "retrieved": "2026-10-05",
+        "rows": 174973
+      },
+      "german_noun_forms": {
+        "endpoint": "https://qlever.dev/api/wikidata",
+        "query": "apps/gate/tools/names/queries/german_noun_forms.rq",
+        "query_sha256": "fa5bbce106960f73a979313498e7ff8a92b8453ca4db1c49c18d762f2d3a4c51",
+        "result_file": "wikidata_german_noun_forms.tsv",
+        "result_sha256": "8d620091c7c8e3b5008ca5fccea90b738d83bf5aa8d63f69e8f6d88f02f51f33",
+        "retrieved": "2026-10-05",
+        "rows": 501238
+      },
+      "given_names": {
+        "endpoint": "https://qlever.dev/api/wikidata",
+        "query": "apps/gate/tools/names/queries/given_names.rq",
+        "query_sha256": "8ef0ad246109261c570a0ed83324a13d50f302a327af30a3af8841f33b51156e",
+        "result_file": "wikidata_given_names.tsv",
+        "result_sha256": "7034879c520734efef1b905accf246f005826f6752eb5df0bfdf27abf0997b6d",
+        "retrieved": "2026-10-05",
+        "rows": 54312
+      },
+      "lexemes": {
+        "endpoint": "https://qlever.dev/api/wikidata",
+        "query": "apps/gate/tools/names/queries/lexemes.rq",
+        "query_sha256": "4be7ab7c8ec2d22ee2bd431aa9598b0c1680d6dcb324e458dcf104a707efd050",
+        "result_file": "wikidata_lexemes.tsv",
+        "result_sha256": "5cd9e94161c289724473ad7fb1de77545f896a32f6e6508904e1c23ab1893dfc",
+        "retrieved": "2026-10-05",
+        "rows": 440749
+      },
+      "place_labels": {
+        "endpoint": "https://qlever.dev/api/wikidata",
+        "query": "apps/gate/tools/names/queries/place_labels.rq",
+        "query_sha256": "cd92ea0de7bb22ae64b177fd5c8f104c3cb124168f453f8b6adae93634cec3b5",
+        "result_file": "wikidata_place_labels.tsv",
+        "result_sha256": "64d9a7fa4c36a760e0add631dcda489f0f4a1e74a0a167293e6d8801fb9eba02",
+        "retrieved": "2026-10-05",
+        "rows": 2884
+      }
+    }
+  }
+}

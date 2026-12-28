@@ -1,0 +1,25 @@
+name: Something doesn't work
+description: quis, its setup, or one of the tools it protects
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out real keys, addresses and names. `sk-test-CANARY-0000` and `jane@example.com` do as well.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: What does `quis status` say?
+      description: It shows names, versions and places, and no text of yours. Take out what you don't want to show.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: "`quis --version`, and your system"
+      placeholder: quis 0.1.0, macOS 27 on an Apple chip
+    validations:
+      required: true

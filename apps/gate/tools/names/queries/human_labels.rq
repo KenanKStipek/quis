@@ -1,0 +1,14 @@
+# Labels and aliases in {LANG} of humans (Q5) with at least {MIN_SITELINKS} sitelinks (second look,
+# names v1): phrases.py drops an entity phrase that is also the name of a human at least as well
+# known ("Steve Jobs" the film), so the list never hides a real person's name.
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?item ?sl ?l ?t WHERE {
+  ?item wdt:P31 wd:Q5 .
+  ?item wikibase:sitelinks ?sl . FILTER(xsd:integer(?sl) >= {MIN_SITELINKS})
+  { ?item @{LANG}@rdfs:label ?l BIND("label" AS ?t) } UNION { ?item @{LANG}@skos:altLabel ?l BIND("alias" AS ?t) }
+}

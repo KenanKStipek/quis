@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-labelledby="t">
+  <title id="t">You write a line with an API key in it. The AI gets SECRET_1 in the key's place. In its answer, your computer puts the key back.</title>
+  <style>
+    .label { font: 500 14px -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    .code { font: 400 15px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect width="820" height="300" rx="14" fill="#121110"/>
+  <rect x="24" y="24" width="372" height="252" rx="10" fill="#f6f3ec"/>
+  <rect x="424" y="24" width="372" height="252" rx="10" fill="#1d1b19" stroke="#36322d"/>
+  <path d="M410 24V276" stroke="#d3ab5b" stroke-width="2"/>
+  <text x="410" y="16" text-anchor="middle" class="label" fill="#d3ab5b">quis</text>
+  <text x="46" y="60" class="label" fill="#5f594f">You write</text>
+  <text x="46" y="90" class="code" fill="#1b1916">Why does this fail?</text>
+  <text x="46" y="114" class="code" fill="#1b1916">key = "<tspan fill="#8a4b12" font-weight="600">sk-test-CANARY-0000</tspan>"</text>
+  <text x="446" y="60" class="label" fill="#b3aa9b">The AI gets</text>
+  <text x="446" y="90" class="code" fill="#f3eee4">Why does this fail?</text>
+  <text x="446" y="114" class="code" fill="#f3eee4">key = "<tspan fill="#8fb8ec" font-weight="600">SECRET_1</tspan>"</text>
+  <path d="M46 150H374" stroke="#ddd6c8"/>
+  <path d="M446 150H774" stroke="#36322d"/>
+  <text x="446" y="186" class="label" fill="#b3aa9b">The AI answers</text>
+  <text x="446" y="216" class="code" fill="#f3eee4"><tspan fill="#8fb8ec" font-weight="600">SECRET_1</tspan> is a test key.</text>
+  <text x="446" y="240" class="code" fill="#f3eee4">Use a live one.</text>
+  <text x="46" y="186" class="label" fill="#5f594f">You read</text>
+  <text x="46" y="216" class="code" fill="#1b1916"><tspan fill="#8a4b12" font-weight="600">sk-test-CANARY-0000</tspan> is a test key.</text>
+  <text x="46" y="240" class="code" fill="#1b1916">Use a live one.</text>
+</svg>

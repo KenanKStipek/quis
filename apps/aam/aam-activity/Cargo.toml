@@ -1,0 +1,17 @@
+[package]
+name = "aam-activity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "What quis counts about its own work on this machine: the format, its reader and sums, and the recorder"
+homepage = "https://archangelmichael.app"
+
+# quis writes with it and the desktop app reads with it: no engine, no network, no async runtime.
+[dependencies]
+serde_json = "1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,17 @@
+{
+  "session_id": "abc123",
+  "transcript_path": "/tmp/claude/projects/example/transcript.jsonl",
+  "cwd": "/tmp/claude/example",
+  "permission_mode": "default",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": { "command": "cat README.md", "description": "Show the README" },
+  "tool_response": {
+    "stdout": "# Example\n",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false
+  },
+  "tool_use_id": "toolu_01ABC126",
+  "duration_ms": 31
+}

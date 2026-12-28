@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // `pnpm lint` runs oxlint with --deny-warnings over the TypeScript packages. The rules are in
+  // packages/config/oxlintrc.json, which the monorepo this repository is exported from shares.
+  "extends": ["./packages/config/oxlintrc.json"],
+  "ignorePatterns": ["**/dist/**", "**/coverage/**"]
+}

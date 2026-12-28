@@ -1,0 +1,5 @@
+---
+source: tests/render_snapshots.rs
+expression: "show(&render::signal_stream_line(STYLES[3].1, &s))"
+---
+␛[38;2;217;173;85m◆␛[0m ␛[38;2;244;236;220mpattern.instruction_override␛[0m  ␛[38;2;154;145;127m0.80␛[0m␛[38;2;154;145;127m  [3, 9]␛[0m

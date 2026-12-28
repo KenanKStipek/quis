@@ -1,0 +1,66 @@
+# quis gateway — an example gateway.yaml (topology T1: Claude Desktop → quis → the Anthropic API).
+# Every key, with its default, is in README.md next to this file. Secrets are never written here:
+# ${VAR} reads an environment variable (it must be set), ${file:/absolute/path} a file's content.
+
+listen:
+  address: 0.0.0.0:8443
+  # The names clients use to reach the gateway (the Host header): anything else is refused.
+  public_hosts: [quis-gateway.example.com]
+  # TLS here (or terminate it in front and set allow_plaintext: true instead).
+  tls:
+    cert: /etc/quis/tls/cert.pem
+    key: /etc/quis/tls/key.pem
+
+auth:
+  # tokens | oidc | trusted-proxy
+  mode: tokens
+  # One line per person: `<sha256 of the token, hex> <principal>`. Mode 600.
+  tokens_file: /etc/quis/tokens
+
+upstream:
+  # anthropic | bedrock-mantle | foundry | anthropic-compatible
+  kind: anthropic
+  # base_url: https://api.anthropic.com   # the default for kind: anthropic
+  auth:
+    api_key: ${ANTHROPIC_API_KEY}          # sent as x-api-key; or bearer: ${file:/run/secrets/token}
+  # proxy: http://proxy.example.com:3128   # the only proxy quis uses (HTTPS_PROXY is ignored)
+  # ca_bundle: /etc/quis/corp-ca.pem       # extra trust roots (SSL_CERT_FILE is ignored)
+  # Client headers are an allowlist (anthropic-*, x-claude-code-*, SDK metadata); add exact names here:
+  # forward_headers: [x-tenant-id]
+  # Static headers for the next hop, from the config only:
+  # headers: {x-route-key: '${ROUTE_KEY}'}
+
+# What Desktop's model picker shows (optional; without it GET /v1/models goes to the upstream).
+models:
+  - id: claude-sonnet-5-5
+    display_name: Claude Sonnet 5.5
+    anthropic_family_tier: sonnet
+    is_family_default: true
+  - id: claude-opus-5-5
+    display_name: Claude Opus 5.5
+    anthropic_family_tier: opus
+
+policy:
+  # refuse (the default) | allow. Provider-executed tools (web search and fetch, code execution,
+  # the advisor, the MCP connector) put their results into the model's context unjudged.
+  server_tools: refuse
+
+limits:
+  idle_ttl: 8h
+  session_memory: 64MiB
+  principal_memory: 256MiB
+  memory: 1GiB
+  max_sessions: 10000
+  max_sessions_per_principal: 64
+  queue_timeout: 10s
+  max_request_bytes: 32MiB
+  principal_inflight_memory: 256MiB
+  inflight_memory: 1GiB
+  header_timeout: 10s
+  body_timeout: 60s
+  max_connections: 4096
+  max_connections_per_ip: 1024     # behind an ingress, raise it or set 0
+  hosted_streams: 4                # hybrid mode: hosted-gate stream calls in flight at once (1-64); above the gate's per-account limit it gains nothing
+
+# The judging config (custom terms, policies, fail_mode): docs/aam-plugin.md §7.
+# aam_config: /etc/quis/config.yaml

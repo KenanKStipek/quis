@@ -1,0 +1,4 @@
+# The tests that try random texts start from this number, so that they say the same for everybody: a red one comes from what
+# you changed. To look further, give another: PROPTEST_RNG_SEED=12345 cargo test …
+[env]
+PROPTEST_RNG_SEED = "20261227"

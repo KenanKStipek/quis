@@ -1,0 +1,13 @@
+# Lemmas of every English (Q1860), German (Q188), Spanish (Q1321) and French (Q150) lexeme with
+# its lexical category. build.py keeps common-word categories (proper nouns, Q147276, excluded)
+# and derives the W_de flag from German nouns. Paginated with LIMIT/OFFSET over a total order.
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT DISTINCT ?lang ?category ?lemma WHERE {
+  VALUES ?lang { wd:Q1860 wd:Q188 wd:Q1321 wd:Q150 }
+  ?lexeme a ontolex:LexicalEntry ; dct:language ?lang ; wikibase:lemma ?l ; wikibase:lexicalCategory ?category .
+  BIND(STR(?l) AS ?lemma)
+}
+ORDER BY ?lang ?category ?lemma

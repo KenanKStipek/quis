@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    // @archangelmichael/aam as published (its dist/ declarations, built first), not its sources.
+    "paths": {
+      "@archangelmichael/aam": ["../aam/dist/index.d.ts"],
+      "@archangelmichael/aam/node": ["../aam/dist/node.d.ts"]
+    }
+  },
+  "include": ["src"]
+}

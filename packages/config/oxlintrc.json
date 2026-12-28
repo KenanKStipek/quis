@@ -1,0 +1,136 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  // The shared oxlint rules: the monorepo's .oxlintrc.json and the public quis repository's both
+  // extend this file. On top of oxlint's defaults (its "correctness" category), it turns on what
+  // ESLint enforced here before (typescript-eslint's recommended rules, with the core rules its
+  // eslint-recommended override turned on), so nothing ESLint checked goes unchecked.
+  "rules": {
+    "typescript/ban-ts-comment": "error",
+    "no-array-constructor": "error",
+    "typescript/no-duplicate-enum-values": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-extra-non-null-assertion": "error",
+    "typescript/no-misused-new": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-this-alias": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-declaration-merging": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "no-unused-expressions": "error",
+    // `_`-prefixed parameters are deliberately unused, e.g. a callback that must match an
+    // interface but ignores its first arguments.
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "typescript/no-wrapper-object-types": "error",
+    "typescript/prefer-as-const": "error",
+    "typescript/prefer-namespace-keyword": "error",
+    "typescript/triple-slash-reference": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+
+    // Type-aware, from oxlint-tsgolint (`oxlint --type-aware`): what typescript-eslint's
+    // recommended-type-checked rules enforced, and require-await.
+    "typescript/await-thenable": "error",
+    "typescript/no-array-delete": "error",
+    "typescript/no-base-to-string": "error",
+    "typescript/no-duplicate-type-constituents": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-for-in-array": "error",
+    "typescript/no-implied-eval": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-redundant-type-constituents": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-enum-comparison": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-unary-minus": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-promise-reject-errors": "error",
+    "typescript/restrict-plus-operands": "error",
+    "typescript/restrict-template-expressions": "error",
+    "typescript/unbound-method": "error",
+    "typescript/require-await": "error",
+
+    // oxlint's own default rules, turned off where they misread this code:
+    // - the engine and the plugins find and strip control characters on purpose (paths, terms,
+    //   display text), so a control-character range in a regex here is never a mistake;
+    "no-control-regex": "off",
+    // - `new Array<number>(n).fill(x)` is the plain way to make a filled array of a numeric length,
+    //   which is the only way the code calls it;
+    "unicorn/no-new-array": "off",
+    // - copying a collection before a loop that changes it (`for (const s of [...streams])`) is
+    //   deliberate, and spread literal lists group arguments the way a reader scans them.
+    "unicorn/no-useless-spread": "off",
+    // - spreading a string into its code points (`[...text]`) is what the engine and its mirrors
+    //   do: they count, map and compare code points, never grapheme clusters;
+    "typescript/no-misused-spread": "off",
+    // - `return void f()` ends a one-line guard without returning f's value, on purpose.
+    "typescript/no-meaningless-void-operator": "off"
+  },
+  "overrides": [
+    {
+      // Test-only code (never a shipped module, even one that exists for tests, like aam's
+      // src/testing.ts). Tests read untyped results back and assert on them (handler results,
+      // wire JSON, malformed-shape probes); a failing assertion is the check.
+      "files": [
+        "**/test/**",
+        "**/e2e/**",
+        "**/smoke/**",
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/*.spec.ts",
+        "**/*.spec.tsx"
+      ],
+      "rules": {
+        // Test doubles implement Promise-returning interfaces with `async` methods on purpose, so
+        // a throw inside one becomes a rejection, as it would in the real implementation.
+        "typescript/require-await": "off",
+        "typescript/no-explicit-any": "off",
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-return": "off",
+        "typescript/no-unsafe-argument": "off"
+      }
+    },
+    {
+      // Plain JavaScript (build scripts, smoke servers, checks) runs under Node and is in no
+      // tsconfig, so it gets the rules that need no types, as it did under ESLint.
+      "files": ["**/*.js", "**/*.mjs", "**/*.cjs"],
+      "rules": {
+        "typescript/await-thenable": "off",
+        "typescript/no-array-delete": "off",
+        "typescript/no-base-to-string": "off",
+        "typescript/no-duplicate-type-constituents": "off",
+        "typescript/no-floating-promises": "off",
+        "typescript/no-for-in-array": "off",
+        "typescript/no-implied-eval": "off",
+        "typescript/no-misused-promises": "off",
+        "typescript/no-redundant-type-constituents": "off",
+        "typescript/no-unnecessary-type-assertion": "off",
+        "typescript/no-unsafe-argument": "off",
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-enum-comparison": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/no-unsafe-return": "off",
+        "typescript/no-unsafe-unary-minus": "off",
+        "typescript/only-throw-error": "off",
+        "typescript/prefer-promise-reject-errors": "off",
+        "typescript/restrict-plus-operands": "off",
+        "typescript/restrict-template-expressions": "off",
+        "typescript/unbound-method": "off",
+        "typescript/require-await": "off",
+        "typescript/require-array-sort-compare": "off",
+        "typescript/no-useless-default-assignment": "off"
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+#!/bin/sh
+# Gets quis @VERSION@ and starts its setup, on macOS and Linux. https://github.com/@REPO@
+#
+#   curl -fsSL https://github.com/@REPO@/releases/latest/download/install.sh | sh
+#
+# 1. Downloads one archive from github.com/@REPO@ into a temporary folder.
+# 2. Checks it against the SHA-256 written below, and stops if they differ.
+# 3. Starts the quis in it: `quis setup` lists what it would change and waits for your yes.
+#    Where an older quis is in place, that is `quis update`. After a no, nothing is installed.
+# 4. Deletes the temporary folder.
+#
+# It never asks for a password, and downloads and sends nothing else. `quis uninstall` takes
+# everything out again. To agree without being asked, end the line above with: | sh -s -- --yes
+set -eu
+
+version=@VERSION@
+from=https://github.com/@REPO@/releases/download/v$version
+
+stop() {
+  echo "quis: $*" >&2
+  exit 1
+}
+
+# All of it is one function, called on the last line: a script that arrives in part does nothing.
+main() {
+  chip=$(uname -m)
+  # A terminal under Rosetta says x86_64 on an Apple chip.
+  [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || true)" != 1 ] || chip=arm64
+  case $(uname -s)-$chip in
+    Darwin-arm64) system=aarch64-apple-darwin sum=@SHA256_AARCH64_APPLE_DARWIN@ ;;
+    Darwin-x86_64) system=x86_64-apple-darwin sum=@SHA256_X86_64_APPLE_DARWIN@ ;;
+    Linux-aarch64 | Linux-arm64) system=aarch64-unknown-linux-musl sum=@SHA256_AARCH64_LINUX_MUSL@ ;;
+    Linux-x86_64) system=x86_64-unknown-linux-musl sum=@SHA256_X86_64_LINUX_MUSL@ ;;
+    *) stop "there is no quis for $(uname -s) on $chip yet, only for macOS and Linux on arm64 and x86_64." ;;
+  esac
+  if [ $# -eq 0 ] && ! (: </dev/tty) 2>/dev/null; then
+    stop "there is no terminal here to ask you in. Nothing was installed. To agree beforehand, end the line with: | sh -s -- --yes"
+  fi
+
+  name=quis-v$version-$system
+  dir=$(mktemp -d)
+  trap 'rm -rf "$dir"' EXIT
+  trap 'exit 129' HUP
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+
+  echo "Downloading quis $version from $from"
+  curl -fsSL --proto '=https' --tlsv1.2 -o "$dir/$name.tar.gz" "$from/$name.tar.gz" ||
+    stop "the download failed. Nothing was installed."
+  got=$(if command -v sha256sum >/dev/null; then sha256sum "$dir/$name.tar.gz"; else shasum -a 256 "$dir/$name.tar.gz"; fi)
+  [ "${got%% *}" = "$sum" ] || stop "the download isn't the file this script names. Nothing was installed."
+  echo "Its SHA-256 is the one this script names."
+  tar -xzf "$dir/$name.tar.gz" -C "$dir"
+  quis=$dir/$name/quis
+  [ "$("$quis" --version)" = "quis $version" ] ||
+    stop "quis doesn't start from $dir. Nothing was installed. If no program may run there, set TMPDIR to a folder where one may."
+
+  # What would an update do? Without an older quis there is nothing to update, and setup is next.
+  case $("$quis" update --from "$dir/$name" --plan --json </dev/null 2>/dev/null || true) in
+    *'"code":"not_installed"'* | *'"act":"nothing"'*) set -- setup "$@" ;;
+    *) set -- update --from "$dir/$name" "$@" ;;
+  esac
+  echo
+  if (: </dev/tty) 2>/dev/null; then "$quis" "$@" </dev/tty; else "$quis" "$@" </dev/null; fi
+}
+
+main "$@"

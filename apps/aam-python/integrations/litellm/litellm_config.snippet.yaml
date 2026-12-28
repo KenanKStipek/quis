@@ -1,0 +1,56 @@
+# AAM — Archangel Michael guardrail for the LiteLLM proxy.
+#
+# Note: inline settings override the config file and environment; uncomment only what you mean to override.
+#
+# Merge this into your proxy's litellm_config.yaml and ship aam_guardrail.py next to
+# it (LiteLLM loads `guardrail: <module>.<Class>` from the config file's directory). The proxy's
+# Python environment also needs the archangel-aam wheel:
+#
+#   pip install archangel_aam-0.1.0-cp310-abi3-*.whl     # built by `maturin build --release`
+#
+# For a container deployment, add that pip install to the image build (or a startup command) and
+# add aam_guardrail.py beside the config. AAM judges locally in-process: no extra service, no
+# network traffic, and prompts never leave the proxy to be judged (docs/aam-plugin.md §1, §6).
+#
+# Sessions: clients that send `x-quis-session: <id>` (or LiteLLM's session_id) get placeholders that stay
+# stable across a conversation. Open WebUI sends X-OpenWebUI-Chat-Id when ENABLE_FORWARD_USER_INFO_HEADERS=true
+# is set on it — set that, and the guardrail picks it up. Without an id each request is its own session.
+# Conversation ids are chosen by clients, so sessions are namespaced by the *authenticated* API key and the
+# end user (X-OpenWebUI-User-Id, the key's end user, or the body's `user`). One API key is one trust domain:
+# anyone holding the key who knows a conversation id can join it and ask the model to repeat a placeholder.
+# Give each person or tenant their own key. A proxy without auth (no master_key) shares no sessions at all.
+#
+# Run the proxy at INFO, never DEBUG / --detailed_debug: LiteLLM's own debug lines print the client's raw body
+# before any guardrail runs, and AAM cannot reach them.
+
+guardrails:
+  - guardrail_name: archangel-michael
+    litellm_params:
+      guardrail: aam_guardrail.AamGuardrail
+      mode: [pre_call, post_call]   # post_call also covers the streaming iterator hook
+      default_on: true              # every request, without clients opting in
+      # --- AAM settings (docs/aam-plugin.md §7) ---
+      # Inline settings override the config file and environment; uncomment only what you mean to override.
+      # They are the flags layer (flags > env QUIS_* > ~/.config/quis/config.yaml > defaults): an inline
+      # `restore_tool_calls: all` would silently undo a `prose_only` the user set in their file. Left commented,
+      # the file (or QUIS_CONFIG / aam_config) and the environment decide, with the defaults shown here.
+      # user_policy: aam.user         # text the user typed
+      # document_policy: aam.document # tool results, files, fetched pages
+      # judge_system: false           # judging system prompts is opt-in
+      # judge_tools: mcp              # mcp | all | none — judge MCP tool definitions (mcp__* names, Responses type: mcp)
+      # fail_mode: closed             # closed | open — with a hosted gate that doesn't answer: refuse, or send what
+      #                               # the local engine makes of the text; what the engine fails on is always refused
+      # restore_tool_calls: all       # all | prose_only — restore placeholders inside tool-call arguments (prose always)
+      # restore_categories: {}        # per-category overrides, e.g. { EMAIL: prose_only }; replaces the file's map
+      # restore_taint: true           # after an injection signal in a tool result or MCP tool definition, no SECRET
+      #                               # restores into tool-call arguments (prose still restores); no help against a shell
+      # custom_terms:                 # literals the model should never see — replaces the file's list
+      #   - { value: "Project Falcon", category: CODENAME }
+      #   - { value: "Acme Corp", category: ORG }
+      # aam_config: /etc/aam/config.yaml   # a §7 file other than ~/.config/quis/config.yaml (or set QUIS_CONFIG)
+      # --- guardrail options (not in the §7 file) ---
+      on_reject: reply              # reply = synthesized assistant message, no upstream call; error = HTTP 400
+                                    # (/v1/completions always gets the synthesized reply: see aam_guardrail.py)
+      max_segment_bytes: 1048576    # larger text segments are not judged: newest turn rejected, others withheld
+      cache_bytes: 1048576          # judgment cache per conversation; worst case max_sessions × cache_bytes
+      max_sessions: 256             # conversations kept in memory

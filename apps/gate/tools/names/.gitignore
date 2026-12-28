@@ -1,0 +1,8 @@
+# Downloaded sources, query results and the filtered Ngram counts: pinned by sha256 in
+# gate-core/data/names/manifest.json, never committed.
+cache/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

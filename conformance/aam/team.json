@@ -1,0 +1,4135 @@
+{
+  "description": "A team's guardrails on a person's computer, and the team's numbers (docs/aam-plugin.md). The gate writes and signs a document, quis takes it, the stricter of the team's and the person's own settings holds, and once a day quis sends counts that the gate adds up. Who runs what: the gate document_cases, version_cases, gate_cases, close_cases, seen_cases, code_cases; quis take_cases, start_cases, answer_cases, win_cases, change_cases, state_cases, report_cases, sync_cases, due_cases, code_cases, files, commands; aam-pi and the app commands (they never read quis's folder themselves). keys: test keys, which no release may trust; a signature is Ed25519 over signature_domain and the document's bytes, checked strictly. document_cases: the exact text the gate writes and the answer that carries it (Ed25519 is deterministic: the signature is that one). take_cases: what quis does with an answer, `have` being the document in force (null: none yet) and `team` the team it joined; refused changes nothing, and `gate_now_ms` is the gate's clock, by the answer's `Date`. start_cases: what a program that checks prompts does at its start, `copy` being the text of files.copy. answer_cases: what a sync's final answer means, after its retries (status null: none came). win_cases: the settings in force; signals_off is what the engine finds and leaves alone. change_cases: the one line after a change. report_cases: a finished day's report from its sums, byte for byte. sync_cases: a sync's body, byte for byte. due_cases: which day's report goes with the next sync. gate_cases: what the gate does with a report. close_cases: when the team's sum is closed. commands: what quis team prints with --json.",
+  "limits": {
+    "format": 1,
+    "document_bytes": 2097152,
+    "words": 1000,
+    "word_bytes": 256,
+    "max_version": 9007199254740991,
+    "checked": 1000000,
+    "count": 100000,
+    "report_bytes": 2048,
+    "oldest_day": 30,
+    "version_ahead_seconds": 86400,
+    "settle_seconds": 600,
+    "state_after_seconds": 86400,
+    "min_people": 5,
+    "sync_seconds": 300,
+    "code_minutes": 10
+  },
+  "vocabulary": {
+    "pii": [
+      {
+        "kind": "emails",
+        "name": "emails",
+        "signals": [
+          "sensitive.email"
+        ],
+        "categories": [
+          "EMAIL"
+        ]
+      },
+      {
+        "kind": "phones",
+        "name": "phone numbers",
+        "signals": [
+          "sensitive.phone"
+        ],
+        "categories": [
+          "PHONE"
+        ]
+      },
+      {
+        "kind": "cards",
+        "name": "card numbers",
+        "signals": [
+          "sensitive.card"
+        ],
+        "categories": [
+          "CARD"
+        ]
+      },
+      {
+        "kind": "social_security",
+        "name": "Social Security numbers",
+        "signals": [
+          "sensitive.ssn"
+        ],
+        "categories": [
+          "SSN"
+        ]
+      },
+      {
+        "kind": "birth_dates",
+        "name": "dates of birth",
+        "signals": [
+          "sensitive.date_of_birth"
+        ],
+        "categories": [
+          "DOB"
+        ]
+      },
+      {
+        "kind": "passports_licenses",
+        "name": "passport and driver’s license numbers",
+        "signals": [
+          "sensitive.passport",
+          "sensitive.driver_license"
+        ],
+        "categories": [
+          "PASSPORT",
+          "LICENSE"
+        ]
+      },
+      {
+        "kind": "medical_tax",
+        "name": "medical and tax numbers",
+        "signals": [
+          "sensitive.medical_record",
+          "sensitive.tax_id",
+          "sensitive.national_id"
+        ],
+        "categories": [
+          "RECORD",
+          "TAXID",
+          "NATIONALID"
+        ]
+      },
+      {
+        "kind": "bank_accounts",
+        "name": "bank account numbers",
+        "signals": [
+          "sensitive.iban",
+          "sensitive.bank_account",
+          "sensitive.routing_number"
+        ],
+        "categories": [
+          "IBAN",
+          "ACCOUNT",
+          "ROUTING"
+        ]
+      }
+    ],
+    "always": [
+      "secrets",
+      "attacks"
+    ],
+    "masked": [
+      "secrets",
+      "emails",
+      "phones",
+      "cards",
+      "social_security",
+      "birth_dates",
+      "passports_licenses",
+      "medical_tax",
+      "bank_accounts",
+      "names"
+    ],
+    "states": [
+      "on",
+      "partly",
+      "paused",
+      "failing"
+    ],
+    "refusals": [
+      "too_large",
+      "unreadable",
+      "unknown_key",
+      "bad_signature",
+      "newer_format",
+      "broken",
+      "foreign",
+      "ahead",
+      "older",
+      "conflict"
+    ],
+    "problems": [
+      "copy_missing",
+      "copy_bad",
+      "update_quis",
+      "removed",
+      "unknown_computer",
+      "key_bad",
+      "no_plan",
+      "unreachable",
+      "bad_answer"
+    ]
+  },
+  "numbers_sentence": "Your team sees how many texts quis checks here and how many things it catches, by kind, added up with everyone's, never the text itself. To say no: quis team numbers off.",
+  "signature_domain": "archangel.team.v1\n",
+  "keys": [
+    {
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "public_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "id": "team-56475aa75463474c"
+    },
+    {
+      "seed_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "public_hex": "29acbae141bccaf0b22e1a94d34d0bc7361e526d0bfe12c89794bc9322966dd7",
+      "id": "team-24f6ed6acbfe1009"
+    }
+  ],
+  "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11",
+  "document_cases": [
+    {
+      "name": "a_new_team",
+      "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11",
+      "version": 1798146000000,
+      "pii": [
+        "emails",
+        "phones",
+        "cards",
+        "social_security",
+        "birth_dates",
+        "passports_licenses",
+        "medical_tax",
+        "bank_accounts"
+      ],
+      "hold_when_failing": true,
+      "numbers": false,
+      "words": [],
+      "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146000000,\"pii\":[\"emails\",\"phones\",\"cards\",\"social_security\",\"birth_dates\",\"passports_licenses\",\"medical_tax\",\"bank_accounts\"],\"hold_when_failing\":true,\"numbers\":false,\"words\":[]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146000000,\"pii\":[\"emails\",\"phones\",\"cards\",\"social_security\",\"birth_dates\",\"passports_licenses\",\"medical_tax\",\"bank_accounts\"],\"hold_when_failing\":true,\"numbers\":false,\"words\":[]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "1f1IJmafaEar9pUGbmct39joeZcJzwuWdZU265wvABSnmBTf8b1rJySYAwYnzDZ2vMqGDiMdEa2IYkVrW4oBAw=="
+      }
+    },
+    {
+      "name": "nothing_asked_for",
+      "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11",
+      "version": 1798146000000,
+      "pii": [],
+      "hold_when_failing": false,
+      "numbers": false,
+      "words": [],
+      "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146000000,\"pii\":[],\"hold_when_failing\":false,\"numbers\":false,\"words\":[]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146000000,\"pii\":[],\"hold_when_failing\":false,\"numbers\":false,\"words\":[]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "Dv/LYyGigExBZ5mdjP8ZG/ouIgdEcZUdGiP5nQQEJsSjRYqP4RDPEBow5t+jC3lE8W1yrZCwYtRfLLOr5zPzDQ=="
+      }
+    },
+    {
+      "name": "two_kinds_the_numbers_and_words",
+      "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11",
+      "version": 1798146060000,
+      "pii": [
+        "phones",
+        "emails"
+      ],
+      "hold_when_failing": true,
+      "numbers": true,
+      "words": [
+        {
+          "value": "Project Falcon",
+          "category": "CODENAME"
+        },
+        {
+          "value": "Acme Corp",
+          "category": "ORG"
+        }
+      ],
+      "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA=="
+      }
+    },
+    {
+      "name": "words_in_any_script_and_with_signs",
+      "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11",
+      "version": 1798146060000,
+      "pii": [
+        "cards"
+      ],
+      "hold_when_failing": false,
+      "numbers": true,
+      "words": [
+        {
+          "value": "Société Générale",
+          "category": "ORG"
+        },
+        {
+          "value": "東京支店",
+          "category": "SITE"
+        },
+        {
+          "value": "The \"Blue\\Harbor\" offer/2",
+          "category": "DEAL"
+        },
+        {
+          "value": "a\tb\u0001c",
+          "category": "ODD_1"
+        },
+        {
+          "value": "🦅 <eagle> & 'co'",
+          "category": "CODENAME"
+        }
+      ],
+      "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"cards\"],\"hold_when_failing\":false,\"numbers\":true,\"words\":[{\"value\":\"Société Générale\",\"category\":\"ORG\"},{\"value\":\"東京支店\",\"category\":\"SITE\"},{\"value\":\"The \\\"Blue\\\\Harbor\\\" offer/2\",\"category\":\"DEAL\"},{\"value\":\"a\\tb\\u0001c\",\"category\":\"ODD_1\"},{\"value\":\"🦅 <eagle> & 'co'\",\"category\":\"CODENAME\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"cards\"],\"hold_when_failing\":false,\"numbers\":true,\"words\":[{\"value\":\"Société Générale\",\"category\":\"ORG\"},{\"value\":\"東京支店\",\"category\":\"SITE\"},{\"value\":\"The \\\"Blue\\\\Harbor\\\" offer/2\",\"category\":\"DEAL\"},{\"value\":\"a\\tb\\u0001c\",\"category\":\"ODD_1\"},{\"value\":\"🦅 <eagle> & 'co'\",\"category\":\"CODENAME\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "gxj9omHTFhMSVEB3ml2rj/PVT1Mp7/KXsmqQBsprsDcv+AI0EbURsUtzPWuQrl0Yg8iOY4eqf49Ep5S60uQxAQ=="
+      }
+    }
+  ],
+  "take_cases": [
+    {
+      "name": "the_first",
+      "have": null,
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "applied",
+      "why": null
+    },
+    {
+      "name": "a_higher_version",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "hhvjgNe2dC0rjwL6H2ntGyUuDKYkxQUMJ0kkLC5FL4hhFZYEpRr1Vc+j2qAlSya5qYG4cvblHIQdEDxkx61iCQ=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "applied",
+      "why": null
+    },
+    {
+      "name": "the_same_again",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "same",
+      "why": null
+    },
+    {
+      "name": "signed_with_the_second_key",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-24f6ed6acbfe1009",
+        "signature": "kSMoeu7ssjl6ehRDkI7vuoP8K9sTo+fAxZMoX+OvnCLaDZOtWy6a67QvS202OXM7vDBoiebWWZlOJUNpi9UeCw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "applied",
+      "why": null
+    },
+    {
+      "name": "a_kind_and_a_key_from_later",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"addresses\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}],\"colour\":\"blue\"}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "ltTfAHAZLPHQsClC7d5nRmM5iBuOeWbYmo+d9IiCFdYSH7IYLINmiD9ef4s5EJoE5c6QYQwKnsSLqmP+YbyeCw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "applied",
+      "why": null
+    },
+    {
+      "name": "kinds_in_another_order",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"phones\",\"emails\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "u7e0IN3P50TpJEnVDmWAjTpNOPF2j5/inw0qrLQa1o/CAtSIFSZ+aAgUVPJGS3gjg/gEiP5tPltZ/mgH59RPCw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "applied",
+      "why": null
+    },
+    {
+      "name": "spaces_in_the_text_are_signed_too",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\": 1, \"team\": \"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\", \"version\": 1798232460000, \"pii\": [\"emails\", \"phones\"], \"hold_when_failing\": true, \"numbers\": true, \"words\": [{\"value\": \"Project Falcon\", \"category\": \"CODENAME\"}, {\"value\": \"Acme Corp\", \"category\": \"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "iZ6ALxZ6mfWxf/849uO+48FMElZ1bxzjPSKXHZ9KCkPU6njRgmvJClqGI7kao4KSpTm30/gEqZnI9eJRv6vTDg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "applied",
+      "why": null
+    },
+    {
+      "name": "a_lower_version",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146000000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "cm8tedo0iiuwtoZxWgpk9yEh0JXt90S7JQuz/hDR6xWCr+Iiptimcq6qg0NRio6UJ91Z80iJiprOG7GqdaRMCQ=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "older"
+    },
+    {
+      "name": "the_same_version_with_other_words",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "LJm2q6vNQjuVFEmQtTXbNFl/Ponmfp2ZsXsSN3Aq3HBDBooe147ZPLFU1xhKQJ4JCWdMWteeq8JdiNo0OrhaCw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "conflict"
+    },
+    {
+      "name": "another_teams",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"7d1c2a90-1b7e-4f0a-8a53-c5c1f2e4b922\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "wuju8VFc/eTLChXa3uYs9bJs6kdog8/Boz7EfN1K4Xt9uRZCCFdI8rCcNetxIQ0Tt43Hve42Ty+8p8OVkaj6Cg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "foreign"
+    },
+    {
+      "name": "another_teams_at_the_start",
+      "have": null,
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"7d1c2a90-1b7e-4f0a-8a53-c5c1f2e4b922\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "esY8/GXfHUUUYKXxowFytZFwtPOZ6u75q8VmaD8gJKABve3WOzkJpYS+W72SHz0bDZySFd4v7KL4n/kmfGj9Dg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "foreign"
+    },
+    {
+      "name": "a_byte_changed_after_signing",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":false,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "bad_signature"
+    },
+    {
+      "name": "signed_without_the_domain",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "pu3lE+55nVlPHANMpaJLF1yFNB/Sn/UH9zsNg0E0b/NR1cEY+c80qV9mGXmdR7+WGmIwAqh2eVktE9ZoPb+gDg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "bad_signature"
+    },
+    {
+      "name": "a_strange_key_under_a_known_name",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "nEbXI4kb66hpCwFTwQuhtPvtfUp9Yu/GSjziLnzCBZeOn3ySr0m2TRk384oOlISJwIdhjKlVVHBaqX33PBr3Dg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "bad_signature"
+    },
+    {
+      "name": "the_second_keys_name_on_the_firsts_signature",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-24f6ed6acbfe1009",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "bad_signature"
+    },
+    {
+      "name": "a_signature_with_a_scalar_too_large",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBMxjpxr6R7zzAtPFhLNUS1E5P0DFvpO2lY/bsoz5hkhHA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "bad_signature"
+    },
+    {
+      "name": "a_signature_cut_short",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0"
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "bad_signature"
+    },
+    {
+      "name": "no_signature",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": ""
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "bad_signature"
+    },
+    {
+      "name": "a_strange_key",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-03396219237f75a6",
+        "signature": "nEbXI4kb66hpCwFTwQuhtPvtfUp9Yu/GSjziLnzCBZeOn3ySr0m2TRk384oOlISJwIdhjKlVVHBaqX33PBr3Dg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "unknown_key"
+    },
+    {
+      "name": "an_answer_without_a_document",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "key_id": "team-56475aa75463474c",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "unreadable"
+    },
+    {
+      "name": "a_document_that_is_no_string",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": {
+          "v": 1,
+          "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11",
+          "version": 1798146060000,
+          "pii": [
+            "emails",
+            "phones"
+          ],
+          "hold_when_failing": true,
+          "numbers": true,
+          "words": [
+            {
+              "value": "Project Falcon",
+              "category": "CODENAME"
+            },
+            {
+              "value": "Acme Corp",
+              "category": "ORG"
+            }
+          ]
+        },
+        "key_id": "team-56475aa75463474c",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "unreadable"
+    },
+    {
+      "name": "an_answer_that_is_a_list",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": [],
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "unreadable"
+    },
+    {
+      "name": "a_newer_format",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":2,\"rules\":{}}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "ZU4Al267uFEuM5sGRa8Mty7fTBGpW7p3APy5h8+Fl88EVW2DVb40p4+pLLs1nVbLTuBa0UUrqA3hwrcIxptdBA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "newer_format"
+    },
+    {
+      "name": "no_json",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{",
+        "key_id": "team-56475aa75463474c",
+        "signature": "Ke+Fq/5tGPB17P+eNt0rDNQZ7ulsCCaNyhEreHKYlIhEnVH1xZHilWZjLWjVNAzHsoragihhV+YM8P3by4MABw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "a_key_twice",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}],\"numbers\":false}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "mCwi5/antGUrLOOq9RAMRcXHenRZR1BoS1iQxPEx9oWF3DIoROaCobVRkki4T5G9WHRAHWcsg6VOtMV/005uDQ=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "no_pii",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "OBvig7anj+VLK3uVGpa42dvGBb1fqXkGS3DqaQoLOhX1y1sAWHCHJXVAS19DIhwNEic66nB+vvbA5u7tDoLhCg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "no_words",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "dqJyJERHdoy79oYPgyLLJxkKrH1bM6dTr/utmJRbxPCPI02YDppHnd6ge0wYsMeiQcGwz/8DM948jpft8reDCQ=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "no_format",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "+lTEBb4WQFSjeLOdTm+8Zz8wSU/rag02lFoc5KO0ijOM30DOObuDAuxI5YyMebBTRb8L2op+X00u83rZOT4fBw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "no_team",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "VSVN7b1oYEsKjGBzFhjTSZItP2GC1vyQ25UnV0zh+e2s/gmWdNM2M7Ad6bsoUjf6EdTONpUU48W/xBX8nSVECg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "a_format_that_is_text",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":\"1\",\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "bClJ23PzZxQ+Uh5Vq9/L9IER9cXvs780Q2o50ZDUscopvP1T6HA/mBdNQxm+Z9v3PCDeJKdgLNIvo2vU4nObCg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "a_version_that_is_a_fraction",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000.5,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "u75BoR697M/BKcNcnv0vNq8YKoj0PytIg+BsV6h+2trz4HbvM7zSTU3PYYWCa2u5YEziJxozoLy+Sp1ezo87Ag=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "version_zero",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":0,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "7StLCu9qvKn+d0XWidhECZdp5uxlCfIGsIbakzqEWKPsqeBD7IoEtAkHxmdS9ebf+THfLlZVAYGDhI1l+uiRAw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "a_version_too_large",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":9007199254740992,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "fcktEgnmD29eIBmvsl5qdiMlN+MDBEl9fnN40nYZiJNE3u1aBkbh8yIR0SAyXp/kfXjcTRAA3Efkvge4Sp/3CQ=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "a_kind_twice",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"emails\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "b29rr+dfZalJ0lHT8sr5Lw/VfQJBEoc4/8AByRwchA3R4mwcCFGiB2hkG+S8/lAcv1viA9JR1KNKpr56puLAAg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "numbers_as_text",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":\"yes\",\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "F7YrzWfqqjyUbbmcbwjwl9d8WkiKDIG0TqDrEn22fNyTwr/hZGGXX67JOK8WyYQHvCv9X5ZbwAccqLkOZeQ3Aw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "hold_as_a_number",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":1,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "r1M3Dvn9nd2iFE330oLTQ08ZpHZYW9CoM+NXUG/FSrBmrYCAt98YqpH8zPh133HC9WSG9SaYgPvk1h83AHn0BQ=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "an_empty_word",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "XVHaMKH1JbbIdHZPB5g92D7z3uzY20HS02P70TYjn5xYfmvXRZX/mXqqZQS7/TUaoLy5wK8rUJ6+uyUgk4ghCw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "a_word_with_a_nul",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"a\\u0000b\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "i+r7UYLEANjAtqfxyySwy8JuoXADbrMQ2HTEaFfGYSXU8967goDg7bFSJRa4u6qJePp5N1GokNe3yzHF8IvZCw=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "a_word_too_long_in_bytes",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééx\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "AFuI17POIXO7lSUrVP/n5BY9+Zpb5YnLQrHdzP1tT5MVNTDzw+zI2EoaDXzdyZ0+i8LPlzUolTM83JXS93n7Dg=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "a_words_category_in_small_letters",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798232460000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Acme\",\"category\":\"org\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "ZBQV7/WbL9REkL3XW8FDL+gB6aXAmIPjwstgYLfsRmm/LO7CeoWdUFORHqjP0xv0WRrKMoxJjqmLdvjXA3TTCA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "broken"
+    },
+    {
+      "name": "a_version_a_day_ahead_of_the_gates_clock",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798318860000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "vHtv/xoB1F9v6pQiaKUDSBGHHCZ8t2uhkDBbYijDHKM/RX/SfB4yDN3GKeOztt1TtUd4h/JoQvyz+yKfjvqwDQ=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "applied",
+      "why": null
+    },
+    {
+      "name": "a_version_further_ahead",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798318860001,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "fbm2PeAM8qUPze/UGeEFzUmKHg6RG62kUiWa4jcIZh1WZ7FVS5Rlo0XqGip7MRu34p9MJBGxMSJgrwsKkXSTBA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "ahead"
+    },
+    {
+      "name": "the_highest_version_at_the_start",
+      "have": null,
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":9007199254740991,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "iMOSZObdTLcnizeAE72dyo7YIuO2dDV9hZIISO10yWvfZNgAMZcqhSNiz9QDfeD3teLZtegRX87R563T+E2wCA=="
+      },
+      "gate_now_ms": 1798232460000,
+      "take": "refused",
+      "why": "ahead"
+    },
+    {
+      "name": "the_same_again_while_the_gates_clock_is_a_month_behind",
+      "have": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+      "answer": {
+        "document": "{\"v\":1,\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"version\":1798146060000,\"pii\":[\"emails\",\"phones\"],\"hold_when_failing\":true,\"numbers\":true,\"words\":[{\"value\":\"Project Falcon\",\"category\":\"CODENAME\"},{\"value\":\"Acme Corp\",\"category\":\"ORG\"}]}",
+        "key_id": "team-56475aa75463474c",
+        "signature": "MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA=="
+      },
+      "gate_now_ms": 1795554060000,
+      "take": "same",
+      "why": null
+    }
+  ],
+  "start_cases": [
+    {
+      "name": "in_no_team",
+      "joined": null,
+      "copy": null,
+      "expected": {
+        "prompts": "checked",
+        "version": null,
+        "problem": null
+      }
+    },
+    {
+      "name": "a_copy_left_behind_is_nobodys",
+      "joined": null,
+      "copy": "{\"document\":\"{\\\"v\\\":1,\\\"team\\\":\\\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\\\",\\\"version\\\":1798146060000,\\\"pii\\\":[\\\"emails\\\",\\\"phones\\\"],\\\"hold_when_failing\\\":true,\\\"numbers\\\":true,\\\"words\\\":[{\\\"value\\\":\\\"Project Falcon\\\",\\\"category\\\":\\\"CODENAME\\\"},{\\\"value\\\":\\\"Acme Corp\\\",\\\"category\\\":\\\"ORG\\\"}]}\",\"key_id\":\"team-56475aa75463474c\",\"signature\":\"MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA==\"}",
+      "expected": {
+        "prompts": "checked",
+        "version": null,
+        "problem": null
+      }
+    },
+    {
+      "name": "a_good_copy",
+      "joined": {
+        "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11"
+      },
+      "copy": "{\"document\":\"{\\\"v\\\":1,\\\"team\\\":\\\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\\\",\\\"version\\\":1798146060000,\\\"pii\\\":[\\\"emails\\\",\\\"phones\\\"],\\\"hold_when_failing\\\":true,\\\"numbers\\\":true,\\\"words\\\":[{\\\"value\\\":\\\"Project Falcon\\\",\\\"category\\\":\\\"CODENAME\\\"},{\\\"value\\\":\\\"Acme Corp\\\",\\\"category\\\":\\\"ORG\\\"}]}\",\"key_id\":\"team-56475aa75463474c\",\"signature\":\"MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA==\"}",
+      "expected": {
+        "prompts": "checked",
+        "version": 1798146060000,
+        "problem": null
+      }
+    },
+    {
+      "name": "a_copy_with_a_kind_from_later",
+      "joined": {
+        "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11"
+      },
+      "copy": "{\"document\":\"{\\\"v\\\":1,\\\"team\\\":\\\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\\\",\\\"version\\\":1798146060000,\\\"pii\\\":[\\\"emails\\\",\\\"addresses\\\"],\\\"hold_when_failing\\\":true,\\\"numbers\\\":true,\\\"words\\\":[{\\\"value\\\":\\\"Project Falcon\\\",\\\"category\\\":\\\"CODENAME\\\"},{\\\"value\\\":\\\"Acme Corp\\\",\\\"category\\\":\\\"ORG\\\"}]}\",\"key_id\":\"team-56475aa75463474c\",\"signature\":\"0NCKgsuWjQPtZhkzhGd+O7KD4HS/xdTU0XtvjNv1o/PPENsArU1pvf+hqLUs3R2rtuBKlQdqUwmM6dcV9a5NAA==\"}",
+      "expected": {
+        "prompts": "checked",
+        "version": 1798146060000,
+        "problem": "update_quis"
+      }
+    },
+    {
+      "name": "no_copy",
+      "joined": {
+        "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11"
+      },
+      "copy": null,
+      "expected": {
+        "prompts": "refused",
+        "version": null,
+        "problem": "copy_missing"
+      }
+    },
+    {
+      "name": "an_empty_copy",
+      "joined": {
+        "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11"
+      },
+      "copy": "",
+      "expected": {
+        "prompts": "refused",
+        "version": null,
+        "problem": "copy_bad"
+      }
+    },
+    {
+      "name": "a_copy_cut_short",
+      "joined": {
+        "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11"
+      },
+      "copy": "{\"document\":\"{\\\"v\\\":1,\\\"team\\\":\\\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\\\",\\\"version\\\":1798146060000,\\\"pii\\\":[\\\"emails\\\",\\\"phones\\\"],\\\"hold_when_failing\\\":true,\\\"numbers\\\":true,\\\"words\\\":[{\\\"value\\\":\\\"Pr",
+      "expected": {
+        "prompts": "refused",
+        "version": null,
+        "problem": "copy_bad"
+      }
+    },
+    {
+      "name": "a_copy_somebody_changed",
+      "joined": {
+        "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11"
+      },
+      "copy": "{\"document\":\"{\\\"v\\\":1,\\\"team\\\":\\\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\\\",\\\"version\\\":1798146060000,\\\"pii\\\":[\\\"emails\\\",\\\"emails\\\"],\\\"hold_when_failing\\\":true,\\\"numbers\\\":true,\\\"words\\\":[{\\\"value\\\":\\\"Project Falcon\\\",\\\"category\\\":\\\"CODENAME\\\"},{\\\"value\\\":\\\"Acme Corp\\\",\\\"category\\\":\\\"ORG\\\"}]}\",\"key_id\":\"team-56475aa75463474c\",\"signature\":\"MglDv5/ERBoXsP7ueVPJvKaO/lUuSTPmfWmMBVw0GBNEuqYOz7vgdDWyHm/uV04v5P0DFvpO2lY/bsoz5hkhDA==\"}",
+      "expected": {
+        "prompts": "refused",
+        "version": null,
+        "problem": "copy_bad"
+      }
+    },
+    {
+      "name": "another_teams_copy",
+      "joined": {
+        "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11"
+      },
+      "copy": "{\"document\":\"{\\\"v\\\":1,\\\"team\\\":\\\"7d1c2a90-1b7e-4f0a-8a53-c5c1f2e4b922\\\",\\\"version\\\":1798146060000,\\\"pii\\\":[\\\"emails\\\",\\\"phones\\\"],\\\"hold_when_failing\\\":true,\\\"numbers\\\":true,\\\"words\\\":[{\\\"value\\\":\\\"Project Falcon\\\",\\\"category\\\":\\\"CODENAME\\\"},{\\\"value\\\":\\\"Acme Corp\\\",\\\"category\\\":\\\"ORG\\\"}]}\",\"key_id\":\"team-56475aa75463474c\",\"signature\":\"esY8/GXfHUUUYKXxowFytZFwtPOZ6u75q8VmaD8gJKABve3WOzkJpYS+W72SHz0bDZySFd4v7KL4n/kmfGj9Dg==\"}",
+      "expected": {
+        "prompts": "refused",
+        "version": null,
+        "problem": "copy_bad"
+      }
+    },
+    {
+      "name": "a_copy_in_a_newer_format",
+      "joined": {
+        "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11"
+      },
+      "copy": "{\"document\":\"{\\\"v\\\":2,\\\"rules\\\":{}}\",\"key_id\":\"team-56475aa75463474c\",\"signature\":\"ZU4Al267uFEuM5sGRa8Mty7fTBGpW7p3APy5h8+Fl88EVW2DVb40p4+pLLs1nVbLTuBa0UUrqA3hwrcIxptdBA==\"}",
+      "expected": {
+        "prompts": "refused",
+        "version": null,
+        "problem": "update_quis"
+      }
+    },
+    {
+      "name": "a_copy_under_a_key_from_later",
+      "joined": {
+        "team": "0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11"
+      },
+      "copy": "{\"document\":\"{\\\"v\\\":1,\\\"team\\\":\\\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\\\",\\\"version\\\":1798146060000,\\\"pii\\\":[\\\"emails\\\",\\\"phones\\\"],\\\"hold_when_failing\\\":true,\\\"numbers\\\":true,\\\"words\\\":[{\\\"value\\\":\\\"Project Falcon\\\",\\\"category\\\":\\\"CODENAME\\\"},{\\\"value\\\":\\\"Acme Corp\\\",\\\"category\\\":\\\"ORG\\\"}]}\",\"key_id\":\"team-03396219237f75a6\",\"signature\":\"nEbXI4kb66hpCwFTwQuhtPvtfUp9Yu/GSjziLnzCBZeOn3ySr0m2TRk384oOlISJwIdhjKlVVHBaqX33PBr3Dg==\"}",
+      "expected": {
+        "prompts": "refused",
+        "version": null,
+        "problem": "update_quis"
+      }
+    }
+  ],
+  "answer_cases": [
+    {
+      "status": 200,
+      "code": null,
+      "expected": {
+        "guardrails": "take",
+        "numbers": "go_on",
+        "problem": null
+      }
+    },
+    {
+      "status": 401,
+      "code": "computer_removed",
+      "expected": {
+        "guardrails": "leave",
+        "numbers": "stop",
+        "problem": "removed"
+      }
+    },
+    {
+      "status": 401,
+      "code": "unauthorized",
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unknown_computer"
+      }
+    },
+    {
+      "status": 401,
+      "code": null,
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    },
+    {
+      "status": 402,
+      "code": "plan_required",
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "no_plan"
+      }
+    },
+    {
+      "status": 402,
+      "code": "hosted_paused",
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "no_plan"
+      }
+    },
+    {
+      "status": 403,
+      "code": null,
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    },
+    {
+      "status": 403,
+      "code": "account_deleted",
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    },
+    {
+      "status": 404,
+      "code": "not_found",
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    },
+    {
+      "status": 404,
+      "code": null,
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    },
+    {
+      "status": 429,
+      "code": "rate_limited",
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    },
+    {
+      "status": 500,
+      "code": "internal",
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    },
+    {
+      "status": 502,
+      "code": null,
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    },
+    {
+      "status": 503,
+      "code": "not_ready",
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    },
+    {
+      "status": null,
+      "code": null,
+      "expected": {
+        "guardrails": "keep",
+        "numbers": "wait",
+        "problem": "unreachable"
+      }
+    }
+  ],
+  "version_cases": [
+    {
+      "before": 0,
+      "now_ms": 1798146000000,
+      "next": 1798146000000
+    },
+    {
+      "before": 1798146000000,
+      "now_ms": 1798146060000,
+      "next": 1798146060000
+    },
+    {
+      "before": 1798146000000,
+      "now_ms": 1798146000000,
+      "next": 1798146000001
+    },
+    {
+      "before": 1798146060000,
+      "now_ms": 1798146000000,
+      "next": 1798146060001
+    },
+    {
+      "before": 1798146000005,
+      "now_ms": 1798146000005,
+      "next": 1798146000006
+    }
+  ],
+  "win_cases": [
+    {
+      "name": "no_team_changes_nothing",
+      "team": null,
+      "own": {
+        "user": "default",
+        "document": "aam.document",
+        "fail_mode": "open",
+        "judge_tools": "none",
+        "names": false,
+        "hybrid": false,
+        "words": [
+          {
+            "value": "Project Falcon",
+            "category": "CODENAME"
+          }
+        ],
+        "off": []
+      },
+      "expected": {
+        "user": "default",
+        "document": "aam.document",
+        "fail_mode": "open",
+        "judge_tools": "none",
+        "names": false,
+        "signals_off": [],
+        "words": [
+          {
+            "value": "Project Falcon",
+            "category": "CODENAME"
+          }
+        ],
+        "off": []
+      }
+    },
+    {
+      "name": "everything_is_on_by_itself",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "a_kind_the_team_leaves_to_each_person",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": [
+          "phones"
+        ]
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [
+          "sensitive.phone"
+        ],
+        "words": [],
+        "off": [
+          "phones"
+        ]
+      }
+    },
+    {
+      "name": "a_kind_with_several_signals",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": [
+          "bank_accounts"
+        ]
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [
+          "sensitive.bank_account",
+          "sensitive.iban",
+          "sensitive.routing_number"
+        ],
+        "words": [],
+        "off": [
+          "bank_accounts"
+        ]
+      }
+    },
+    {
+      "name": "the_team_wins_and_the_choice_is_forgotten",
+      "team": {
+        "pii": [
+          "emails",
+          "phones",
+          "cards",
+          "social_security",
+          "birth_dates",
+          "passports_licenses",
+          "medical_tax",
+          "bank_accounts"
+        ],
+        "hold_when_failing": true,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": [
+          "phones",
+          "emails"
+        ]
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "each_kind_on_its_own",
+      "team": {
+        "pii": [
+          "emails"
+        ],
+        "hold_when_failing": true,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": [
+          "phones",
+          "emails"
+        ]
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [
+          "sensitive.phone"
+        ],
+        "words": [],
+        "off": [
+          "phones"
+        ]
+      }
+    },
+    {
+      "name": "in_hybrid_mode_all_stays_masked",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": true,
+        "words": [],
+        "off": [
+          "phones"
+        ]
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": [
+          "phones"
+        ]
+      }
+    },
+    {
+      "name": "a_policy_that_only_reports_counts_no_more",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "default",
+        "document": "default",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.document",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "attack_phrases_a_person_has_removed_stay_removed",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "aam.document",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.document",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "those_of_what_they_type_only_if_they_chose_so",
+      "team": {
+        "pii": [
+          "emails",
+          "phones",
+          "cards",
+          "social_security",
+          "birth_dates",
+          "passports_licenses",
+          "medical_tax",
+          "bank_accounts"
+        ],
+        "hold_when_failing": true,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.user",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "the_same_in_hybrid_mode",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "aam.document",
+        "document": "aam.user",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": true,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.document",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "the_team_holds_what_fails",
+      "team": {
+        "pii": [
+          "emails",
+          "phones",
+          "cards",
+          "social_security",
+          "birth_dates",
+          "passports_licenses",
+          "medical_tax",
+          "bank_accounts"
+        ],
+        "hold_when_failing": true,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "open",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "the_team_leaves_what_fails_to_each_person",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "open",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "open",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "tools_descriptions_are_checked",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "none",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "more_of_them_is_the_persons_own",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "all",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "all",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "names_are_the_persons_own",
+      "team": {
+        "pii": [
+          "emails",
+          "phones",
+          "cards",
+          "social_security",
+          "birth_dates",
+          "passports_licenses",
+          "medical_tax",
+          "bank_accounts"
+        ],
+        "hold_when_failing": true,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": true,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": true,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "the_teams_words_join_the_persons",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": [
+          {
+            "value": "Project Falcon",
+            "category": "CODENAME"
+          },
+          {
+            "value": "Acme Corp",
+            "category": "ORG"
+          }
+        ]
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [
+          {
+            "value": "Ward 7",
+            "category": "SITE"
+          }
+        ],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [
+          {
+            "value": "Ward 7",
+            "category": "SITE"
+          },
+          {
+            "value": "Project Falcon",
+            "category": "CODENAME"
+          },
+          {
+            "value": "Acme Corp",
+            "category": "ORG"
+          }
+        ],
+        "off": []
+      }
+    },
+    {
+      "name": "the_person_named_a_word_first",
+      "team": {
+        "pii": [],
+        "hold_when_failing": false,
+        "words": [
+          {
+            "value": "Project Falcon",
+            "category": "CODENAME"
+          }
+        ]
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [
+          {
+            "value": "Project Falcon",
+            "category": "SECRET_PLAN"
+          }
+        ],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [
+          {
+            "value": "Project Falcon",
+            "category": "SECRET_PLAN"
+          }
+        ],
+        "off": []
+      }
+    },
+    {
+      "name": "a_word_the_team_deleted_is_gone",
+      "team": {
+        "pii": [
+          "emails",
+          "phones",
+          "cards",
+          "social_security",
+          "birth_dates",
+          "passports_licenses",
+          "medical_tax",
+          "bank_accounts"
+        ],
+        "hold_when_failing": true,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [],
+        "off": []
+      }
+    },
+    {
+      "name": "a_word_the_team_deleted_stays_when_it_is_the_persons_too",
+      "team": {
+        "pii": [
+          "emails",
+          "phones",
+          "cards",
+          "social_security",
+          "birth_dates",
+          "passports_licenses",
+          "medical_tax",
+          "bank_accounts"
+        ],
+        "hold_when_failing": true,
+        "words": []
+      },
+      "own": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "hybrid": false,
+        "words": [
+          {
+            "value": "Project Falcon",
+            "category": "CODENAME"
+          }
+        ],
+        "off": []
+      },
+      "expected": {
+        "user": "aam.user",
+        "document": "aam.document",
+        "fail_mode": "closed",
+        "judge_tools": "mcp",
+        "names": false,
+        "signals_off": [],
+        "words": [
+          {
+            "value": "Project Falcon",
+            "category": "CODENAME"
+          }
+        ],
+        "off": []
+      }
+    }
+  ],
+  "change_cases": [
+    {
+      "name": "nothing_a_person_sees",
+      "before": {
+        "pii": [
+          "emails"
+        ],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "after": {
+        "pii": [
+          "emails"
+        ],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "off": [],
+      "says": null
+    },
+    {
+      "name": "a_kind_goes_on",
+      "before": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "after": {
+        "pii": [
+          "phones"
+        ],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "off": [],
+      "says": "Your team changed the guardrails. Phone numbers are on for everyone now."
+    },
+    {
+      "name": "a_kind_somebody_had_off",
+      "before": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "after": {
+        "pii": [
+          "emails",
+          "phones"
+        ],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "off": [
+        "phones"
+      ],
+      "says": "Your team changed the guardrails. Emails and phone numbers are on for everyone now. Phone numbers are masked here again."
+    },
+    {
+      "name": "names_with_an_and_of_their_own",
+      "before": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "after": {
+        "pii": [
+          "emails",
+          "passports_licenses",
+          "medical_tax"
+        ],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "off": [],
+      "says": "Your team changed the guardrails. Emails, passport and driver’s license numbers, and medical and tax numbers are on for everyone now."
+    },
+    {
+      "name": "a_kind_is_left_to_each_person",
+      "before": {
+        "pii": [
+          "emails",
+          "phones"
+        ],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "after": {
+        "pii": [
+          "emails"
+        ],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "off": [],
+      "says": "Your team changed the guardrails. Each person decides about phone numbers now: masked here until you turn that off."
+    },
+    {
+      "name": "what_happens_on_a_failure",
+      "before": {
+        "pii": [],
+        "hold_when_failing": false,
+        "numbers": false,
+        "words": []
+      },
+      "after": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "off": [],
+      "says": "Your team changed the guardrails. When a check fails, nothing is sent, for everyone."
+    },
+    {
+      "name": "that_is_left_to_each_person",
+      "before": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "after": {
+        "pii": [],
+        "hold_when_failing": false,
+        "numbers": false,
+        "words": []
+      },
+      "off": [],
+      "says": "Your team changed the guardrails. Each person decides now what happens when a check fails."
+    },
+    {
+      "name": "words_come_and_go",
+      "before": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": [
+          {
+            "value": "Project Falcon",
+            "category": "CODENAME"
+          }
+        ]
+      },
+      "after": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": [
+          {
+            "value": "Acme Corp",
+            "category": "ORG"
+          },
+          {
+            "value": "Blue Harbor",
+            "category": "DEAL"
+          }
+        ]
+      },
+      "off": [],
+      "says": "Your team changed the guardrails. 2 words were added to the team's list. 1 word was taken off the team's list."
+    },
+    {
+      "name": "the_numbers_go_on",
+      "before": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "after": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": true,
+        "words": []
+      },
+      "off": [],
+      "says": null
+    },
+    {
+      "name": "the_numbers_go_off",
+      "before": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": true,
+        "words": []
+      },
+      "after": {
+        "pii": [],
+        "hold_when_failing": true,
+        "numbers": false,
+        "words": []
+      },
+      "off": [],
+      "says": "Your team changed the guardrails. Your team no longer sees numbers from here."
+    }
+  ],
+  "state_cases": [
+    {
+      "now": "2026-12-24T12:00:00Z",
+      "failing_since": null,
+      "paused_since": null,
+      "folders_off": false,
+      "state": "on"
+    },
+    {
+      "now": "2026-12-24T12:00:00Z",
+      "failing_since": null,
+      "paused_since": null,
+      "folders_off": true,
+      "state": "partly"
+    },
+    {
+      "now": "2026-12-24T12:00:00Z",
+      "failing_since": null,
+      "paused_since": "2026-12-24T11:50:00Z",
+      "folders_off": false,
+      "state": "on"
+    },
+    {
+      "now": "2026-12-24T12:00:00Z",
+      "failing_since": null,
+      "paused_since": "2026-12-23T12:00:01Z",
+      "folders_off": true,
+      "state": "partly"
+    },
+    {
+      "now": "2026-12-24T12:00:00Z",
+      "failing_since": null,
+      "paused_since": "2026-12-23T12:00:00Z",
+      "folders_off": true,
+      "state": "paused"
+    },
+    {
+      "now": "2026-12-24T12:00:00Z",
+      "failing_since": "2026-12-24T03:00:00Z",
+      "paused_since": null,
+      "folders_off": false,
+      "state": "on"
+    },
+    {
+      "now": "2026-12-24T12:00:00Z",
+      "failing_since": "2026-12-22T09:00:00Z",
+      "paused_since": "2026-12-20T09:00:00Z",
+      "folders_off": true,
+      "state": "failing"
+    }
+  ],
+  "report_cases": [
+    {
+      "name": "a_day",
+      "day": "2026-12-23",
+      "sums": {
+        "judged": 412,
+        "judged_hosted": 0,
+        "masked": {
+          "SECRET": 3,
+          "EMAIL": 21
+        },
+        "cut": {
+          "pattern": 1
+        },
+        "blocked": {
+          "attack": 2
+        },
+        "stopped": {}
+      },
+      "counts": "{\"day\":\"2026-12-23\",\"checked\":412,\"masked\":{\"secrets\":3,\"emails\":21},\"removed\":1,\"blocked\":2}"
+    },
+    {
+      "name": "nothing_checked",
+      "day": "2026-12-23",
+      "sums": {
+        "judged": 0,
+        "judged_hosted": 0,
+        "masked": {},
+        "cut": {},
+        "blocked": {},
+        "stopped": {}
+      },
+      "counts": null
+    },
+    {
+      "name": "checked_and_nothing_found",
+      "day": "2026-12-23",
+      "sums": {
+        "judged": 7,
+        "judged_hosted": 0,
+        "masked": {},
+        "cut": {},
+        "blocked": {},
+        "stopped": {}
+      },
+      "counts": "{\"day\":\"2026-12-23\",\"checked\":7,\"masked\":{},\"removed\":0,\"blocked\":0}"
+    },
+    {
+      "name": "every_kind",
+      "day": "2026-12-23",
+      "sums": {
+        "judged": 1,
+        "judged_hosted": 0,
+        "masked": {
+          "ACCOUNT": 1,
+          "CARD": 2,
+          "DOB": 3,
+          "EMAIL": 4,
+          "IBAN": 5,
+          "LICENSE": 6,
+          "NATIONALID": 7,
+          "PASSPORT": 8,
+          "PERSON": 9,
+          "PHONE": 10,
+          "RECORD": 11,
+          "ROUTING": 12,
+          "SECRET": 13,
+          "SSN": 14,
+          "TAXID": 15
+        },
+        "cut": {},
+        "blocked": {},
+        "stopped": {}
+      },
+      "counts": "{\"day\":\"2026-12-23\",\"checked\":1,\"masked\":{\"secrets\":13,\"emails\":4,\"phones\":10,\"cards\":2,\"social_security\":14,\"birth_dates\":3,\"passports_licenses\":14,\"medical_tax\":33,\"bank_accounts\":18,\"names\":9},\"removed\":0,\"blocked\":0}"
+    },
+    {
+      "name": "an_own_word_is_nowhere",
+      "day": "2026-12-23",
+      "sums": {
+        "judged": 9,
+        "judged_hosted": 0,
+        "masked": {
+          "CUSTOM": 40
+        },
+        "cut": {},
+        "blocked": {
+          "own_word": 3
+        },
+        "stopped": {}
+      },
+      "counts": "{\"day\":\"2026-12-23\",\"checked\":9,\"masked\":{},\"removed\":0,\"blocked\":0}"
+    },
+    {
+      "name": "only_what_was_caught_is_a_block",
+      "day": "2026-12-23",
+      "sums": {
+        "judged": 9,
+        "judged_hosted": 0,
+        "masked": {},
+        "cut": {},
+        "blocked": {
+          "attack": 1,
+          "sensitive": 2,
+          "not_judged": 50,
+          "later": 1
+        },
+        "stopped": {
+          "kept_back": 8
+        }
+      },
+      "counts": "{\"day\":\"2026-12-23\",\"checked\":9,\"masked\":{},\"removed\":0,\"blocked\":3}"
+    },
+    {
+      "name": "a_kind_from_later_is_left_out",
+      "day": "2026-12-23",
+      "sums": {
+        "judged": 9,
+        "judged_hosted": 0,
+        "masked": {
+          "ADDRESS": 5,
+          "CARD": 1
+        },
+        "cut": {},
+        "blocked": {},
+        "stopped": {}
+      },
+      "counts": "{\"day\":\"2026-12-23\",\"checked\":9,\"masked\":{\"cards\":1},\"removed\":0,\"blocked\":0}"
+    },
+    {
+      "name": "texts_that_were_cut_by_any_rule",
+      "day": "2026-12-23",
+      "sums": {
+        "judged": 9,
+        "judged_hosted": 0,
+        "masked": {},
+        "cut": {
+          "pattern": 2,
+          "structural": 1,
+          "statistical": 1
+        },
+        "blocked": {},
+        "stopped": {}
+      },
+      "counts": "{\"day\":\"2026-12-23\",\"checked\":9,\"masked\":{},\"removed\":4,\"blocked\":0}"
+    },
+    {
+      "name": "a_day_past_the_limits",
+      "day": "2026-12-23",
+      "sums": {
+        "judged": 1099511627776,
+        "judged_hosted": 0,
+        "masked": {
+          "SECRET": 1099511627776
+        },
+        "cut": {
+          "pattern": 1099511627776
+        },
+        "blocked": {
+          "attack": 1099511627776
+        },
+        "stopped": {}
+      },
+      "counts": "{\"day\":\"2026-12-23\",\"checked\":1000000,\"masked\":{\"secrets\":100000},\"removed\":100000,\"blocked\":100000}"
+    }
+  ],
+  "sync_cases": [
+    {
+      "name": "nothing_new",
+      "have": 1798146060000,
+      "quis": "1.4.0",
+      "state": "on",
+      "counts": null,
+      "body": "{\"have\":1798146060000,\"quis\":\"1.4.0\",\"state\":\"on\"}"
+    },
+    {
+      "name": "a_days_report",
+      "have": 1798146060000,
+      "quis": "1.4.0",
+      "state": "partly",
+      "counts": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "body": "{\"have\":1798146060000,\"quis\":\"1.4.0\",\"state\":\"partly\",\"counts\":{\"day\":\"2026-12-23\",\"checked\":412,\"masked\":{\"secrets\":3,\"emails\":21},\"removed\":1,\"blocked\":2}}"
+    }
+  ],
+  "due_cases": [
+    {
+      "name": "the_oldest_first",
+      "now": "2026-12-24T08:00:00Z",
+      "team_numbers": true,
+      "own_numbers": true,
+      "told_on": "2026-12-19",
+      "counted_through": null,
+      "checked": {
+        "2026-12-20": 5,
+        "2026-12-21": 0,
+        "2026-12-22": 7,
+        "2026-12-23": 9,
+        "2026-12-24": 2
+      },
+      "day": "2026-12-20"
+    },
+    {
+      "name": "then_the_next_that_checked_something",
+      "now": "2026-12-24T08:00:00Z",
+      "team_numbers": true,
+      "own_numbers": true,
+      "told_on": "2026-12-19",
+      "counted_through": "2026-12-20",
+      "checked": {
+        "2026-12-20": 5,
+        "2026-12-21": 0,
+        "2026-12-22": 7,
+        "2026-12-23": 9,
+        "2026-12-24": 2
+      },
+      "day": "2026-12-22"
+    },
+    {
+      "name": "never_the_day_that_is_running",
+      "now": "2026-12-24T23:59:59Z",
+      "team_numbers": true,
+      "own_numbers": true,
+      "told_on": "2026-12-19",
+      "counted_through": "2026-12-23",
+      "checked": {
+        "2026-12-20": 5,
+        "2026-12-21": 0,
+        "2026-12-22": 7,
+        "2026-12-23": 9,
+        "2026-12-24": 2
+      },
+      "day": null
+    },
+    {
+      "name": "a_day_settles_for_ten_minutes",
+      "now": "2026-12-25T00:09:59Z",
+      "team_numbers": true,
+      "own_numbers": true,
+      "told_on": "2026-12-19",
+      "counted_through": "2026-12-23",
+      "checked": {
+        "2026-12-20": 5,
+        "2026-12-21": 0,
+        "2026-12-22": 7,
+        "2026-12-23": 9,
+        "2026-12-24": 2
+      },
+      "day": null
+    },
+    {
+      "name": "and_then_it_is_finished",
+      "now": "2026-12-25T00:10:00Z",
+      "team_numbers": true,
+      "own_numbers": true,
+      "told_on": "2026-12-19",
+      "counted_through": "2026-12-23",
+      "checked": {
+        "2026-12-20": 5,
+        "2026-12-21": 0,
+        "2026-12-22": 7,
+        "2026-12-23": 9,
+        "2026-12-24": 2
+      },
+      "day": "2026-12-24"
+    },
+    {
+      "name": "not_the_day_the_sentence_was_shown",
+      "now": "2026-12-24T08:00:00Z",
+      "team_numbers": true,
+      "own_numbers": true,
+      "told_on": "2026-12-22",
+      "counted_through": null,
+      "checked": {
+        "2026-12-20": 5,
+        "2026-12-21": 0,
+        "2026-12-22": 7,
+        "2026-12-23": 9,
+        "2026-12-24": 2
+      },
+      "day": "2026-12-23"
+    },
+    {
+      "name": "nothing_before_the_sentence_was_shown",
+      "now": "2026-12-24T08:00:00Z",
+      "team_numbers": true,
+      "own_numbers": true,
+      "told_on": null,
+      "counted_through": null,
+      "checked": {
+        "2026-12-20": 5,
+        "2026-12-21": 0,
+        "2026-12-22": 7,
+        "2026-12-23": 9,
+        "2026-12-24": 2
+      },
+      "day": null
+    },
+    {
+      "name": "nothing_while_the_team_has_them_off",
+      "now": "2026-12-24T08:00:00Z",
+      "team_numbers": false,
+      "own_numbers": true,
+      "told_on": "2026-12-19",
+      "counted_through": null,
+      "checked": {
+        "2026-12-20": 5,
+        "2026-12-21": 0,
+        "2026-12-22": 7,
+        "2026-12-23": 9,
+        "2026-12-24": 2
+      },
+      "day": null
+    },
+    {
+      "name": "nothing_when_the_person_said_no",
+      "now": "2026-12-24T08:00:00Z",
+      "team_numbers": true,
+      "own_numbers": false,
+      "told_on": "2026-12-19",
+      "counted_through": null,
+      "checked": {
+        "2026-12-20": 5,
+        "2026-12-21": 0,
+        "2026-12-22": 7,
+        "2026-12-23": 9,
+        "2026-12-24": 2
+      },
+      "day": null
+    },
+    {
+      "name": "thirty_days_and_no_more",
+      "now": "2026-12-24T08:00:00Z",
+      "team_numbers": true,
+      "own_numbers": true,
+      "told_on": "2026-11-01",
+      "counted_through": null,
+      "checked": {
+        "2026-11-24": 1,
+        "2026-11-25": 1
+      },
+      "day": "2026-11-25"
+    }
+  ],
+  "gate_cases": [
+    {
+      "name": "yesterday",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "taken",
+        "counted_through": "2026-12-23"
+      }
+    },
+    {
+      "name": "the_first_ever",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": null,
+      "report": {
+        "day": "2026-12-11",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "taken",
+        "counted_through": "2026-12-11"
+      }
+    },
+    {
+      "name": "a_day_twice",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-23",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "already",
+        "counted_through": "2026-12-23"
+      }
+    },
+    {
+      "name": "a_day_before_the_last_counted",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-20",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "already",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "the_numbers_are_off",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": null,
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "off",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "today",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-24",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "tomorrow",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-25",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "the_day_it_joined",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-23",
+      "numbers_since": "2026-12-10",
+      "counted_through": null,
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": null
+      }
+    },
+    {
+      "name": "the_day_they_were_turned_on",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-23",
+      "counted_through": null,
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": null
+      }
+    },
+    {
+      "name": "thirty_days_ago",
+      "today": "2026-12-24",
+      "joined_on": "2026-10-01",
+      "numbers_since": "2026-10-02",
+      "counted_through": null,
+      "report": {
+        "day": "2026-11-24",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "taken",
+        "counted_through": "2026-11-24"
+      }
+    },
+    {
+      "name": "longer_ago",
+      "today": "2026-12-24",
+      "joined_on": "2026-10-01",
+      "numbers_since": "2026-10-02",
+      "counted_through": null,
+      "report": {
+        "day": "2026-11-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": null
+      }
+    },
+    {
+      "name": "no_day_of_the_calendar",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-02-30",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "a_time_of_day",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23T22:10:00Z",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "a_kind_that_isnt_on_the_list",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "own_words": 1
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "an_own_word_as_a_kind",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "Project Falcon": 1
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "a_field_that_isnt_on_the_list",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2,
+        "tool": "codex"
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "a_field_missing",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "nothing_checked",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 0,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "the_most_it_takes",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 1000000,
+        "masked": {
+          "secrets": 100000,
+          "emails": 100000,
+          "phones": 100000,
+          "cards": 100000,
+          "social_security": 100000,
+          "birth_dates": 100000,
+          "passports_licenses": 100000,
+          "medical_tax": 100000,
+          "bank_accounts": 100000,
+          "names": 100000
+        },
+        "removed": 100000,
+        "blocked": 100000
+      },
+      "expected": {
+        "counts": "taken",
+        "counted_through": "2026-12-23"
+      }
+    },
+    {
+      "name": "more_texts_than_that",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 1000001,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "more_of_a_kind_than_that",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "emails": 100001
+        },
+        "removed": 1,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "below_zero",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1,
+        "blocked": -1
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "a_fraction",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": 1.5,
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    },
+    {
+      "name": "a_number_as_text",
+      "today": "2026-12-24",
+      "joined_on": "2026-12-01",
+      "numbers_since": "2026-12-10",
+      "counted_through": "2026-12-22",
+      "report": {
+        "day": "2026-12-23",
+        "checked": 412,
+        "masked": {
+          "secrets": 3,
+          "emails": 21
+        },
+        "removed": "1",
+        "blocked": 2
+      },
+      "expected": {
+        "counts": "refused",
+        "counted_through": "2026-12-22"
+      }
+    }
+  ],
+  "close_cases": [
+    {
+      "name": "five_people",
+      "evenings": [
+        {
+          "day": "2026-12-24",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "b",
+              "computer": "b",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "c",
+              "computer": "c",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "d",
+              "computer": "d",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "e",
+              "computer": "e",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        }
+      ],
+      "closed": [
+        {
+          "day": "2026-12-24",
+          "checked": 50,
+          "masked": {
+            "emails": 10
+          },
+          "removed": 0,
+          "blocked": 0
+        }
+      ]
+    },
+    {
+      "name": "five_computers_of_one_person_are_one",
+      "evenings": [
+        {
+          "day": "2026-12-24",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "a",
+              "computer": "b",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "a",
+              "computer": "c",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "a",
+              "computer": "d",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "a",
+              "computer": "e",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        }
+      ],
+      "closed": []
+    },
+    {
+      "name": "four_of_ones_own_and_a_colleagues_quiet_saturday",
+      "evenings": [
+        {
+          "day": "2026-12-27",
+          "reports": [
+            {
+              "member": "m",
+              "computer": "a",
+              "counts": {
+                "checked": 1,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "m",
+              "computer": "b",
+              "counts": {
+                "checked": 1,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "m",
+              "computer": "c",
+              "counts": {
+                "checked": 1,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "m",
+              "computer": "d",
+              "counts": {
+                "checked": 1,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "p",
+              "computer": "p",
+              "counts": {
+                "checked": 4177,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        }
+      ],
+      "closed": []
+    },
+    {
+      "name": "who_has_two_computers_counts_once",
+      "evenings": [
+        {
+          "day": "2026-12-24",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "b",
+              "computer": "b",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "c",
+              "computer": "c",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "d",
+              "computer": "d",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "a",
+              "computer": "x",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        },
+        {
+          "day": "2026-12-25",
+          "reports": [
+            {
+              "member": "e",
+              "computer": "e",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        }
+      ],
+      "closed": [
+        {
+          "day": "2026-12-25",
+          "checked": 60,
+          "masked": {
+            "emails": 12
+          },
+          "removed": 0,
+          "blocked": 0
+        }
+      ]
+    },
+    {
+      "name": "four_people_are_never_seen",
+      "evenings": [
+        {
+          "day": "2026-12-24",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "b",
+              "computer": "b",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "c",
+              "computer": "c",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "d",
+              "computer": "d",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        },
+        {
+          "day": "2026-12-25",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "b",
+              "computer": "b",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "c",
+              "computer": "c",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "d",
+              "computer": "d",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        },
+        {
+          "day": "2026-12-26",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "b",
+              "computer": "b",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "c",
+              "computer": "c",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "d",
+              "computer": "d",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        }
+      ],
+      "closed": []
+    },
+    {
+      "name": "one_computer_five_times_is_one",
+      "evenings": [
+        {
+          "day": "2026-12-24",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        }
+      ],
+      "closed": []
+    },
+    {
+      "name": "a_weekend_waits_for_monday",
+      "evenings": [
+        {
+          "day": "2026-12-26",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "b",
+              "computer": "b",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        },
+        {
+          "day": "2026-12-27",
+          "reports": []
+        },
+        {
+          "day": "2026-12-28",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "secrets": 1,
+                  "names": 1
+                },
+                "removed": 0,
+                "blocked": 1
+              }
+            },
+            {
+              "member": "c",
+              "computer": "c",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "secrets": 1,
+                  "names": 1
+                },
+                "removed": 0,
+                "blocked": 1
+              }
+            },
+            {
+              "member": "d",
+              "computer": "d",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "secrets": 1,
+                  "names": 1
+                },
+                "removed": 0,
+                "blocked": 1
+              }
+            },
+            {
+              "member": "e",
+              "computer": "e",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "secrets": 1,
+                  "names": 1
+                },
+                "removed": 0,
+                "blocked": 1
+              }
+            }
+          ]
+        }
+      ],
+      "closed": [
+        {
+          "day": "2026-12-28",
+          "checked": 60,
+          "masked": {
+            "secrets": 4,
+            "emails": 4,
+            "names": 4
+          },
+          "removed": 0,
+          "blocked": 4
+        }
+      ]
+    },
+    {
+      "name": "after_a_close_it_starts_anew",
+      "evenings": [
+        {
+          "day": "2026-12-24",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "b",
+              "computer": "b",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "c",
+              "computer": "c",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "d",
+              "computer": "d",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "e",
+              "computer": "e",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        },
+        {
+          "day": "2026-12-25",
+          "reports": [
+            {
+              "member": "f",
+              "computer": "f",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        }
+      ],
+      "closed": [
+        {
+          "day": "2026-12-24",
+          "checked": 50,
+          "masked": {
+            "emails": 10
+          },
+          "removed": 0,
+          "blocked": 0
+        }
+      ]
+    },
+    {
+      "name": "turned_off_the_open_sum_is_dropped",
+      "evenings": [
+        {
+          "day": "2026-12-24",
+          "reports": [
+            {
+              "member": "a",
+              "computer": "a",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "b",
+              "computer": "b",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "c",
+              "computer": "c",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            },
+            {
+              "member": "d",
+              "computer": "d",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        },
+        {
+          "day": "2026-12-25",
+          "off": true,
+          "reports": [
+            {
+              "member": "e",
+              "computer": "e",
+              "counts": {
+                "checked": 10,
+                "masked": {
+                  "emails": 2
+                },
+                "removed": 0,
+                "blocked": 0
+              }
+            }
+          ]
+        }
+      ],
+      "closed": []
+    }
+  ],
+  "seen_cases": [
+    {
+      "today": "2026-12-24",
+      "seen_on": "2026-12-24",
+      "seen": "lately"
+    },
+    {
+      "today": "2026-12-24",
+      "seen_on": "2026-12-14",
+      "seen": "lately"
+    },
+    {
+      "today": "2026-12-24",
+      "seen_on": "2026-12-13",
+      "seen": "longer"
+    },
+    {
+      "today": "2026-12-21",
+      "seen_on": "2026-12-14",
+      "seen": "lately"
+    },
+    {
+      "today": "2026-12-21",
+      "seen_on": "2026-12-13",
+      "seen": "longer"
+    },
+    {
+      "today": "2026-12-20",
+      "seen_on": "2026-12-07",
+      "seen": "lately"
+    },
+    {
+      "today": "2026-12-20",
+      "seen_on": "2026-12-06",
+      "seen": "longer"
+    },
+    {
+      "today": "2027-01-01",
+      "seen_on": "2026-12-21",
+      "seen": "lately"
+    },
+    {
+      "today": "2027-01-01",
+      "seen_on": "2026-12-20",
+      "seen": "longer"
+    },
+    {
+      "today": "2026-12-24",
+      "seen_on": "2026-12-25",
+      "seen": "lately"
+    },
+    {
+      "today": "2026-12-24",
+      "seen_on": "2025-12-24",
+      "seen": "longer"
+    }
+  ],
+  "code_cases": [
+    {
+      "typed": "7K3QX-9MZ2T",
+      "code": "7K3QX9MZ2T"
+    },
+    {
+      "typed": "7k3qx9mz2t",
+      "code": "7K3QX9MZ2T"
+    },
+    {
+      "typed": "  7k3q x-9mz2 t\n",
+      "code": "7K3QX9MZ2T"
+    },
+    {
+      "typed": "OIL00-11111",
+      "code": "0110011111"
+    },
+    {
+      "typed": "7K3QX-9MZ2",
+      "code": null
+    },
+    {
+      "typed": "7K3QX-9MZ2TT",
+      "code": null
+    },
+    {
+      "typed": "7K3QX-9MZ2U",
+      "code": null
+    },
+    {
+      "typed": "7K3QX_9MZ2T",
+      "code": null
+    },
+    {
+      "typed": "",
+      "code": null
+    }
+  ],
+  "files": {
+    "folder": "team",
+    "folder_mode": "0700",
+    "file_mode": "0600",
+    "joined": "joined.json",
+    "key": "key",
+    "copy": "guardrails.json",
+    "state": "state.json",
+    "joined_example": "{\"v\":1,\"computer_id\":\"c5b0a1de-93f4-4d7f-8f0e-6a2d1c9b7e33\",\"team\":\"0f8b3c1e-5a52-4c57-9d5e-2b1f6f0c7a11\",\"name\":\"Jane's laptop\",\"url\":\"https://api.archangelmichael.app\",\"joined_on\":\"2026-12-19\",\"off\":[\"phones\"],\"numbers\":true}\n",
+    "state_example": "{\"v\":1,\"heard_at\":\"2026-12-24T07:58:12Z\",\"told_on\":\"2026-12-20\",\"counted_through\":\"2026-12-23\",\"last\":{\"day\":\"2026-12-23\",\"checked\":412,\"masked\":{\"secrets\":3,\"emails\":21},\"removed\":1,\"blocked\":2},\"said\":[\"changed-1798146000000\"],\"changed\":null}\n"
+  },
+  "commands": {
+    "status": {
+      "v": 1,
+      "joined": true,
+      "name": "Jane's laptop",
+      "version": 1798146060000,
+      "heard_at": "2026-12-24T07:58:12Z",
+      "problem": null,
+      "always": [
+        "secrets",
+        "attacks"
+      ],
+      "pii": [
+        {
+          "kind": "emails",
+          "on": true,
+          "by": "team"
+        },
+        {
+          "kind": "phones",
+          "on": false,
+          "by": "you"
+        },
+        {
+          "kind": "cards",
+          "on": true,
+          "by": "quis"
+        },
+        {
+          "kind": "social_security",
+          "on": true,
+          "by": "quis"
+        },
+        {
+          "kind": "birth_dates",
+          "on": true,
+          "by": "quis"
+        },
+        {
+          "kind": "passports_licenses",
+          "on": true,
+          "by": "quis"
+        },
+        {
+          "kind": "medical_tax",
+          "on": true,
+          "by": "quis"
+        },
+        {
+          "kind": "bank_accounts",
+          "on": true,
+          "by": "quis"
+        }
+      ],
+      "hold_when_failing": {
+        "on": true,
+        "by": "team"
+      },
+      "team_words": 2,
+      "numbers": {
+        "team": true,
+        "here": true,
+        "told_on": "2026-12-20",
+        "last": {
+          "day": "2026-12-23",
+          "checked": 412,
+          "masked": {
+            "secrets": 3,
+            "emails": 21
+          },
+          "removed": 1,
+          "blocked": 2
+        }
+      },
+      "state": "on",
+      "say": [
+        {
+          "id": "changed-1798146060000",
+          "text": "Your team changed the guardrails. Phone numbers are on for everyone now."
+        }
+      ]
+    },
+    "status_in_no_team": {
+      "v": 1,
+      "joined": false
+    },
+    "status_after_a_removal": {
+      "v": 1,
+      "joined": false,
+      "say": [
+        {
+          "id": "removed",
+          "text": "This computer was taken out of your team. quis deleted the team's guardrails and words here, and goes on with your own settings."
+        }
+      ]
+    },
+    "status_with_a_problem": {
+      "v": 1,
+      "joined": true,
+      "name": "Jane's laptop",
+      "version": null,
+      "heard_at": null,
+      "problem": "copy_bad",
+      "always": [
+        "secrets",
+        "attacks"
+      ],
+      "pii": [],
+      "hold_when_failing": null,
+      "team_words": null,
+      "numbers": {
+        "team": false,
+        "here": true,
+        "told_on": null,
+        "last": null
+      },
+      "state": "on",
+      "say": []
+    },
+    "plan": {
+      "v": 1,
+      "ok": true,
+      "pii": [
+        "emails"
+      ],
+      "hold_when_failing": true,
+      "words": 2,
+      "numbers": true,
+      "say": "Your team sees how many texts quis checks here and how many things it catches, by kind, added up with everyone's, never the text itself. To say no: quis team numbers off.",
+      "cloud": null
+    },
+    "plan_from_elsewhere": {
+      "v": 1,
+      "ok": true,
+      "pii": [],
+      "hold_when_failing": false,
+      "words": 0,
+      "numbers": false,
+      "say": null,
+      "cloud": "https://gate.example.com"
+    },
+    "status_after_a_loss": {
+      "v": 1,
+      "joined": false,
+      "say": [
+        {
+          "id": "gone",
+          "text": "This computer was in a team and isn't any more. If that wasn't you, tell your admin."
+        }
+      ]
+    },
+    "done": {
+      "v": 1,
+      "ok": true,
+      "changed": true
+    },
+    "done_with_a_note": {
+      "v": 1,
+      "ok": true,
+      "changed": true,
+      "note": "Our cloud didn't answer, so your admin still sees this computer until they remove it."
+    },
+    "refused": {
+      "v": 1,
+      "ok": false,
+      "code": "yours_no_more",
+      "reason": "Your team has phone numbers on for everyone."
+    },
+    "refused_codes": [
+      "not_joined",
+      "already_joined",
+      "cant_join",
+      "invalid_code",
+      "too_many_computers",
+      "no_plan",
+      "unreachable",
+      "agent",
+      "yours_no_more",
+      "hybrid",
+      "not_written"
+    ],
+    "say_ids": [
+      "joined",
+      "numbers",
+      "changed-<version>",
+      "removed",
+      "gone"
+    ],
+    "say_joined": {
+      "id": "joined",
+      "text": "This computer is in a team since 19 December, as \"Jane's laptop\". To take it out: quis team leave."
+    },
+    "by": [
+      "team",
+      "you",
+      "quis"
+    ],
+    "engine_protocol": "aam-team/1",
+    "engine": {
+      "v": 1,
+      "joined": true,
+      "version": 1798146060000,
+      "problem": null,
+      "prompts": "checked",
+      "signals_off": [
+        "sensitive.phone"
+      ],
+      "fail_mode": "closed",
+      "judge_tools": "mcp",
+      "words": [
+        {
+          "value": "Project Falcon",
+          "category": "CODENAME"
+        },
+        {
+          "value": "Acme Corp",
+          "category": "ORG"
+        }
+      ],
+      "say": [
+        {
+          "id": "numbers",
+          "text": "Your team sees how many texts quis checks here and how many things it catches, by kind, added up with everyone's, never the text itself. To say no: quis team numbers off."
+        }
+      ]
+    },
+    "engine_refused": {
+      "v": 1,
+      "joined": true,
+      "version": null,
+      "problem": "copy_bad",
+      "prompts": "refused",
+      "signals_off": [],
+      "fail_mode": "closed",
+      "judge_tools": "mcp",
+      "words": [],
+      "say": [],
+      "reason": "Nothing is sent until you run quis team: this computer's copy of your team's guardrails is damaged."
+    },
+    "engine_in_no_team": {
+      "v": 1,
+      "joined": false
+    }
+  }
+}

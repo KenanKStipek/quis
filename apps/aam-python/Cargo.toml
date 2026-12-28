@@ -1,0 +1,19 @@
+[package]
+name = "archangel-aam"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Archangel Michael AAM — gate-core embedded in Python (PyO3, abi3)"
+publish = false
+
+# apps/gate is its own cargo workspace; this crate is a separate one that
+# depends on gate-core by path.
+[workspace]
+
+[lib]
+name = "_engine"
+crate-type = ["cdylib"]
+
+[dependencies]
+gate-core = { path = "../gate/gate-core" }
+pyo3 = { version = "0.29", features = ["abi3-py310"] }

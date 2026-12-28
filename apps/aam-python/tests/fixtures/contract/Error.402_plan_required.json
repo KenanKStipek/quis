@@ -1,0 +1,4 @@
+{
+  "code": "plan_required",
+  "error": "this account has no plan and no active trial, so the hosted gate has nothing to judge under (a new account's trial starts once its email is verified): choose a plan in the console (Plan & usage)"
+}

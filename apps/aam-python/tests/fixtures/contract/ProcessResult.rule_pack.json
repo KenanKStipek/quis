@@ -1,0 +1,27 @@
+{
+  "action": "redact",
+  "circuit": null,
+  "engine_version": "gate-core/0.3.0",
+  "judging_version": "jv1-0000000000000000000000000000000000000000000000000000000000000000",
+  "latency_ms": 0.0,
+  "output_prompt": "Answer: ",
+  "policy_id": "default",
+  "policy_version": "1",
+  "risk_score": 0.6,
+  "rule_pack": {
+    "id": "claude",
+    "version": "2026.10.02-1"
+  },
+  "signals": [
+    {
+      "category": "pattern",
+      "name": "pattern.ward.fake_completion",
+      "score": 0.6,
+      "span": [
+        8,
+        22
+      ]
+    }
+  ],
+  "terms_version": 0
+}

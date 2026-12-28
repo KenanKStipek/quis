@@ -1,0 +1,19 @@
+# Entity phrases (second look, names v1): the English, German, Spanish and French labels and aliases of
+# well-known items (at least {MIN_SITELINKS} sitelinks) of one category: instances of a subclass of the
+# classes {CLASSES}. Run once per category and language ({LANG}); phrases.py keeps the multi-word
+# labels that hold a name key and ranks them by sitelinks.
+# Items that are humans (Q5) or Wikimedia-internal pages are excluded (second-look review B2).
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?item ?sl ?l ?t WHERE {
+  VALUES ?class { {CLASSES} }
+  ?item wdt:P31/wdt:P279* ?class .
+  ?item wikibase:sitelinks ?sl . FILTER(xsd:integer(?sl) >= {MIN_SITELINKS})
+  FILTER NOT EXISTS { ?item wdt:P31 wd:Q5 }
+  FILTER NOT EXISTS { ?item wdt:P31 ?page . VALUES ?page { wd:Q4167410 wd:Q11266439 wd:Q4167836 wd:Q13406463 wd:Q17442446 } }
+  { ?item @{LANG}@rdfs:label ?l BIND("label" AS ?t) } UNION { ?item @{LANG}@skos:altLabel ?l BIND("alias" AS ?t) }
+}

@@ -1,0 +1,73 @@
+Archangel Michael gate-core
+===========================
+
+gate-core's personal-name detection (src/names, data/names) ships a lexicon of given names
+and surnames with frequency bands and ambiguity flags. It is derived from the sources below;
+data/names/SOURCES.md records each file's URL, licence, retrieval date, sha256 and the
+cut-offs applied. No text of any source is shipped: only folded name keys, bands and flags.
+
+Changes made (all sources): the lexicon is not a copy of any source. Name keys are folded
+(lowercase, accents dropped), cut to frequency bands, merged across sources and compiled into
+one finite-state map; the flags are derived from the sources' counts and lists as described
+for each source below, then corrected by hand (data/names/ambiguity_overrides.tsv). No source
+endorses this project or its use of the data.
+
+Given names
+- U.S. Social Security Administration, "Baby Names from Social Security Card Applications -
+  National Data" (1880-2017, as redistributed in the CRAN package `babynames` 1.0.1 by
+  Hadley Wickham), https://catalog.data.gov/dataset/baby-names-from-social-security-card-applications-national-data
+  CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/; data.gov, CRAN).
+  Derived: given-name keys and their frequency bands from total births.
+- INSEE (Institut national de la statistique et des études économiques), "Fichier des
+  prénoms", édition 2025, https://www.insee.fr/fr/statistiques/8595130
+  Licence Ouverte / Open Licence 2.0 (Etalab),
+  https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+  Source : Insee, Fichier des prénoms, 2025. Derived: given-name keys and their frequency
+  bands from births 1900-2025.
+- Statistik Austria, "Vornamen" (first names of newborns since 1984),
+  https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1
+  Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+  Source: Statistik Austria. Modified: given-name keys and their frequency bands are derived
+  from the counts; the counts themselves are not shipped.
+
+Surnames
+- U.S. Census Bureau, "Frequently Occurring Surnames from the 2010 Census",
+  https://www.census.gov/topics/population/genealogy/data/2010_surnames.html
+  A work of the United States Government (public domain, 17 U.S.C. §105). Source: U.S.
+  Census Bureau. Derived: surname keys and their frequency bands from the rank.
+
+Given names, family names and common nouns
+- Wikidata (given names, family names and the number of humans carrying each; lexemes in
+  English, German, Spanish and French), https://www.wikidata.org/
+  CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); credited as a courtesy.
+  Derived: name keys, and the everyday-word flags of keys that are lemmas of lexemes.
+
+Entity phrases (names v1, second look)
+- Wikidata (labels and aliases of well-known works, franchises, organisations, brands, methods,
+  holidays, events and places, and the labels of humans), https://www.wikidata.org/
+  CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); credited as a courtesy.
+  Derived: folded label keys only (data/names/phrases.tsv: labels lowercased, accents and
+  possessives dropped), selected as data/names/SOURCES.md describes; no item or count ships in the
+  engine.
+
+Place flags
+- GeoNames (cities15000, countryInfo, admin1CodesASCII), https://www.geonames.org/
+  Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  Modified: only a PLACE flag on name keys that are also names of cities, countries,
+  capitals or first-level divisions above the cut-offs in data/names/SOURCES.md is derived;
+  no GeoNames record ships.
+
+Common-word flags
+- Google Books Ngram Viewer, version 3 (2020) 1-gram exports for English, German, Spanish
+  and French, http://books.google.com/ngrams
+  Creative Commons Attribution 3.0 Unported (CC BY 3.0),
+  https://creativecommons.org/licenses/by/3.0/
+  Modified: only flags derived from the lowercase share of each name ship; no count ships.
+
+The hand-written lists in src/names/lists.rs and data/names/ambiguity_overrides.tsv are part of
+this project.
+
+Distributions that embed gate-core's lexicon (the AAM npm package's wasm engine, the AAM
+Python wheel, the AAM browser extension, the quis binary, and any build of the gate) must
+carry this notice with them.

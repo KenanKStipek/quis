@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = ["aam-activity", "aam-core", "quis"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+# The shipped `quis` binary (the release workflow builds it from this workspace).
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# electricity's YAML composer, CEL parser and evaluator, and structural checks recurse once per
+# nesting level; unoptimised they overflow a 2 MiB thread stack (a blocking-pool thread's) well
+# under their own caps. electricity's own workspace optimises the same crates in dev builds.
+[profile.dev.package.electricity-yaml]
+opt-level = 2
+[profile.dev.package.electricity-cel]
+opt-level = 2
+[profile.dev.package.cel]
+opt-level = 2
+[profile.dev.package.antlr4rust]
+opt-level = 2
+[profile.dev.package.electricity-compiler]
+opt-level = 2
+[profile.dev.package.electricity-schema]
+opt-level = 2
+[profile.dev.package.jsonschema]
+opt-level = 2

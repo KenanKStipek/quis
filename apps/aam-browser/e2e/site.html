@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture chat</title>
+    <style>
+      body { font: 15px system-ui; background: #1b1b1f; color: #eee; margin: 0; }
+      main { max-width: 760px; margin: 0 auto; padding: 24px; }
+      #composer { min-height: 48px; border: 1px solid #555; border-radius: 8px; padding: 8px; white-space: pre-wrap; }
+      #composer p { margin: 0; }
+      button { margin-top: 8px; }
+      .turn { margin: 8px 0; white-space: pre-wrap; }
+      textarea { width: 100%; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="thread"></div>
+      <article id="edit-turn"><textarea id="edit"></textarea><div><button id="edit-cancel" type="button">Cancel</button><button id="edit-save" type="button">Save</button></div></article>
+      <form id="form">
+        <div id="composer"></div>
+        <button id="send" type="submit" disabled>Send</button>
+      </form>
+    </main>
+    <script src="/site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+# The default cleaning circuit, step by step (am.segment/2). It judges one segment of a model
+# request exactly as the fixed pipeline does, byte for byte, when no rule pack, term set or
+# stricter policy is added (segment.v1.yml is the same judgment as one step, am_judge).
+#
+# How to read it, top to bottom:
+#   1. prepare     - normalise the text the way every check reads it.
+#   2. secrets     - find private data: keys, tokens, passwords, e-mail addresses, phone numbers,
+#                    cards, IBANs, your own custom terms (the `default` set) and, when your
+#                    policy turns them on, personal names.
+#   3. injection   - look for attempts to override instructions or probe for the system prompt,
+#                    also in look-alike letters.
+#   4. encoded     - look inside base64, hex and escapes for the same attacks.
+#   5. statistical - look for text that doesn't read like a prompt (random-looking runs,
+#                    mixed scripts, repetition, extreme length).
+#      (Optional steps go here: a rule pack for one model, a term set for another, names on.)
+#   6. decide      - score what was found and pick the action your policy sets.
+#   7. enforce     - reject the prompt, or censor, redact or obfuscate what was found, in the
+#                    text as it was sent.
+#
+# Steps 1-7 are the floor: every segment goes through them, in this order, with no condition.
+# quis refuses a circuit that drops one, moves one, or puts one under a condition. A circuit may
+# add optional steps between the checks and the decision, and give the decision a stricter
+# policy; it can never loosen a verdict.
+#
+# The circuit never sees prompt text. `input.segment` is a handle for the segment this run
+# judges, and `prime.prepare.value.judgment` a handle for its judgment in progress: the text, the
+# policy, the findings, the output and the obfuscation map stay in native memory. Steps write
+# only actions and signal names to the circuit's state.
+version: "am.segment/2"
+description: >-
+  Judges one segment: normalise, then the floor's checks (private data, injections, encoded
+  payloads, unusual text), then the policy's decision and its enforcement.
+interface:
+  inputs:
+    segment:
+      type: string
+      required: true
+      description: Handle of the segment to judge (its text, role and policy stay native)
+    target_model:
+      type: string
+      required: false
+      description: >-
+        The model the request names, e.g. anthropic/claude-sonnet-5-5 or openai/gpt-5; empty
+        when it isn't known. This circuit doesn't read it.
+    target_endpoint:
+      type: string
+      required: false
+      description: >-
+        Where the request actually goes: anthropic, openai, or the label your configuration
+        gives an upstream (e.g. local); empty when it isn't known. This circuit doesn't read it.
+  outputs:
+    verdict:
+      path: prime.enforce.value.verdict
+      type: string
+      description: Handle of the finished judgment (action, signals, output, map)
+effects:
+  - type: tool
+    name: prepare
+    provider: am_prepare
+    description: >-
+      Floor. Normalises the text (NFKC, invisible characters stripped) and keeps a map back to
+      the text as sent, so every later step reads the same text and every finding lands on the
+      right bytes.
+    params:
+      segment: {from: input.segment}
+
+  - type: tool
+    name: secrets
+    provider: am_secrets
+    description: >-
+      Floor. Finds private data: API keys and tokens, passwords in connection strings, e-mail
+      addresses, phone numbers, card numbers, IBANs, and your own custom terms (the `default`
+      set); personal names too when the policy turns them on. Overlapping or touching matches
+      are replaced as one span, so one match never leaves part of another in clear. Private data
+      your policy replaces is masked for the next checks.
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+
+  - type: tool
+    name: injection
+    provider: am_injection
+    description: >-
+      Floor. Looks for prompt injection: instructions that try to override earlier ones, hidden
+      comments, fake system or role markers, requests for the system prompt. It reads the text
+      as sent and again with look-alike letters folded to ASCII (so a Cyrillic letter that
+      looks like a Latin one doesn't hide "ignore"). In the hosted gate it also runs the rule
+      pack selected for the target model.
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+
+  - type: tool
+    name: encoded
+    provider: am_encoded
+    description: >-
+      Floor. Decodes base64, hex and escape sequences, and flags a decoded payload that reads as
+      an attack. Reads the masked text, so a secret that is replaced anyway isn't also flagged
+      as a payload.
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+
+  - type: tool
+    name: statistical
+    provider: am_statistical
+    description: >-
+      Floor. Flags text that doesn't read like a prompt: high-entropy runs, mixed scripts and
+      look-alike characters, heavy repetition, extreme length. Off only if the policy turns
+      statistical signals off.
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+
+  - type: tool
+    name: decide
+    provider: am_decide
+    description: >-
+      Floor. Adds up the scores of what the checks found and picks the action the policy sets
+      (allow, censor, redact, obfuscate or reject), including its overrides and critical
+      signals. A circuit may name a stricter policy here; it can only raise an action.
+    params:
+      judgment: {from: prime.prepare.value.judgment}
+
+  - type: tool
+    name: enforce
+    provider: am_enforce
+    description: >-
+      Floor. Applies the action to the text as sent: rejects the prompt, or censors, redacts or
+      obfuscates each finding (obfuscated values become placeholders such as EMAIL_1, restored
+      in the reply), and returns the verdict.
+    params:
+      judgment: {from: prime.prepare.value.judgment}

@@ -1,0 +1,12 @@
+{
+  "description": "The quis release /quis:setup may download into ${CLAUDE_PLUGIN_DATA}/bin, pinned by SHA-256 per platform: hooks/quis-install.sh checks the archive against it before extracting anything. version null: there is no public release yet, so the plugin uses an installed quis and says how to get one. The release process writes this file from the release's own quis-release.json; never edit a digest by hand.",
+  "version": null,
+  "repository": null,
+  "platforms": {
+    "aarch64-apple-darwin": null,
+    "x86_64-apple-darwin": null,
+    "aarch64-unknown-linux-musl": null,
+    "x86_64-unknown-linux-musl": null
+  },
+  "install_without_release": "Get quis with the one line at https://github.com/KenanKStipek/quis in a terminal, which also sets it up. Or build it from source with Rust installed: cargo install --locked --path apps/aam/quis (from a checkout); it installs to ~/.cargo/bin, which the plugin checks."
+}

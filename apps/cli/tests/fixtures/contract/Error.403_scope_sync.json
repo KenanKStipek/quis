@@ -1,0 +1,4 @@
+{
+  "code": "scope_missing",
+  "error": "This key can't read policies or terms; create one with policy sync allowed."
+}

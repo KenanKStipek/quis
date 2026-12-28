@@ -1,0 +1,12 @@
+{
+  "circuit": null,
+  "engine_version": "gate-core/0.3.0",
+  "judging_version": "jv1-0000000000000000000000000000000000000000000000000000000000000000",
+  "policy_id": "aam.user",
+  "policy_version": "2",
+  "rule_pack": {
+    "id": "claude",
+    "version": "2026.10.02-1"
+  },
+  "terms_version": 0
+}

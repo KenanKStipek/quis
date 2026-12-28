@@ -1,0 +1,23 @@
+<!doctype html>
+<!--
+  Saved fixture: a RECONSTRUCTION of the claude.ai chat page, written from knowledge of its public
+  DOM (ProseMirror composer with data-testid="chat-input", a "Send message" button, user/assistant
+  message blocks). It is NOT a capture from a live, signed-in session. Selectors in
+  src/sites/claude.ts are therefore marked unverified.
+-->
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Claude</title></head>
+  <body>
+    <nav><a href="/chat/abc">Release checklist</a></nav>
+    <main>
+      <div class="conversation">
+        <div data-testid="user-message" class="font-user-message"><p>Hello there</p></div>
+        <div class="font-claude-response"><p>Hi! What are we working on?</p></div>
+      </div>
+      <fieldset>
+        <div data-testid="chat-input" class="ProseMirror" contenteditable="true" role="textbox"><p data-placeholder="Reply to Claude"><br class="ProseMirror-trailingBreak" /></p></div>
+        <button aria-label="Send message" type="button" disabled>Send</button>
+      </fieldset>
+    </main>
+  </body>
+</html>

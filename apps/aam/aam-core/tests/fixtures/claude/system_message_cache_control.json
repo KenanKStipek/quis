@@ -1,0 +1,46 @@
+{
+  "source": "https://code.claude.com/docs/en/llm-gateway-protocol",
+  "read": "2026-10-07",
+  "note": "Our own minimal example of the shape the source documents; no text is copied from it.",
+  "shape": "Prompt caching row: Claude Code attaches cache_control markers to role system entries appended mid-conversation (shape composed from that sentence; the page gives no JSON)",
+  "request": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 1024,
+    "system": [
+      {
+        "type": "text",
+        "text": "x-anthropic-billing-header: cc_version=2.1.290"
+      },
+      {
+        "type": "text",
+        "text": "You are Claude Code.",
+        "cache_control": {
+          "type": "ephemeral"
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fix the failing test."
+          }
+        ]
+      },
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "text",
+            "text": "The user switched the workspace to read-only mode. Do not write files until told otherwise.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

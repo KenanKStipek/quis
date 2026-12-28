@@ -1,0 +1,145 @@
+{
+  "extras": {
+    "rust-std": {
+      "name": "The Rust standard library",
+      "license": "(Apache-2.0 OR MIT) AND Unicode-3.0",
+      "taken": ["Apache-2.0", "Unicode-3.0"],
+      "source": "rust-lang.org, compiled in by rustc",
+      "texts": [
+        {
+          "file": "spdx/Apache-2.0.txt",
+          "label": "Apache-2.0"
+        },
+        {
+          "file": "spdx/Unicode-3.0.txt",
+          "label": "Unicode-3.0",
+          "note": "The Unicode tables in the Rust standard library (library/core/src/unicode). The standard library is Copyright The Rust Project Developers (see https://thanks.rust-lang.org); the copyright notices of the crates it is built from are in COPYRIGHT-library.html, in every Rust toolchain (share/doc/rust)."
+        }
+      ]
+    },
+    "musl": {
+      "name": "musl libc",
+      "license": "MIT",
+      "taken": ["MIT"],
+      "source": "musl.libc.org, linked in statically",
+      "texts": [
+        {
+          "file": "extras/musl-COPYRIGHT",
+          "label": "COPYRIGHT"
+        }
+      ]
+    }
+  },
+  "artefacts": [
+    {
+      "out": "apps/aam/notices/quis-apple-darwin.txt",
+      "public": true,
+      "title": "quis for macOS (aarch64-apple-darwin, x86_64-apple-darwin)",
+      "intro": [
+        "The quis binaries for macOS (the release archives quis-v<version>-aarch64-apple-darwin.tar.gz and quis-v<version>-x86_64-apple-darwin.tar.gz) are built from the components below, compiled in. `quis licenses` prints this file and the personal-name lexicon's attributions (NOTICE), which the binary embeds."
+      ],
+      "cargo": {
+        "manifest": "apps/aam/Cargo.toml",
+        "package": "quis",
+        "targets": ["aarch64-apple-darwin", "x86_64-apple-darwin"]
+      },
+      "extras": ["rust-std"]
+    },
+    {
+      "out": "apps/aam/notices/quis-linux-musl.txt",
+      "public": true,
+      "title": "quis for Linux (aarch64-unknown-linux-musl, x86_64-unknown-linux-musl)",
+      "intro": [
+        "The static quis binaries for Linux (the release archives quis-v<version>-aarch64-unknown-linux-musl.tar.gz and quis-v<version>-x86_64-unknown-linux-musl.tar.gz) are built from the components below, compiled in, musl libc included. `quis licenses` prints this file and the personal-name lexicon's attributions (NOTICE), which the binary embeds.",
+        "An image that somebody builds from apps/aam/Dockerfile carries this file and NOTICE in /usr/share/doc/quis/. Its base image, gcr.io/distroless/static-debian12, carries its own packages' copyright files in /usr/share/doc/."
+      ],
+      "cargo": {
+        "manifest": "apps/aam/Cargo.toml",
+        "package": "quis",
+        "targets": ["aarch64-unknown-linux-musl", "x86_64-unknown-linux-musl"]
+      },
+      "extras": ["rust-std", "musl"]
+    },
+    {
+      "out": "packages/aam/THIRD_PARTY_NOTICES",
+      "public": true,
+      "title": "@archangelmichael/aam (npm package)",
+      "intro": [
+        "The engine this package carries, wasm/aam_engine.wasm, is gate-core compiled to WebAssembly with the components below compiled in. The package bundles no npm code; its npm dependencies are installed by npm and carry their own notices. The personal-name lexicon's attributions are in NOTICE."
+      ],
+      "cargo": {
+        "manifest": "packages/aam/wasm/Cargo.toml",
+        "package": "aam-engine",
+        "targets": ["wasm32-unknown-unknown"]
+      },
+      "npm": {
+        "from": "packages/aam",
+        "bundled": []
+      },
+      "extras": ["rust-std"]
+    },
+    {
+      "out": "packages/aam-ai-sdk/THIRD_PARTY_NOTICES",
+      "public": true,
+      "title": "@archangelmichael/aam-ai-sdk (npm package)",
+      "intro": [
+        "This package bundles no third-party code. Its dependencies are installed by npm and carry their own notices; @archangelmichael/aam carries those of the engine it embeds."
+      ],
+      "npm": {
+        "from": "packages/aam-ai-sdk",
+        "bundled": []
+      }
+    },
+    {
+      "out": "packages/aam-pi/THIRD_PARTY_NOTICES",
+      "public": true,
+      "title": "@archangelmichael/aam-pi (npm package)",
+      "intro": [
+        "This package bundles no third-party code. Its dependencies are installed by npm and carry their own notices; @archangelmichael/aam carries those of the engine it embeds."
+      ],
+      "npm": {
+        "from": "packages/aam-pi",
+        "bundled": []
+      }
+    },
+    {
+      "out": "apps/aam-python/THIRD_PARTY_NOTICES",
+      "public": true,
+      "title": "archangel-aam (Python wheels)",
+      "intro": [
+        "The extension module in every wheel, archangel_aam._engine, is gate-core with the components below compiled in (one set for macOS on arm64 and x86_64, and for Linux with glibc or musl on aarch64 and x86_64). The wheels bundle no Python packages; their Python dependencies are installed by pip and carry their own notices. The personal-name lexicon's attributions are in NOTICE."
+      ],
+      "cargo": {
+        "manifest": "apps/aam-python/Cargo.toml",
+        "package": "archangel-aam",
+        "targets": [
+          "aarch64-apple-darwin",
+          "x86_64-apple-darwin",
+          "aarch64-unknown-linux-gnu",
+          "x86_64-unknown-linux-gnu",
+          "aarch64-unknown-linux-musl",
+          "x86_64-unknown-linux-musl"
+        ]
+      },
+      "extras": ["rust-std"]
+    },
+    {
+      "out": "apps/aam-browser/THIRD_PARTY_NOTICES",
+      "public": true,
+      "title": "the Archangel Michael browser extension (Chrome and Firefox)",
+      "intro": [
+        "The extension's engine, aam_engine.wasm, is gate-core compiled to WebAssembly with the components below compiled in. Its scripts bundle @archangelmichael/aam's own code and the npm packages listed below, if any. The personal-name lexicon's attributions are in NOTICE."
+      ],
+      "cargo": {
+        "manifest": "packages/aam/wasm/Cargo.toml",
+        "package": "aam-engine",
+        "targets": ["wasm32-unknown-unknown"]
+      },
+      "npm": {
+        "from": "apps/aam-browser",
+        "bundled": []
+      },
+      "extras": ["rust-std"]
+    }
+  ]
+}

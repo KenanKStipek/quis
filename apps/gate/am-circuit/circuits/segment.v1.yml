@@ -1,0 +1,32 @@
+# The default cleaning circuit: one segment, judged exactly as the fixed pipeline judges it
+# (aam_core::engine's local stage, gate_core::process_with_policy). Built into quis; `circuit.path`
+# names a file to run instead (docs/aam-plugin.md §7).
+#
+# The circuit never sees prompt text. `input.segment` is an opaque handle for the segment this run
+# judges: its text, role and policy stay in native memory for the length of the run. Steps pass
+# handles and small metadata (actions, signal names) through the shadow state; the judgment
+# itself, with its output text and its obfuscation map, stays native and is read back through
+# `outputs.verdict`.
+#
+# The deterministic profile (`quis circuit check` checks it): tool effects on the `am_*`
+# providers, `dynamic` and `if` with `mode: cel` and `strict: true` only; no prompt, model,
+# reflector, loop or other tool. `quis circuit check <file>` checks a circuit against it.
+version: "am.segment/1"
+interface:
+  inputs:
+    segment:
+      type: string
+      required: true
+      description: Handle of the segment to judge (text, role and policy stay native)
+  outputs:
+    verdict:
+      path: prime.judge.value.verdict
+      type: string
+      description: Handle of the judgment the engine returns
+effects:
+  - type: tool
+    name: judge
+    provider: am_judge
+    description: normalise, detect, score, decide, enforce (the local engine, one native step)
+    params:
+      segment: {from: input.segment}

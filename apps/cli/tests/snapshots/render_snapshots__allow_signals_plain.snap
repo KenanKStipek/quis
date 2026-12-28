@@ -1,0 +1,17 @@
+---
+source: tests/render_snapshots.rs
+expression: show(&rendered)
+---
++----------------------------------------------------------------------+
+| ARCHANGEL MICHAEL                                           * PASSED |
++----------------------------------------------------------------------+
+| risk 0.00  |  policy default v1  |  1.4 ms                           |
++----------------------------------------------------------------------+
+| found (2)                                                            |
+|   * structural.comment_smuggling                       0.40  [0, 21] |
+|   * statistical.repetition                            0.35  [22, 46] |
+|   reported only: this policy doesn't act on it                       |
++----------------------------------------------------------------------+
+| what is sent                                                         |
+|   <!-- the badges --> and the rest                                   |
++----------------------------------------------------------------------+

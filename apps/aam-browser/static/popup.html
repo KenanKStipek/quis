@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Archangel Michael</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Archangel Michael</h1>
+      <p id="state">Checking this tab…</p>
+    </header>
+    <ul id="counts"></ul>
+    <h2>Self-test</h2>
+    <ul id="groups"></ul>
+    <div class="actions">
+      <button id="run" type="button">Run self-test</button>
+      <button id="copy" type="button">Copy diagnostics</button>
+    </div>
+    <p id="copied" role="status"></p>
+    <details id="details">
+      <summary>Diagnostics: versions and the self-test, no page text</summary>
+      <textarea id="diagnostics" readonly rows="8" spellcheck="false"></textarea>
+    </details>
+    <p class="scope">
+      Protects what you type in the message box. Not attachments, voice, or long pastes the site
+      turns into attachments: those go out unjudged.
+    </p>
+    <footer>
+      <p>Nothing leaves this device. Nothing is stored.</p>
+      <a href="https://archangelmichael.app" target="_blank" rel="noreferrer">Learn more</a>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

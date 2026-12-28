@@ -1,0 +1,19 @@
+# The public repo's pnpm workspace (written by the export tool): the exported TypeScript
+# packages, and the catalogs their package.json files name (`"@types/node": "catalog:"` or
+# `"catalog:node22"`). Keep the catalogs in step with the monorepo's pnpm-workspace.yaml.
+packages:
+  - apps/aam-browser
+  - packages/*
+
+# pnpm chooses only versions published at least three days ago; installs from the lockfile are
+# not affected.
+minimumReleaseAge: 4320
+
+catalog:
+  '@types/node': ^24.19.4
+
+# The published packages promise engines.node >=22, so they typecheck against Node 22's types
+# (`"@types/node": "catalog:node22"`), and CI runs their tests on Node 22 as well as 24.
+catalogs:
+  node22:
+    '@types/node': ^22.20.7

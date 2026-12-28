@@ -1,0 +1,61 @@
+{"id": "code-001", "kind": "identifier", "text": "def get_will(self):\n    return self.will", "gold": []}
+{"id": "code-002", "kind": "identifier", "text": "class Grace(BaseModel):\n    period_days: int = 10", "gold": []}
+{"id": "code-003", "kind": "identifier", "text": "html = MarkDown.render(source)", "gold": []}
+{"id": "code-004", "kind": "identifier", "text": "const JaneDoe = require(\"./fixtures/jane-doe\");", "gold": []}
+{"id": "code-005", "kind": "identifier", "text": "fn frank_report(input: &str) -> Report { todo!() }", "gold": []}
+{"id": "code-006", "kind": "identifier", "text": "let rose = Rose::new(Color::Red);", "gold": []}
+{"id": "code-007", "kind": "identifier", "text": "enum Season { Spring, Summer, Autumn, Winter }", "gold": []}
+{"id": "code-008", "kind": "identifier", "text": "import Hope from \"hope-ui\";\nexport default Hope;", "gold": []}
+{"id": "code-009", "kind": "identifier", "text": "user.firstName = form.firstName.value;", "gold": []}
+{"id": "code-010", "kind": "identifier", "text": "SELECT first_name, last_name FROM users WHERE id = 7;", "gold": []}
+{"id": "code-011", "kind": "identifier", "text": "public class MarkSweepCollector extends Collector {}", "gold": []}
+{"id": "code-012", "kind": "identifier", "text": "if (will_retry && !grace_expired) { schedule(); }", "gold": []}
+{"id": "code-013", "kind": "identifier", "text": "from django.contrib.auth.models import User\nUser.objects.filter(is_staff=True)", "gold": []}
+{"id": "code-014", "kind": "identifier", "text": "kafka-console-consumer --topic orders --from-beginning", "gold": []}
+{"id": "code-015", "kind": "identifier", "text": "julia> using DataFrames, CSV", "gold": []}
+{"id": "code-016", "kind": "identifier", "text": "pipeline { agent any; stages { stage('Build') { steps { sh 'make' } } } }", "gold": []}
+{"id": "code-017", "kind": "ci_yaml", "text": "- name: Setup Node\n  uses: actions/setup-node@v4\n  with:\n    node-version: 20", "gold": []}
+{"id": "code-018", "kind": "ci_yaml", "text": "jobs:\n  build:\n    name: Build and Test\n    runs-on: ubuntu-latest", "gold": []}
+{"id": "code-019", "kind": "ci_yaml", "text": "- name: Upload Coverage\n  run: codecov --flags unit", "gold": []}
+{"id": "code-020", "kind": "ci_yaml", "text": "services:\n  postgres:\n    image: postgres:16\n    env:\n      POSTGRES_USER: app", "gold": []}
+{"id": "code-021", "kind": "package_json", "text": "{\n  \"name\": \"grace-ui\",\n  \"version\": \"1.4.2\",\n  \"author\": \"Jennifer Okonkwo <jennifer@example.com>\",\n  \"license\": \"MIT\"\n}", "gold": [[59, 75]]}
+{"id": "code-022", "kind": "package_json", "text": "{\n  \"name\": \"@acme/will-o-wisp\",\n  \"contributors\": [\"Lukas Becker <lukas@example.com>\", \"Ana García <ana@example.com>\"]\n}", "gold": [[53, 65], [89, 100]]}
+{"id": "code-023", "kind": "package_json", "text": "{\n  \"name\": \"markdown-tools\",\n  \"author\": {\"name\": \"Thomas Brandt\", \"email\": \"thomas@example.com\"}\n}", "gold": [[52, 65]]}
+{"id": "code-024", "kind": "package_json", "text": "[package]\nname = \"rose-tree\"\nversion = \"0.3.1\"\nauthors = [\"Sophie Lambert <sophie@example.com>\"]", "gold": [[59, 73]]}
+{"id": "code-025", "kind": "package_json", "text": "setup(\n    name=\"hope-cli\",\n    author=\"Daniel Weber\",\n    author_email=\"daniel@example.com\",\n)", "gold": [[40, 52]]}
+{"id": "code-026", "kind": "licence", "text": "// Copyright (c) 2024 Thomas Brandt\n// SPDX-License-Identifier: MIT", "gold": [[22, 35]]}
+{"id": "code-027", "kind": "licence", "text": "# Copyright 2021-2025 María López and contributors\n# Licensed under the Apache License, Version 2.0", "gold": [[22, 35]]}
+{"id": "code-028", "kind": "licence", "text": "/*\n * Copyright (C) 2019 The Grace Project Authors\n * SPDX-License-Identifier: BSD-3-Clause\n */", "gold": []}
+{"id": "code-029", "kind": "licence", "text": "Copyright © 2023 Pierre Moreau. All rights reserved.", "gold": [[18, 31]]}
+{"id": "code-030", "kind": "licence", "text": "MIT License\n\nCopyright (c) 2022 Summer Labs", "gold": []}
+{"id": "code-031", "kind": "git_log", "text": "commit 9fceb02d0ae598e95dc970b74767f19372d61af8\nAuthor: Maria Fernández <maria@example.com>\nDate:   Tue Mar 3 09:12:44 2026 +0100\n\n    Fix the parser for nested lists", "gold": [[56, 72]]}
+{"id": "code-032", "kind": "git_log", "text": "commit 1b2c3d4e5f60718293a4b5c6d7e8f90112233445\nAuthor: Jürgen Hartmann <jh@example.com>\nDate:   Wed Mar 4 17:02:10 2026 +0100\n\n    Behebe Absturz beim Start", "gold": [[56, 72]]}
+{"id": "code-033", "kind": "git_log", "text": "Fix flaky test in the cache layer\n\nSigned-off-by: Chloé Girard <chloe@example.com>\nReviewed-by: Kevin Walker <kevin@example.com>", "gold": [[50, 63], [97, 109]]}
+{"id": "code-034", "kind": "git_log", "text": "Co-authored-by: Priyanka Iyer <priyanka@example.com>\nCo-authored-by: Obinna Eze <obinna@example.com>", "gold": [[16, 29], [69, 79]]}
+{"id": "code-035", "kind": "git_log", "text": "a1b2c3d (HEAD -> main) Merge pull request #412 from jdoe/fix-grace-period", "gold": [[52, 56]]}
+{"id": "code-036", "kind": "git_log", "text": "* 3e4f5a6 - Bump will-retry to 2.0 (2 days ago) <Mark Allen>", "gold": [[49, 59]]}
+{"id": "code-037", "kind": "git_log", "text": "Merge branch 'release/summer-2026' into main", "gold": []}
+{"id": "code-038", "kind": "docstring", "text": "\"\"\"Utilities for parsing dates.\n\nAuthor: Lukas Becker\n\"\"\"", "gold": [[41, 53]]}
+{"id": "code-039", "kind": "docstring", "text": "/**\n * Renders the invoice.\n * @author Isabelle Fournier\n */", "gold": [[39, 56]]}
+{"id": "code-040", "kind": "docstring", "text": "/// Retries with backoff. See the design note by Sarah Thompson.", "gold": [[49, 63]]}
+{"id": "code-041", "kind": "docstring", "text": "# Maintainer: Raphaël Dubois <raphael@example.com>", "gold": [[14, 29]]}
+{"id": "code-042", "kind": "comment", "text": "# TODO(sarah): handle timeouts in the retry loop", "gold": [[7, 12]]}
+{"id": "code-043", "kind": "comment", "text": "// FIXME(Jennifer): the grace period is off by one", "gold": [[9, 17]]}
+{"id": "code-044", "kind": "comment", "text": "# Ask Thomas before changing the schema.", "gold": [[6, 12]]}
+{"id": "code-045", "kind": "comment", "text": "// Hope this works on Windows too", "gold": []}
+{"id": "code-046", "kind": "comment", "text": "/* Will be removed in v3. */", "gold": []}
+{"id": "code-047", "kind": "comment", "text": "-- Mark rows as archived instead of deleting them", "gold": []}
+{"id": "code-048", "kind": "comment", "text": "# Uses Dijkstra's algorithm on the dependency graph", "gold": []}
+{"id": "code-049", "kind": "comment", "text": "// Kalman filter tuned by hand; see notes", "gold": []}
+{"id": "code-050", "kind": "codeowners", "text": "# CODEOWNERS\n/docs/ @jdoe @msmith\n/src/ @acme/core", "gold": [[21, 25], [27, 33]]}
+{"id": "code-051", "kind": "markdown", "text": "## Contributors\n\n- Ana García (@agarcia)\n- Lukas Becker (@lbecker)\n- Chloé Girard (@cgirard)", "gold": [[19, 30], [44, 56], [70, 83]]}
+{"id": "code-052", "kind": "markdown", "text": "Thanks to Emily Clark for the review and to the Rust team for the compiler.", "gold": [[10, 21]]}
+{"id": "code-053", "kind": "markdown", "text": "Built with React, Vue and Svelte examples; see the Jest and Mocha configs.", "gold": []}
+{"id": "code-054", "kind": "issue", "text": "Reported by Daniel Weber on Slack: the export fails for files over 2 GB.", "gold": [[12, 24]]}
+{"id": "code-055", "kind": "issue", "text": "@mhernandez can you take a look? cc @kwalker", "gold": [[1, 11], [37, 44]]}
+{"id": "code-056", "kind": "issue", "text": "Steps to reproduce:\n1. Open Settings\n2. Click Grace Period\n3. Save", "gold": []}
+{"id": "code-057", "kind": "csv", "text": "first_name,last_name,email\nJennifer,Okonkwo,jennifer@example.com\nThomas,Brandt,thomas@example.com", "gold": [[27, 35], [36, 43], [65, 71], [72, 78]]}
+{"id": "code-058", "kind": "json", "text": "{\"user\": {\"firstName\": \"Sophie\", \"lastName\": \"Lambert\", \"role\": \"editor\"}}", "gold": [[24, 30], [46, 53]]}
+{"id": "code-059", "kind": "json", "text": "{\"name\": \"summer-sale\", \"discount\": 0.2, \"active\": true}", "gold": []}
+{"id": "code-060", "kind": "log", "text": "2026-03-03T09:12:44Z INFO user=jdoe action=login ip=192.0.2.10", "gold": [[31, 35]]}
+{"id": "code-061", "kind": "log", "text": "[warn] Will retry in 30s (attempt 2 of 5)", "gold": []}

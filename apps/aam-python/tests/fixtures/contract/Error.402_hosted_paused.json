@@ -1,0 +1,4 @@
+{
+  "code": "hosted_paused",
+  "error": "hosted processing is paused for this account: it has no active plan, and its trial allowance is used up. Choose or renew a plan in the console (Plan & usage)"
+}

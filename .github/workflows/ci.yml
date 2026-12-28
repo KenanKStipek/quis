@@ -1,0 +1,233 @@
+# Public CI for Quis ut Deus. Written by the export tool from the upstream repository.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    # Each part on a computer of its own: together they filled its disk, and took an hour and a half.
+    name: rust (${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [gate, gate-core, cli, quis]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # quis's own tests run the Claude Code mod in Node, which must know an ES module when it sees one: not Node 18.
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: cargo test
+        env:
+          # One target directory outside the checkout, and no incremental state. Without debug information: the tests of
+          # `quis setup` put a whole quis into a home of its own a hundred times over.
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cargo-target
+          CARGO_INCREMENTAL: '0'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+          CARGO_PROFILE_DEV_STRIP: symbols
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          case "$PART" in
+            gate) set -- --manifest-path apps/gate/Cargo.toml ;;
+            # gate-core again on its own: in the gate workspace's run serde_json's arbitrary_precision is
+            # on (am-circuit's electricity turns it on for the whole build, as quis ships it); alone it is
+            # off, as the engine wasm and the Python extension ship it.
+            gate-core) set -- --manifest-path apps/gate/Cargo.toml -p gate-core ;;
+            cli) set -- --manifest-path apps/cli/Cargo.toml ;;
+            quis) set -- --manifest-path apps/aam/Cargo.toml ;;
+            *) echo "::error::no such part: $PART"; exit 1 ;;
+          esac
+          cargo test --locked --no-fail-fast "$@"
+
+  notices:
+    # Every artefact's third-party notices (apps/aam/notices/, the TypeScript packages', the wheels', the
+    # browser extension's) are what packaging/notices/notices.py generates from the lockfiles now.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: The third-party notices are current
+        # packaging/notices/notices.py regenerates every artefact's notices from the lockfiles and the
+        # crates' own licence files and compares them with the committed ones, so a dependency change
+        # without refreshed notices stops here. It reads cargo's cache only: fetch first.
+        run: |
+          set -euo pipefail
+          for manifest in apps/aam/Cargo.toml packages/aam/wasm/Cargo.toml apps/aam-python/Cargo.toml; do
+            cargo fetch --locked --manifest-path "$manifest"
+          done
+          python3 packaging/notices/notices.py --check --public
+
+  circuit:
+    # The circuit stage (circuit.mode), in a release build: on and off judge byte for byte the same, and no circuit
+    # judges weaker than the fixed pipeline. The script's other jobs (cost, estimate, latency) measure time against the
+    # computer their numbers were taken on: they run there, before a release, and would say nothing here.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Equality, the floor and the lint
+        run: sh apps/aam/scripts/circuit-checks.sh equality floor lint
+
+  conformance:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reference implementation and vectors agree
+        run: python3 conformance/aam/reference.py --check
+
+  plugin-install:
+    # The Claude Code plugin's download of a pinned release (hooks/quis-install.sh) and the one line
+    # that gets quis (packaging/install/install.sh.in): GNU tar, and
+    # both dash (Ubuntu's /bin/sh) and bash, against a local HTTPS server with a test CA.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: quis-install.sh under dash and bash
+        run: |
+          set -euo pipefail
+          for sh in /bin/dash /bin/bash; do
+            QUIS_TEST_SH="$sh" python3 -m unittest discover -s apps/aam/integrations/claude-code/test-install -v
+            QUIS_TEST_SH="$sh" python3 -m unittest discover -s packaging/install -v
+          done
+
+  plugin-install-busybox:
+    # The same tests with busybox tar, sh and sed (Alpine), whose `tar -tv` lists a hard link as a
+    # regular file with "-> target". The image is pinned by digest; the checkout is mounted read-only.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: quis-install.sh under busybox
+        run: |
+          docker run --rm -v "$PWD:/src:ro" -w /src -e PYTHONDONTWRITEBYTECODE=1 \
+            alpine:3.22@sha256:5291449c3df73caf6ed85e649dec1b9e818b39a5d8c871e97afc13e9cd5e8fa8 \
+            sh -c 'apk add --no-cache python3 curl openssl >/dev/null && tar --help 2>&1 | head -n 1 &&
+              QUIS_TEST_SH=/bin/sh python3 -m unittest discover -s apps/aam/integrations/claude-code/test-install -v &&
+              QUIS_TEST_SH=/bin/sh python3 -m unittest discover -s packaging/install -v'
+
+  gateway-image:
+    # apps/aam/Dockerfile, which an organisation builds for itself, still builds, and what it builds is this quis.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build it, and ask it for its version
+        run: |
+          set -euo pipefail
+          docker build -f apps/aam/Dockerfile -t quis-gateway:ci .
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("apps/aam/Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          reported=$(docker run --rm --network none --read-only --entrypoint /usr/local/bin/quis quis-gateway:ci --version)
+          [ "$reported" = "quis $version" ] || { echo "::error::quis --version says something else"; exit 1; }
+
+  engine-wasm:
+    # The committed engine (packages/aam/wasm/aam_engine.wasm, which the TypeScript packages run) is
+    # what its sources build: rebuilt in the digest-pinned container at a fixed path, in a temporary
+    # copy, and compared byte for byte with the committed binary, its stamp and Cargo.lock. On arm64,
+    # natively: only linux/arm64 output is canonical (packages/aam/scripts/build-wasm.sh).
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Rebuild the engine wasm and compare it with the committed one
+        run: sh packages/aam/scripts/verify-wasm.sh
+
+  python:
+    # apps/aam-python (archangel-aam): ruff, mypy and pytest in the environment uv.lock pins, with the
+    # extension module built from source by the engine's Rust. uv is installed by hash
+    # (apps/aam-python/scripts/uv-requirements.txt) and uses the runner's Python.
+    runs-on: ubuntu-24.04
+    env:
+      UV_PYTHON_DOWNLOADS: never
+      RUSTUP_TOOLCHAIN: 1.94.0
+    defaults:
+      run:
+        working-directory: apps/aam-python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: uv, pinned by hash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/uv"
+          "$RUNNER_TEMP/uv/bin/pip" install --require-hashes -r scripts/uv-requirements.txt
+      - name: The locked environment (builds the extension module)
+        run: |
+          "$RUNNER_TEMP/uv/bin/uv" sync --locked
+      - name: ruff
+        run: |
+          "$RUNNER_TEMP/uv/bin/uv" run --locked --no-sync ruff check
+      - name: mypy
+        run: |
+          "$RUNNER_TEMP/uv/bin/uv" run --locked --no-sync mypy
+      - name: pytest
+        run: |
+          "$RUNNER_TEMP/uv/bin/uv" run --locked --no-sync pytest -q
+
+  typescript:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Install (frozen lockfile; pnpm from packageManager via corepack)
+        run: corepack enable && pnpm install --frozen-lockfile
+      - name: Lint every package (oxlint, .oxlintrc.json and packages/config/oxlintrc.json)
+        run: pnpm lint
+      - name: Typecheck every package
+        run: pnpm typecheck
+      - name: Test (vitest; the committed wasm is checked against its sources)
+        run: pnpm test
+
+  # The three TypeScript packages promise engines.node >=22, so their tests run on Node 22 too. (They also
+  # typecheck against Node 22's types, from the `node22` catalog, in the job above.)
+  typescript-node22:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - name: Install (frozen lockfile; pnpm from packageManager via corepack)
+        run: corepack enable && pnpm install --frozen-lockfile
+      - name: Test the packages on Node 22
+        run: pnpm --filter ./packages/aam --filter ./packages/aam-ai-sdk --filter ./packages/aam-pi test

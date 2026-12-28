@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["am-circuit", "gate-core"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[profile.release]
+strip = true
+
+# electricity's YAML composer, CEL parser and evaluator, and structural checks recurse once per
+# nesting level; unoptimised they exhaust a 2 MiB thread stack (a blocking-pool thread's, where
+# gate-server compiles and runs circuits) well under their own caps. As apps/aam's workspace.
+[profile.dev.package.electricity-yaml]
+opt-level = 2
+[profile.dev.package.electricity-cel]
+opt-level = 2
+[profile.dev.package.cel]
+opt-level = 2
+[profile.dev.package.antlr4rust]
+opt-level = 2
+[profile.dev.package.electricity-compiler]
+opt-level = 2
+[profile.dev.package.electricity-schema]
+opt-level = 2
+[profile.dev.package.jsonschema]
+opt-level = 2

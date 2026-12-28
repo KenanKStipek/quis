@@ -1,0 +1,10 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc ae42429b50a29c822af97acdea2b60dc321b6a182bb6b7d85e4ab2141e882a90 # shrinks to index = 0, cuts = [(17, 1)], policy_index = 0, names = false, with_pack = false, with_stricter = false, atomic = false
+cc 746bd0f04600aa116752e8517bac6e34853d802ad778f936fa013fe772a333c8 # shrinks to text = " A,IaEIL,EA,EI_L,,aAI", seed = [(25, 4, false), (0, 37, false), (0, 15, false)], extra = [], atomic = false
+cc 0c3fcc9dc36ae107abc09be07c8fdf529dbcad56f413679cdde09575cad7e984 # shrinks to index = 709, cuts = [(20, 1, false)], policy_index = 0, names = false, with_pack = false, with_stricter = true, atomic = false
+cc 9f31d8d50eee8b5102b3f7e947e11b9f050b034bf2b7ce7c9d1f567141186562 # shrinks to index = 1161, cuts = [(0, 1, true)], policy_index = 0, names = false, with_pack = true, with_stricter = false, atomic = false

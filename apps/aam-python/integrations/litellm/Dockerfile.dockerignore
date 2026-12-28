@@ -1,0 +1,12 @@
+# Build context is the repository root; the image needs only gate-core's workspace and this package.
+*
+!apps/gate
+!apps/aam-python
+apps/gate/target
+apps/aam-python/.venv
+apps/aam-python/target
+apps/aam-python/dist
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/node_modules

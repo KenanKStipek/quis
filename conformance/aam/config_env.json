@@ -1,0 +1,1324 @@
+{
+  "description": "QUIS_NAMES (docs/aam-plugin.md §7), parsed the same in every implementation. Resolve the config with the environment variable QUIS_NAMES set to the case's value (null: not set) and a config file whose names key is file_names (null: no names key). expected is the resolved names setting, or \"error\": the configuration is invalid, with a problem that names QUIS_NAMES and never quotes the value. Accepted, case-insensitively: true, 1, yes / false, 0, no; no trimming; an empty value is unset (the file decides).",
+  "cases": [
+    {
+      "name": "quis_names_unset_file_true",
+      "QUIS_NAMES": null,
+      "file_names": true,
+      "expected": true
+    },
+    {
+      "name": "quis_names_unset_no_file",
+      "QUIS_NAMES": null,
+      "file_names": null,
+      "expected": false
+    },
+    {
+      "name": "quis_names_empty_is_unset_file_true",
+      "QUIS_NAMES": "",
+      "file_names": true,
+      "expected": true
+    },
+    {
+      "name": "quis_names_empty_is_unset_file_false",
+      "QUIS_NAMES": "",
+      "file_names": false,
+      "expected": false
+    },
+    {
+      "name": "quis_names_true",
+      "QUIS_NAMES": "true",
+      "file_names": false,
+      "expected": true
+    },
+    {
+      "name": "quis_names_TRUE",
+      "QUIS_NAMES": "TRUE",
+      "file_names": false,
+      "expected": true
+    },
+    {
+      "name": "quis_names_True",
+      "QUIS_NAMES": "True",
+      "file_names": false,
+      "expected": true
+    },
+    {
+      "name": "quis_names_1",
+      "QUIS_NAMES": "1",
+      "file_names": false,
+      "expected": true
+    },
+    {
+      "name": "quis_names_yes",
+      "QUIS_NAMES": "yes",
+      "file_names": false,
+      "expected": true
+    },
+    {
+      "name": "quis_names_YES",
+      "QUIS_NAMES": "YES",
+      "file_names": null,
+      "expected": true
+    },
+    {
+      "name": "quis_names_false",
+      "QUIS_NAMES": "false",
+      "file_names": true,
+      "expected": false
+    },
+    {
+      "name": "quis_names_FALSE",
+      "QUIS_NAMES": "FALSE",
+      "file_names": true,
+      "expected": false
+    },
+    {
+      "name": "quis_names_0",
+      "QUIS_NAMES": "0",
+      "file_names": true,
+      "expected": false
+    },
+    {
+      "name": "quis_names_no",
+      "QUIS_NAMES": "no",
+      "file_names": true,
+      "expected": false
+    },
+    {
+      "name": "quis_names_No",
+      "QUIS_NAMES": "No",
+      "file_names": true,
+      "expected": false
+    },
+    {
+      "name": "quis_names_on_is_an_error",
+      "QUIS_NAMES": "on",
+      "file_names": false,
+      "expected": "error"
+    },
+    {
+      "name": "quis_names_off_is_an_error",
+      "QUIS_NAMES": "off",
+      "file_names": true,
+      "expected": "error"
+    },
+    {
+      "name": "quis_names_leading_space_is_an_error",
+      "QUIS_NAMES": " true",
+      "file_names": false,
+      "expected": "error"
+    },
+    {
+      "name": "quis_names_trailing_space_is_an_error",
+      "QUIS_NAMES": "false ",
+      "file_names": false,
+      "expected": "error"
+    },
+    {
+      "name": "quis_names_2_is_an_error",
+      "QUIS_NAMES": "2",
+      "file_names": false,
+      "expected": "error"
+    },
+    {
+      "name": "quis_names_word_is_an_error",
+      "QUIS_NAMES": "CANARY-names",
+      "file_names": false,
+      "expected": "error"
+    }
+  ],
+  "path_description": "Which config file is read. Make a fresh directory T holding path_files (each a config file whose one custom term, `{ value: Acme, category: <label> }`, labels it) and path_dirs (empty directories) and path_links (each a symbolic link at the key whose target, the value, is relative to the link's directory and does not exist), and resolve the config with no flags and exactly the case's env, \"{T}\" replaced by T (any variable not listed is unset). expected is the category of the one custom term loaded, \"none\" (no file was read: no custom terms), or \"error\" (a configuration problem; a case with `problem` is refused with exactly that one problem, word for word). The rule: QUIS_CONFIG when set and not empty (an explicit file: missing is a problem); else $XDG_CONFIG_HOME/quis/config.yaml when XDG_CONFIG_HOME is set and not empty; else $HOME/.config/quis/config.yaml, where an empty or unset HOME means the effective user's home directory in the system's user database (the passwd entry), and with no such entry there is no default location (no file). Stub the implementation's user-database lookup to return system_home (\"{T}\" replaced by T); when a case has no system_home, or it is null, the lookup finds nothing (so no case reads the real home). Paths are used as written (no ~ expansion; a relative one is relative to the working directory); a missing default file means no file, and the next location is never tried; a symbolic link to nothing is a problem.",
+  "path_files": {
+    "explicit.yaml": "EXPLICIT",
+    "xdg/quis/config.yaml": "XDG",
+    "home/.config/quis/config.yaml": "HOME"
+  },
+  "path_dirs": [
+    "empty"
+  ],
+  "path_links": {
+    "dangling/.config/quis/config.yaml": "no-such-config.yaml"
+  },
+  "path_cases": [
+    {
+      "name": "home_default",
+      "env": {
+        "HOME": "{T}/home"
+      },
+      "expected": "HOME"
+    },
+    {
+      "name": "xdg_config_home_wins_over_home",
+      "env": {
+        "HOME": "{T}/home",
+        "XDG_CONFIG_HOME": "{T}/xdg"
+      },
+      "expected": "XDG"
+    },
+    {
+      "name": "xdg_config_home_trailing_slash",
+      "env": {
+        "HOME": "{T}/home",
+        "XDG_CONFIG_HOME": "{T}/xdg/"
+      },
+      "expected": "XDG"
+    },
+    {
+      "name": "xdg_config_home_empty_is_unset",
+      "env": {
+        "HOME": "{T}/home",
+        "XDG_CONFIG_HOME": ""
+      },
+      "expected": "HOME"
+    },
+    {
+      "name": "xdg_config_home_without_a_file_is_no_file",
+      "env": {
+        "HOME": "{T}/home",
+        "XDG_CONFIG_HOME": "{T}/empty"
+      },
+      "expected": "none"
+    },
+    {
+      "name": "xdg_config_home_relative_is_used_as_written",
+      "env": {
+        "HOME": "{T}/home",
+        "XDG_CONFIG_HOME": "am-conformance-no-such-dir"
+      },
+      "expected": "none"
+    },
+    {
+      "name": "quis_config_wins",
+      "env": {
+        "HOME": "{T}/home",
+        "XDG_CONFIG_HOME": "{T}/xdg",
+        "QUIS_CONFIG": "{T}/explicit.yaml"
+      },
+      "expected": "EXPLICIT"
+    },
+    {
+      "name": "quis_config_empty_is_unset",
+      "env": {
+        "HOME": "{T}/home",
+        "XDG_CONFIG_HOME": "{T}/xdg",
+        "QUIS_CONFIG": ""
+      },
+      "expected": "XDG"
+    },
+    {
+      "name": "quis_config_missing_is_an_error",
+      "env": {
+        "HOME": "{T}/home",
+        "QUIS_CONFIG": "{T}/missing.yaml"
+      },
+      "expected": "error"
+    },
+    {
+      "name": "quis_config_relative_missing_is_an_error",
+      "env": {
+        "HOME": "{T}/home",
+        "QUIS_CONFIG": "am-conformance-no-such-file.yaml"
+      },
+      "expected": "error"
+    },
+    {
+      "name": "home_without_a_file_is_no_file",
+      "env": {
+        "HOME": "{T}/empty"
+      },
+      "expected": "none"
+    },
+    {
+      "name": "home_unset_is_the_system_home",
+      "env": {},
+      "system_home": "{T}/home",
+      "expected": "HOME"
+    },
+    {
+      "name": "home_empty_is_the_system_home",
+      "env": {
+        "HOME": ""
+      },
+      "system_home": "{T}/home",
+      "expected": "HOME"
+    },
+    {
+      "name": "home_set_wins_over_the_system_home",
+      "env": {
+        "HOME": "{T}/empty"
+      },
+      "system_home": "{T}/home",
+      "expected": "none"
+    },
+    {
+      "name": "xdg_config_home_wins_over_the_system_home",
+      "env": {
+        "XDG_CONFIG_HOME": "{T}/xdg"
+      },
+      "system_home": "{T}/home",
+      "expected": "XDG"
+    },
+    {
+      "name": "home_unset_and_no_system_home_is_no_file",
+      "env": {},
+      "system_home": null,
+      "expected": "none"
+    },
+    {
+      "name": "home_default_dangling_symlink_is_an_error",
+      "env": {
+        "HOME": "{T}/dangling"
+      },
+      "expected": "error",
+      "problem": "the config file is a symlink to nothing"
+    }
+  ],
+  "variable_description": "The environment layer, one schema in every implementation. Write `file` (null: no config file) as the config file — it is JSON, which is YAML — and resolve the config with no flags and exactly the case's env (every other variable unset). expected is the resolved value of each §7 key it lists (dotted: policies.user, restore.taint, remote.url, …), or \"error\": the configuration is refused with exactly one problem, `problem`, word for word (it names the variable and never quotes the value); a null `problem` is one in the file, worded as the implementation words file problems (never quoting the value): every layer is checked, also where a higher one overrides it. An empty variable is unset, so the file (or the default) decides. Booleans (QUIS_JUDGE_SYSTEM, QUIS_NAMES, QUIS_RESTORE_TAINT) take true, 1, yes / false, 0, no in any case, with no trimming; on and off are problems. Enumerations (QUIS_JUDGE_TOOLS, QUIS_FAIL_MODE, QUIS_RESTORE_TOOL_CALLS, QUIS_EGRESS_GUARD) are exact. Strings (QUIS_POLICY_USER, QUIS_POLICY_DOCUMENT, QUIS_REMOTE_API_KEY_ENV) are taken as written. Paths (QUIS_JUDGMENT_MEMORY_DIR) must be absolute (a problem `<name> must be an absolute path` otherwise), and the file's judgment_memory.dir is checked the same way. QUIS_REMOTE_URL and QUIS_CUSTOM_TERMS are refused whenever they are set: remote judging is not built, and custom terms belong in the config file. A judging command refuses a set remote URL before it judges anything. The former names QUIS_POLICIES_USER and QUIS_POLICIES_DOCUMENT are refused whenever they are set, so an old setting is never silently ignored.",
+  "variable_cases": [
+    {
+      "name": "quis_judge_system_unset_file_true",
+      "env": {},
+      "file": {
+        "judge_system": true
+      },
+      "expected": {
+        "judge_system": true
+      }
+    },
+    {
+      "name": "quis_judge_system_unset_file_false",
+      "env": {},
+      "file": {
+        "judge_system": false
+      },
+      "expected": {
+        "judge_system": false
+      }
+    },
+    {
+      "name": "quis_judge_system_unset_no_file",
+      "env": {},
+      "file": null,
+      "expected": {
+        "judge_system": false
+      }
+    },
+    {
+      "name": "quis_judge_system_empty_is_unset_file_true",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": ""
+      },
+      "file": {
+        "judge_system": true
+      },
+      "expected": {
+        "judge_system": true
+      }
+    },
+    {
+      "name": "quis_judge_system_empty_is_unset_file_false",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": ""
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": {
+        "judge_system": false
+      }
+    },
+    {
+      "name": "quis_judge_system_true",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "true"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": {
+        "judge_system": true
+      }
+    },
+    {
+      "name": "quis_judge_system_TRUE",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "TRUE"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": {
+        "judge_system": true
+      }
+    },
+    {
+      "name": "quis_judge_system_True",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "True"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": {
+        "judge_system": true
+      }
+    },
+    {
+      "name": "quis_judge_system_1",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "1"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": {
+        "judge_system": true
+      }
+    },
+    {
+      "name": "quis_judge_system_yes",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "yes"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": {
+        "judge_system": true
+      }
+    },
+    {
+      "name": "quis_judge_system_YES",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "YES"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": {
+        "judge_system": true
+      }
+    },
+    {
+      "name": "quis_judge_system_false",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "false"
+      },
+      "file": {
+        "judge_system": true
+      },
+      "expected": {
+        "judge_system": false
+      }
+    },
+    {
+      "name": "quis_judge_system_FALSE",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "FALSE"
+      },
+      "file": {
+        "judge_system": true
+      },
+      "expected": {
+        "judge_system": false
+      }
+    },
+    {
+      "name": "quis_judge_system_0",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "0"
+      },
+      "file": {
+        "judge_system": true
+      },
+      "expected": {
+        "judge_system": false
+      }
+    },
+    {
+      "name": "quis_judge_system_no",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "no"
+      },
+      "file": {
+        "judge_system": true
+      },
+      "expected": {
+        "judge_system": false
+      }
+    },
+    {
+      "name": "quis_judge_system_No",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "No"
+      },
+      "file": {
+        "judge_system": true
+      },
+      "expected": {
+        "judge_system": false
+      }
+    },
+    {
+      "name": "quis_judge_system_on_is_an_error",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "on"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": "error",
+      "problem": "QUIS_JUDGE_SYSTEM must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_judge_system_off_is_an_error",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "off"
+      },
+      "file": {
+        "judge_system": true
+      },
+      "expected": "error",
+      "problem": "QUIS_JUDGE_SYSTEM must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_judge_system_leading_space_is_an_error",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": " true"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": "error",
+      "problem": "QUIS_JUDGE_SYSTEM must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_judge_system_trailing_space_is_an_error",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "false "
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": "error",
+      "problem": "QUIS_JUDGE_SYSTEM must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_judge_system_2_is_an_error",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "2"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": "error",
+      "problem": "QUIS_JUDGE_SYSTEM must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_judge_system_word_is_an_error",
+      "env": {
+        "QUIS_JUDGE_SYSTEM": "CANARY-bool"
+      },
+      "file": {
+        "judge_system": false
+      },
+      "expected": "error",
+      "problem": "QUIS_JUDGE_SYSTEM must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_restore_taint_unset_file_true",
+      "env": {},
+      "file": {
+        "restore": {
+          "taint": true
+        }
+      },
+      "expected": {
+        "restore.taint": true
+      }
+    },
+    {
+      "name": "quis_restore_taint_unset_file_false",
+      "env": {},
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": {
+        "restore.taint": false
+      }
+    },
+    {
+      "name": "quis_restore_taint_unset_no_file",
+      "env": {},
+      "file": null,
+      "expected": {
+        "restore.taint": true
+      }
+    },
+    {
+      "name": "quis_restore_taint_empty_is_unset_file_true",
+      "env": {
+        "QUIS_RESTORE_TAINT": ""
+      },
+      "file": {
+        "restore": {
+          "taint": true
+        }
+      },
+      "expected": {
+        "restore.taint": true
+      }
+    },
+    {
+      "name": "quis_restore_taint_empty_is_unset_file_false",
+      "env": {
+        "QUIS_RESTORE_TAINT": ""
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": {
+        "restore.taint": false
+      }
+    },
+    {
+      "name": "quis_restore_taint_true",
+      "env": {
+        "QUIS_RESTORE_TAINT": "true"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": {
+        "restore.taint": true
+      }
+    },
+    {
+      "name": "quis_restore_taint_TRUE",
+      "env": {
+        "QUIS_RESTORE_TAINT": "TRUE"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": {
+        "restore.taint": true
+      }
+    },
+    {
+      "name": "quis_restore_taint_True",
+      "env": {
+        "QUIS_RESTORE_TAINT": "True"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": {
+        "restore.taint": true
+      }
+    },
+    {
+      "name": "quis_restore_taint_1",
+      "env": {
+        "QUIS_RESTORE_TAINT": "1"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": {
+        "restore.taint": true
+      }
+    },
+    {
+      "name": "quis_restore_taint_yes",
+      "env": {
+        "QUIS_RESTORE_TAINT": "yes"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": {
+        "restore.taint": true
+      }
+    },
+    {
+      "name": "quis_restore_taint_YES",
+      "env": {
+        "QUIS_RESTORE_TAINT": "YES"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": {
+        "restore.taint": true
+      }
+    },
+    {
+      "name": "quis_restore_taint_false",
+      "env": {
+        "QUIS_RESTORE_TAINT": "false"
+      },
+      "file": {
+        "restore": {
+          "taint": true
+        }
+      },
+      "expected": {
+        "restore.taint": false
+      }
+    },
+    {
+      "name": "quis_restore_taint_FALSE",
+      "env": {
+        "QUIS_RESTORE_TAINT": "FALSE"
+      },
+      "file": {
+        "restore": {
+          "taint": true
+        }
+      },
+      "expected": {
+        "restore.taint": false
+      }
+    },
+    {
+      "name": "quis_restore_taint_0",
+      "env": {
+        "QUIS_RESTORE_TAINT": "0"
+      },
+      "file": {
+        "restore": {
+          "taint": true
+        }
+      },
+      "expected": {
+        "restore.taint": false
+      }
+    },
+    {
+      "name": "quis_restore_taint_no",
+      "env": {
+        "QUIS_RESTORE_TAINT": "no"
+      },
+      "file": {
+        "restore": {
+          "taint": true
+        }
+      },
+      "expected": {
+        "restore.taint": false
+      }
+    },
+    {
+      "name": "quis_restore_taint_No",
+      "env": {
+        "QUIS_RESTORE_TAINT": "No"
+      },
+      "file": {
+        "restore": {
+          "taint": true
+        }
+      },
+      "expected": {
+        "restore.taint": false
+      }
+    },
+    {
+      "name": "quis_restore_taint_on_is_an_error",
+      "env": {
+        "QUIS_RESTORE_TAINT": "on"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": "error",
+      "problem": "QUIS_RESTORE_TAINT must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_restore_taint_off_is_an_error",
+      "env": {
+        "QUIS_RESTORE_TAINT": "off"
+      },
+      "file": {
+        "restore": {
+          "taint": true
+        }
+      },
+      "expected": "error",
+      "problem": "QUIS_RESTORE_TAINT must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_restore_taint_leading_space_is_an_error",
+      "env": {
+        "QUIS_RESTORE_TAINT": " true"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": "error",
+      "problem": "QUIS_RESTORE_TAINT must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_restore_taint_trailing_space_is_an_error",
+      "env": {
+        "QUIS_RESTORE_TAINT": "false "
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": "error",
+      "problem": "QUIS_RESTORE_TAINT must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_restore_taint_2_is_an_error",
+      "env": {
+        "QUIS_RESTORE_TAINT": "2"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": "error",
+      "problem": "QUIS_RESTORE_TAINT must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_restore_taint_word_is_an_error",
+      "env": {
+        "QUIS_RESTORE_TAINT": "CANARY-bool"
+      },
+      "file": {
+        "restore": {
+          "taint": false
+        }
+      },
+      "expected": "error",
+      "problem": "QUIS_RESTORE_TAINT must be true, false, 1, 0, yes or no"
+    },
+    {
+      "name": "quis_judge_tools_all_over_file",
+      "env": {
+        "QUIS_JUDGE_TOOLS": "all"
+      },
+      "file": {
+        "judge_tools": "none"
+      },
+      "expected": {
+        "judge_tools": "all"
+      }
+    },
+    {
+      "name": "quis_judge_tools_none",
+      "env": {
+        "QUIS_JUDGE_TOOLS": "none"
+      },
+      "file": null,
+      "expected": {
+        "judge_tools": "none"
+      }
+    },
+    {
+      "name": "quis_judge_tools_empty_is_unset",
+      "env": {
+        "QUIS_JUDGE_TOOLS": ""
+      },
+      "file": {
+        "judge_tools": "all"
+      },
+      "expected": {
+        "judge_tools": "all"
+      }
+    },
+    {
+      "name": "quis_judge_tools_case_is_an_error",
+      "env": {
+        "QUIS_JUDGE_TOOLS": "ALL"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_JUDGE_TOOLS must be mcp, all or none"
+    },
+    {
+      "name": "quis_judge_tools_space_is_an_error",
+      "env": {
+        "QUIS_JUDGE_TOOLS": " all"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_JUDGE_TOOLS must be mcp, all or none"
+    },
+    {
+      "name": "quis_judge_tools_word_is_an_error",
+      "env": {
+        "QUIS_JUDGE_TOOLS": "CANARY-tools"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_JUDGE_TOOLS must be mcp, all or none"
+    },
+    {
+      "name": "quis_fail_mode_open_over_file",
+      "env": {
+        "QUIS_FAIL_MODE": "open"
+      },
+      "file": {
+        "fail_mode": "closed"
+      },
+      "expected": {
+        "fail_mode": "open"
+      }
+    },
+    {
+      "name": "quis_fail_mode_closed_over_file",
+      "env": {
+        "QUIS_FAIL_MODE": "closed"
+      },
+      "file": {
+        "fail_mode": "open"
+      },
+      "expected": {
+        "fail_mode": "closed"
+      }
+    },
+    {
+      "name": "quis_fail_mode_empty_is_unset",
+      "env": {
+        "QUIS_FAIL_MODE": ""
+      },
+      "file": {
+        "fail_mode": "open"
+      },
+      "expected": {
+        "fail_mode": "open"
+      }
+    },
+    {
+      "name": "quis_fail_mode_case_is_an_error",
+      "env": {
+        "QUIS_FAIL_MODE": "Open"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_FAIL_MODE must be closed or open"
+    },
+    {
+      "name": "quis_fail_mode_word_is_an_error",
+      "env": {
+        "QUIS_FAIL_MODE": "CANARY-mode"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_FAIL_MODE must be closed or open"
+    },
+    {
+      "name": "quis_fail_mode_over_an_invalid_file_value_is_an_error",
+      "env": {
+        "QUIS_FAIL_MODE": "closed"
+      },
+      "file": {
+        "fail_mode": "CANARY-sideways"
+      },
+      "expected": "error",
+      "problem": null
+    },
+    {
+      "name": "quis_judge_tools_over_an_invalid_file_value_is_an_error",
+      "env": {
+        "QUIS_JUDGE_TOOLS": "all"
+      },
+      "file": {
+        "judge_tools": "CANARY-some"
+      },
+      "expected": "error",
+      "problem": null
+    },
+    {
+      "name": "quis_restore_tool_calls_over_an_invalid_file_value_is_an_error",
+      "env": {
+        "QUIS_RESTORE_TOOL_CALLS": "all"
+      },
+      "file": {
+        "restore": {
+          "tool_calls": "CANARY-some"
+        }
+      },
+      "expected": "error",
+      "problem": null
+    },
+    {
+      "name": "quis_restore_tool_calls_prose_only_over_file",
+      "env": {
+        "QUIS_RESTORE_TOOL_CALLS": "prose_only"
+      },
+      "file": {
+        "restore": {
+          "tool_calls": "all"
+        }
+      },
+      "expected": {
+        "restore.tool_calls": "prose_only"
+      }
+    },
+    {
+      "name": "quis_restore_tool_calls_empty_is_unset",
+      "env": {
+        "QUIS_RESTORE_TOOL_CALLS": ""
+      },
+      "file": {
+        "restore": {
+          "tool_calls": "prose_only"
+        }
+      },
+      "expected": {
+        "restore.tool_calls": "prose_only"
+      }
+    },
+    {
+      "name": "quis_restore_tool_calls_case_is_an_error",
+      "env": {
+        "QUIS_RESTORE_TOOL_CALLS": "PROSE_ONLY"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_RESTORE_TOOL_CALLS must be all or prose_only"
+    },
+    {
+      "name": "quis_restore_tool_calls_word_is_an_error",
+      "env": {
+        "QUIS_RESTORE_TOOL_CALLS": "CANARY-calls"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_RESTORE_TOOL_CALLS must be all or prose_only"
+    },
+    {
+      "name": "quis_egress_guard_unset_no_file",
+      "env": {},
+      "file": null,
+      "expected": {
+        "egress_guard": "ask"
+      }
+    },
+    {
+      "name": "quis_egress_guard_ask_over_file",
+      "env": {
+        "QUIS_EGRESS_GUARD": "ask"
+      },
+      "file": {
+        "egress_guard": "off"
+      },
+      "expected": {
+        "egress_guard": "ask"
+      }
+    },
+    {
+      "name": "quis_egress_guard_deny",
+      "env": {
+        "QUIS_EGRESS_GUARD": "deny"
+      },
+      "file": null,
+      "expected": {
+        "egress_guard": "deny"
+      }
+    },
+    {
+      "name": "quis_egress_guard_off",
+      "env": {
+        "QUIS_EGRESS_GUARD": "off"
+      },
+      "file": {
+        "egress_guard": "deny"
+      },
+      "expected": {
+        "egress_guard": "off"
+      }
+    },
+    {
+      "name": "quis_egress_guard_empty_is_unset",
+      "env": {
+        "QUIS_EGRESS_GUARD": ""
+      },
+      "file": {
+        "egress_guard": "deny"
+      },
+      "expected": {
+        "egress_guard": "deny"
+      }
+    },
+    {
+      "name": "quis_egress_guard_case_is_an_error",
+      "env": {
+        "QUIS_EGRESS_GUARD": "OFF"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_EGRESS_GUARD must be ask, deny or off"
+    },
+    {
+      "name": "quis_egress_guard_space_is_an_error",
+      "env": {
+        "QUIS_EGRESS_GUARD": "off "
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_EGRESS_GUARD must be ask, deny or off"
+    },
+    {
+      "name": "quis_egress_guard_word_is_an_error",
+      "env": {
+        "QUIS_EGRESS_GUARD": "CANARY-guard"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_EGRESS_GUARD must be ask, deny or off"
+    },
+    {
+      "name": "quis_egress_guard_over_an_invalid_file_value_is_an_error",
+      "env": {
+        "QUIS_EGRESS_GUARD": "ask"
+      },
+      "file": {
+        "egress_guard": "CANARY-some"
+      },
+      "expected": "error",
+      "problem": null
+    },
+    {
+      "name": "quis_policy_user_over_file",
+      "env": {
+        "QUIS_POLICY_USER": "default"
+      },
+      "file": {
+        "policies": {
+          "user": "aam.document"
+        }
+      },
+      "expected": {
+        "policies.user": "default",
+        "policies.document": "aam.document"
+      }
+    },
+    {
+      "name": "quis_policy_user_empty_is_unset",
+      "env": {
+        "QUIS_POLICY_USER": ""
+      },
+      "file": {
+        "policies": {
+          "user": "default"
+        }
+      },
+      "expected": {
+        "policies.user": "default"
+      }
+    },
+    {
+      "name": "quis_policy_document_over_file",
+      "env": {
+        "QUIS_POLICY_DOCUMENT": "default"
+      },
+      "file": {
+        "policies": {
+          "document": "aam.user"
+        }
+      },
+      "expected": {
+        "policies.user": "aam.user",
+        "policies.document": "default"
+      }
+    },
+    {
+      "name": "quis_policy_document_empty_is_unset",
+      "env": {
+        "QUIS_POLICY_DOCUMENT": ""
+      },
+      "file": null,
+      "expected": {
+        "policies.document": "aam.document"
+      }
+    },
+    {
+      "name": "quis_remote_api_key_env_over_file",
+      "env": {
+        "QUIS_REMOTE_API_KEY_ENV": "AM_TEST_KEY"
+      },
+      "file": {
+        "remote": {
+          "api_key_env": "FILE_KEY"
+        }
+      },
+      "expected": {
+        "remote.api_key_env": "AM_TEST_KEY"
+      }
+    },
+    {
+      "name": "quis_remote_api_key_env_empty_is_unset",
+      "env": {
+        "QUIS_REMOTE_API_KEY_ENV": ""
+      },
+      "file": null,
+      "expected": {
+        "remote.api_key_env": "QUIS_API_KEY"
+      }
+    },
+    {
+      "name": "quis_remote_url_empty_is_unset",
+      "env": {
+        "QUIS_REMOTE_URL": ""
+      },
+      "file": {
+        "remote": {
+          "url": null
+        }
+      },
+      "expected": {
+        "remote.url": null
+      }
+    },
+    {
+      "name": "quis_remote_url_set_is_an_error",
+      "env": {
+        "QUIS_REMOTE_URL": "https://CANARY.example"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_REMOTE_URL is set, but remote and hybrid judging are not in this build yet; unset it to judge locally"
+    },
+    {
+      "name": "quis_custom_terms_empty_is_unset",
+      "env": {
+        "QUIS_CUSTOM_TERMS": ""
+      },
+      "file": null,
+      "expected": {
+        "judge_system": false
+      }
+    },
+    {
+      "name": "quis_custom_terms_set_is_an_error",
+      "env": {
+        "QUIS_CUSTOM_TERMS": "[{\"value\": \"Project CANARY\", \"category\": \"CODENAME\"}]"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_CUSTOM_TERMS is set, but custom terms belong in the config file (environment variables reach the processes quis starts)"
+    },
+    {
+      "name": "quis_custom_terms_empty_list_is_an_error",
+      "env": {
+        "QUIS_CUSTOM_TERMS": "[]"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_CUSTOM_TERMS is set, but custom terms belong in the config file (environment variables reach the processes quis starts)"
+    },
+    {
+      "name": "quis_judgment_memory_dir_over_file",
+      "env": {
+        "QUIS_JUDGMENT_MEMORY_DIR": "/var/cache/aam-env"
+      },
+      "file": {
+        "judgment_memory": {
+          "dir": "/var/cache/aam-file"
+        }
+      },
+      "expected": {
+        "judgment_memory.dir": "/var/cache/aam-env"
+      }
+    },
+    {
+      "name": "quis_judgment_memory_dir_unset_file",
+      "env": {},
+      "file": {
+        "judgment_memory": {
+          "dir": "/var/cache/aam-file"
+        }
+      },
+      "expected": {
+        "judgment_memory.dir": "/var/cache/aam-file"
+      }
+    },
+    {
+      "name": "quis_judgment_memory_dir_empty_is_unset",
+      "env": {
+        "QUIS_JUDGMENT_MEMORY_DIR": ""
+      },
+      "file": null,
+      "expected": {
+        "judgment_memory.dir": null
+      }
+    },
+    {
+      "name": "quis_judgment_memory_dir_relative_is_an_error",
+      "env": {
+        "QUIS_JUDGMENT_MEMORY_DIR": "cache/CANARY"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_JUDGMENT_MEMORY_DIR must be an absolute path"
+    },
+    {
+      "name": "quis_judgment_memory_dir_tilde_is_an_error",
+      "env": {
+        "QUIS_JUDGMENT_MEMORY_DIR": "~/CANARY"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_JUDGMENT_MEMORY_DIR must be an absolute path"
+    },
+    {
+      "name": "quis_judgment_memory_dir_over_an_invalid_file_value_is_an_error",
+      "env": {
+        "QUIS_JUDGMENT_MEMORY_DIR": "/var/cache/aam-env"
+      },
+      "file": {
+        "judgment_memory": {
+          "dir": "CANARY-relative"
+        }
+      },
+      "expected": "error",
+      "problem": null
+    },
+    {
+      "name": "quis_policies_user_set_is_an_error",
+      "env": {
+        "QUIS_POLICIES_USER": "default"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_POLICIES_USER is no longer read; use QUIS_POLICY_USER"
+    },
+    {
+      "name": "quis_policies_document_set_is_an_error",
+      "env": {
+        "QUIS_POLICIES_DOCUMENT": "default"
+      },
+      "file": null,
+      "expected": "error",
+      "problem": "QUIS_POLICIES_DOCUMENT is no longer read; use QUIS_POLICY_DOCUMENT"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "description": "restore_json(input, map) == expected (deep equality): restore inside every string value and object key; other JSON types pass through. An implementation that restores JSON held as text (tool-call arguments) must give the same for input serialized as JSON text: it restores the decoded strings, never the JSON text itself, whose escapes a restored value would need.",
+  "cases": [
+    {
+      "name": "tool_input_strings",
+      "map": {
+        "SECRET_1": "p\"a\\s\ns",
+        "PATH_1": "/home/ada/.env"
+      },
+      "input": {
+        "command": "export TOKEN=SECRET_1",
+        "file": "PATH_1",
+        "n": 3,
+        "ok": true,
+        "none": null
+      },
+      "expected": {
+        "command": "export TOKEN=p\"a\\s\ns",
+        "file": "/home/ada/.env",
+        "n": 3,
+        "ok": true,
+        "none": null
+      }
+    },
+    {
+      "name": "nested_and_keys",
+      "map": {
+        "ORG_1": "Acme",
+        "EMAIL_1": "a@b.co"
+      },
+      "input": {
+        "ORG_1": [
+          "mail EMAIL_1",
+          {
+            "to": "EMAIL_1"
+          }
+        ],
+        "tags": [
+          "ORG_1x",
+          "ORG_1"
+        ]
+      },
+      "expected": {
+        "Acme": [
+          "mail a@b.co",
+          {
+            "to": "a@b.co"
+          }
+        ],
+        "tags": [
+          "ORG_1x",
+          "Acme"
+        ]
+      }
+    },
+    {
+      "name": "newline_before_placeholder",
+      "map": {
+        "SECRET_1": "sk-test-CANARY-json-0001"
+      },
+      "input": {
+        "command": "echo ok\nSECRET_1",
+        "lines": [
+          "\nSECRET_1\n",
+          "\tSECRET_1"
+        ]
+      },
+      "expected": {
+        "command": "echo ok\nsk-test-CANARY-json-0001",
+        "lines": [
+          "\nsk-test-CANARY-json-0001\n",
+          "\tsk-test-CANARY-json-0001"
+        ]
+      }
+    },
+    {
+      "name": "file_write_content",
+      "map": {
+        "SECRET_1": "ghp_A1b2C3"
+      },
+      "input": {
+        "path": "config.toml",
+        "content": "[auth]\ntoken = \"SECRET_1\"\n"
+      },
+      "expected": {
+        "path": "config.toml",
+        "content": "[auth]\ntoken = \"ghp_A1b2C3\"\n"
+      }
+    }
+  ]
+}

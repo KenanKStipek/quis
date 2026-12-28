@@ -1,0 +1,59 @@
+{
+  "name": "@archangelmichael/aam-ai-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AAM language-model middleware for the Vercel AI SDK — judge and obfuscate outgoing prompts, restore placeholders in replies.",
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "middleware",
+    "llm",
+    "prompt-injection",
+    "redaction",
+    "privacy"
+  ],
+  "homepage": "https://archangelmichael.app",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run --root ../.. packages/aam-ai-sdk/",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "peerDependencies": {
+    "@archangelmichael/aam": "workspace:*",
+    "ai": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@archangelmichael/aam": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@archangelmichael/aam": "workspace:*",
+    "@types/json-schema": "7.0.15",
+    "@types/node": "catalog:node22",
+    "ai": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  }
+}

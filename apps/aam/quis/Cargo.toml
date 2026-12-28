@@ -1,0 +1,66 @@
+[package]
+name = "quis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage = "https://archangelmichael.app"
+description = "Quis ut Deus — Archangel Michael between your AI tools and their models (the AAM proxy for coding agents)"
+
+[[bin]]
+name = "quis"
+path = "src/main.rs"
+
+[features]
+# Trusts the two test keys of `conformance/aam/team.json`, whose seeds anyone can read, and only in a build with debug
+# assertions (src/team/keys.rs). Never on by itself: only this package's own tests turn it on, below.
+team-test-keys = []
+
+[dependencies]
+# What quis counts about its own work: the format, the recorder, the reader (shared with the desktop app).
+aam-activity = { path = "../aam-activity" }
+aam-core = { path = "../aam-core", features = ["circuit"] }
+# Rule packs a circuit names (`rule_packs`, aam-plugin §7): gate-core's pack format and loader.
+gate-core = { path = "../../gate/gate-core" }
+quis-cli = { path = "../../cli" }
+axum = { version = "0.7", default-features = false, features = ["http1", "tokio"] }
+base64 = "0.22"
+bytes = "1"
+# A team's guardrails are signed (src/team): verified strictly, as gate-core verifies a rule pack.
+ed25519-dalek = { version = "2", default-features = false }
+clap = { version = "4", features = ["derive"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+http-body = "1"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio", "service"] }
+libc = "0.2"
+memchr = "2"
+reqwest = { version = "0.12", default-features = false, features = ["http2", "rustls-tls", "stream"] }
+# The sidecar's sealed socket (ChaCha20-Poly1305), and the gateway: JWT signatures (RS256/ES256),
+# keyed log hashes, and the built-in TLS listener — the ring provider reqwest already uses, never aws-lc.
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+# `quis setup codex` checks its edits to Codex's config.toml by parsing it (quis-cli uses the same crate).
+toml = "0.9"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "process", "signal", "io-util", "io-std", "time", "sync"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+tracing = "0.1"
+# Whether a file's path is spelled as Claude Code will write it (src/safe_writes.rs); aam-core's version.
+unicode-normalization = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt", "ansi"] }
+
+[dev-dependencies]
+# Itself, with what only its tests may have: `cargo build` never sees it.
+quis = { path = ".", features = ["team-test-keys"] }
+# Signs a test rule pack (a signed: true pack verified against a debug build's dev key).
+ed25519-dalek = { version = "2", default-features = false, features = ["fast"] }
+# The client commands' tests (from apps/cli) run a mock gate.
+axum = "0.7"
+insta = "1"
+# The logging canary emits electricity-style `log` records.
+log = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+tempfile = "3"

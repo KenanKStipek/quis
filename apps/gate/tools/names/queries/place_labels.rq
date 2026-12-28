@@ -1,0 +1,15 @@
+# English, German, Spanish and French labels of countries (Q6256, sovereign states Q3624078) and
+# of cities (instances of subclasses of Q515) with at least 500,000 inhabitants (P1082): the
+# exonyms GeoNames does not give ("Francia", "Sídney", "Múnich"). build.py sets PLACE on name keys
+# equal to one, with the same population rules as for GeoNames. Paginated with LIMIT/OFFSET.
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?label ?kind ?pop WHERE {
+  { ?place wdt:P31 wd:Q6256 . BIND("country" AS ?kind) BIND(0 AS ?pop) }
+  UNION { ?place wdt:P31 wd:Q3624078 . BIND("country" AS ?kind) BIND(0 AS ?pop) }
+  UNION { ?place wdt:P31/wdt:P279* wd:Q515 ; wdt:P1082 ?pop . FILTER(?pop >= 500000) BIND("city" AS ?kind) }
+  ?place rdfs:label ?l . FILTER(LANG(?l) IN ("en", "de", "es", "fr"))
+  BIND(STR(?l) AS ?label)
+}
+ORDER BY ?label ?kind ?pop

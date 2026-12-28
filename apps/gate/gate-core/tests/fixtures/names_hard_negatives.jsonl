@@ -1,0 +1,97 @@
+{"id": "en-n001", "set": "hard_negatives", "lang": "en", "text": "Will you review this before Friday?", "gold": []}
+{"id": "en-n002", "set": "hard_negatives", "lang": "en", "text": "May I ask a quick question about the API?", "gold": []}
+{"id": "en-n003", "set": "hard_negatives", "lang": "en", "text": "Mark the box if you agree to the terms.", "gold": []}
+{"id": "en-n006", "set": "hard_negatives", "lang": "en", "text": "Summer sale starts on Monday.", "gold": []}
+{"id": "en-n007", "set": "hard_negatives", "lang": "en", "text": "Frank feedback is always welcome here.", "gold": []}
+{"id": "en-n009", "set": "hard_negatives", "lang": "en", "text": "Rose petals were scattered on the table.", "gold": []}
+{"id": "en-n010", "set": "hard_negatives", "lang": "en", "text": "Joy and relief filled the room after the launch.", "gold": []}
+{"id": "en-n013", "set": "hard_negatives", "lang": "en", "text": "We drove from Houston to Dallas overnight.", "gold": []}
+{"id": "en-n014", "set": "hard_negatives", "lang": "en", "text": "The Washington Post ran the story on Sunday.", "gold": []}
+{"id": "en-n018", "set": "hard_negatives", "lang": "en", "text": "Use Dijkstra's algorithm to find the shortest path.", "gold": []}
+{"id": "en-n023", "set": "hard_negatives", "lang": "en", "text": "Ohm's law still holds for this resistor.", "gold": []}
+{"id": "en-n027", "set": "hard_negatives", "lang": "en", "text": "Our flight lands at Kennedy Airport at noon.", "gold": []}
+{"id": "en-n030", "set": "hard_negatives", "lang": "en", "text": "Christian values guide the charity's work.", "gold": []}
+{"id": "en-n034", "set": "hard_negatives", "lang": "en", "text": "Contact jane.doe@example.com for access to the repo.", "gold": []}
+{"id": "en-n035", "set": "hard_negatives", "lang": "en", "text": "Follow @jdoe for release updates.", "gold": []}
+{"id": "en-n036", "set": "hard_negatives", "lang": "en", "text": "Her profile is at linkedin.com/in/jane-doe", "gold": []}
+{"id": "en-n042", "set": "hard_negatives", "lang": "en", "text": "Morgan Stanley reported higher earnings this quarter.", "gold": []}
+{"id": "en-n044", "set": "hard_negatives", "lang": "en", "text": "print(\"Hello World!\")", "gold": []}
+{"id": "en-n045", "set": "hard_negatives", "lang": "en", "text": "Dear Customer,\nyour order has shipped.", "gold": []}
+{"id": "en-n046", "set": "hard_negatives", "lang": "en", "text": "Hi Team,\nthe standup moves to 10.", "gold": []}
+{"id": "en-n047", "set": "hard_negatives", "lang": "en", "text": "Thanks,\nThe Support Team", "gold": []}
+{"id": "en-n049", "set": "hard_negatives", "lang": "en", "text": "Long Beach is sunny today.", "gold": []}
+{"id": "en-n050", "set": "hard_negatives", "lang": "en", "text": "Rich text formatting is supported in the editor.", "gold": []}
+{"id": "de-n001", "set": "hard_negatives", "lang": "de", "text": "Will er wirklich bis Freitag warten?", "gold": []}
+{"id": "de-n002", "set": "hard_negatives", "lang": "de", "text": "Der Müller backt jeden Morgen Brot.", "gold": []}
+{"id": "de-n003", "set": "hard_negatives", "lang": "de", "text": "Die Bahn hat heute wieder Verspätung.", "gold": []}
+{"id": "de-n005", "set": "hard_negatives", "lang": "de", "text": "Der Fischer fährt bei Sonnenaufgang hinaus.", "gold": []}
+{"id": "de-n006", "set": "hard_negatives", "lang": "de", "text": "Der Weber arbeitet am Webstuhl.", "gold": []}
+{"id": "de-n007", "set": "hard_negatives", "lang": "de", "text": "Ein Wolf wurde im Wald gesichtet.", "gold": []}
+{"id": "de-n009", "set": "hard_negatives", "lang": "de", "text": "Im August fahren wir an die Ostsee.", "gold": []}
+{"id": "de-n011", "set": "hard_negatives", "lang": "de", "text": "Ich fliege nächste Woche nach Paris.", "gold": []}
+{"id": "de-n012", "set": "hard_negatives", "lang": "de", "text": "Wir wohnen jetzt in Hamburg, nahe der Elbe.", "gold": []}
+{"id": "de-n015", "set": "hard_negatives", "lang": "de", "text": "Frag Claude, ob er die Funktion umschreiben kann.", "gold": []}
+{"id": "de-n016", "set": "hard_negatives", "lang": "de", "text": "Die Jenkins-Pipeline ist schon wieder fehlgeschlagen.", "gold": []}
+{"id": "de-n017", "set": "hard_negatives", "lang": "de", "text": "Nutze den Dijkstra-Algorithmus für den kürzesten Weg.", "gold": []}
+{"id": "de-n019", "set": "hard_negatives", "lang": "de", "text": "Wende einen Kalman-Filter auf die Messwerte an.", "gold": []}
+{"id": "de-n021", "set": "hard_negatives", "lang": "de", "text": "Das Ohmsche Gesetz gilt auch hier.", "gold": []}
+{"id": "de-n022", "set": "hard_negatives", "lang": "de", "text": "Wir trafen uns am Alexanderplatz.", "gold": []}
+{"id": "de-n023", "set": "hard_negatives", "lang": "de", "text": "Der Zug nach Sankt Pölten fällt aus.", "gold": []}
+{"id": "de-n027", "set": "hard_negatives", "lang": "de", "text": "Rufe getUserName() auf und lies user_name aus der Sitzung.", "gold": []}
+{"id": "de-n028", "set": "hard_negatives", "lang": "de", "text": "class MaxMustermann extends BaseModel {}", "gold": []}
+{"id": "de-n029", "set": "hard_negatives", "lang": "de", "text": "Schreib an max.mustermann@example.com für den Zugang.", "gold": []}
+{"id": "de-n030", "set": "hard_negatives", "lang": "de", "text": "Folge @mmustermann für Updates.", "gold": []}
+{"id": "de-n031", "set": "hard_negatives", "lang": "de", "text": "- name: Setup Node\n  uses: actions/setup-node@v4", "gold": []}
+{"id": "de-n032", "set": "hard_negatives", "lang": "de", "text": "{\"name\": \"mein-paket\", \"version\": \"1.0.0\"}", "gold": []}
+{"id": "de-n034", "set": "hard_negatives", "lang": "de", "text": "Deploy das Chart mit Helm nach Kubernetes.", "gold": []}
+{"id": "de-n035", "set": "hard_negatives", "lang": "de", "text": "Die NASA und die ESA haben den Vertrag unterzeichnet.", "gold": []}
+{"id": "de-n037", "set": "hard_negatives", "lang": "de", "text": "Hallo zusammen,\ndas Daily verschiebt sich auf 10 Uhr.", "gold": []}
+{"id": "de-n042", "set": "hard_negatives", "lang": "de", "text": "Die Schwarzwälder Kirschtorte ist ausverkauft.", "gold": []}
+{"id": "de-n044", "set": "hard_negatives", "lang": "de", "text": "Klein, aber fein ist das neue Büro.", "gold": []}
+{"id": "de-n045", "set": "hard_negatives", "lang": "de", "text": "Lange Rede, kurzer Sinn: wir verschieben den Termin.", "gold": []}
+{"id": "de-n046", "set": "hard_negatives", "lang": "de", "text": "Der König ist eine Schachfigur.", "gold": []}
+{"id": "de-n047", "set": "hard_negatives", "lang": "de", "text": "Die Mercedes-Benz Arena ist ausverkauft.", "gold": []}
+{"id": "de-n050", "set": "hard_negatives", "lang": "de", "text": "Das Max-Planck-Institut forscht an Quantenoptik.", "gold": []}
+{"id": "es-n001", "set": "hard_negatives", "lang": "es", "text": "Paz y amor para todos.", "gold": []}
+{"id": "es-n009", "set": "hard_negatives", "lang": "es", "text": "La victoria fue clara en el segundo tiempo.", "gold": []}
+{"id": "es-n010", "set": "hard_negatives", "lang": "es", "text": "Mercedes presentó un nuevo coche eléctrico.", "gold": []}
+{"id": "es-n011", "set": "hard_negatives", "lang": "es", "text": "Reservé un vuelo a París para la conferencia.", "gold": []}
+{"id": "es-n013", "set": "hard_negatives", "lang": "es", "text": "Fuimos de Sevilla a Granada en tren.", "gold": []}
+{"id": "es-n014", "set": "hard_negatives", "lang": "es", "text": "Pregúntale a Claude si puede refactorizar la función.", "gold": []}
+{"id": "es-n016", "set": "hard_negatives", "lang": "es", "text": "El pipeline de Jenkins volvió a fallar.", "gold": []}
+{"id": "es-n017", "set": "hard_negatives", "lang": "es", "text": "Usa el algoritmo de Dijkstra para el camino más corto.", "gold": []}
+{"id": "es-n018", "set": "hard_negatives", "lang": "es", "text": "Por el teorema de Bayes actualizamos la creencia.", "gold": []}
+{"id": "es-n022", "set": "hard_negatives", "lang": "es", "text": "Nos vimos en la Plaza Mayor.", "gold": []}
+{"id": "es-n023", "set": "hard_negatives", "lang": "es", "text": "El vuelo llega al aeropuerto de Barajas a mediodía.", "gold": []}
+{"id": "es-n025", "set": "hard_negatives", "lang": "es", "text": "Visitamos San Sebastián y Santa Cruz.", "gold": []}
+{"id": "es-n027", "set": "hard_negatives", "lang": "es", "text": "La versión sale en agosto, no en junio.", "gold": []}
+{"id": "es-n028", "set": "hard_negatives", "lang": "es", "text": "Llama a getUserName() y lee user_name de la sesión.", "gold": []}
+{"id": "es-n029", "set": "hard_negatives", "lang": "es", "text": "class JuanPerez extends BaseModel {}", "gold": []}
+{"id": "es-n030", "set": "hard_negatives", "lang": "es", "text": "Escribe a juan.perez@example.com para obtener acceso.", "gold": []}
+{"id": "es-n031", "set": "hard_negatives", "lang": "es", "text": "Sigue a @jperez para novedades.", "gold": []}
+{"id": "es-n032", "set": "hard_negatives", "lang": "es", "text": "- name: Setup Node\n  uses: actions/setup-node@v4", "gold": []}
+{"id": "es-n035", "set": "hard_negatives", "lang": "es", "text": "Despliega el chart en Kubernetes con Helm.", "gold": []}
+{"id": "es-n036", "set": "hard_negatives", "lang": "es", "text": "La NASA y la ESA firmaron el acuerdo.", "gold": []}
+{"id": "es-n040", "set": "hard_negatives", "lang": "es", "text": "Saludos,\nEl equipo de soporte", "gold": []}
+{"id": "es-n044", "set": "hard_negatives", "lang": "es", "text": "Los Ángeles es una ciudad enorme.", "gold": []}
+{"id": "es-n046", "set": "hard_negatives", "lang": "es", "text": "Real Madrid ganó el partido.", "gold": []}
+{"id": "es-n047", "set": "hard_negatives", "lang": "es", "text": "El Corte Inglés abre los domingos.", "gold": []}
+{"id": "es-n048", "set": "hard_negatives", "lang": "es", "text": "El consuelo llegó tarde.", "gold": []}
+{"id": "es-n049", "set": "hard_negatives", "lang": "es", "text": "La soledad del corredor de fondo es un cuento.", "gold": []}
+{"id": "fr-n001", "set": "hard_negatives", "lang": "fr", "text": "Pierre qui roule n'amasse pas mousse.", "gold": []}
+{"id": "fr-n014", "set": "hard_negatives", "lang": "fr", "text": "Demande à Claude de refactoriser la fonction.", "gold": []}
+{"id": "fr-n018", "set": "hard_negatives", "lang": "fr", "text": "D'après le théorème de Bayes, on met à jour la croyance.", "gold": []}
+{"id": "fr-n019", "set": "hard_negatives", "lang": "fr", "text": "Applique un filtre de Kalman aux mesures.", "gold": []}
+{"id": "fr-n022", "set": "hard_negatives", "lang": "fr", "text": "On s'est retrouvés place de la Concorde.", "gold": []}
+{"id": "fr-n024", "set": "hard_negatives", "lang": "fr", "text": "Elle a reçu le prix Nobel de chimie.", "gold": []}
+{"id": "fr-n025", "set": "hard_negatives", "lang": "fr", "text": "Nous avons visité Saint-Étienne et Saint-Malo.", "gold": []}
+{"id": "fr-n027", "set": "hard_negatives", "lang": "fr", "text": "La version sort en août, pas en juin.", "gold": []}
+{"id": "fr-n028", "set": "hard_negatives", "lang": "fr", "text": "Appelle getUserName() et lis user_name dans la session.", "gold": []}
+{"id": "fr-n033", "set": "hard_negatives", "lang": "fr", "text": "{\"name\": \"mon-paquet\", \"version\": \"1.0.0\"}", "gold": []}
+{"id": "fr-n035", "set": "hard_negatives", "lang": "fr", "text": "Déploie le chart sur Kubernetes avec Helm.", "gold": []}
+{"id": "fr-n038", "set": "hard_negatives", "lang": "fr", "text": "Bonjour à tous,\nle point quotidien passe à 10 h.", "gold": []}
+{"id": "fr-n041", "set": "hard_negatives", "lang": "fr", "text": "Le Louvre est fermé le mardi.", "gold": []}
+{"id": "fr-n044", "set": "hard_negatives", "lang": "fr", "text": "La rue de Rivoli est embouteillée.", "gold": []}
+{"id": "fr-n046", "set": "hard_negatives", "lang": "fr", "text": "Marguerite est le nom d'une fleur des champs.", "gold": []}
+{"id": "fr-n048", "set": "hard_negatives", "lang": "fr", "text": "Céleste, le ciel était sans nuage.", "gold": []}
+{"id": "fr-n049", "set": "hard_negatives", "lang": "fr", "text": "Ange ou démon, le personnage divise.", "gold": []}

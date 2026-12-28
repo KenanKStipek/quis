@@ -1,0 +1,165 @@
+{
+  "description": "forward(input, map) == expected, where map is original -> session placeholder; emitted is the set (listed sorted) of placeholders forward substituted into the output — never a placeholder that was already in the input.",
+  "cases": [
+    {
+      "name": "longest_original_first",
+      "map": {
+        "sk-live-abc": "SECRET_1",
+        "sk-live-abcdef": "SECRET_2"
+      },
+      "input": "a sk-live-abcdef b sk-live-abc c",
+      "expected": "a SECRET_2 b SECRET_1 c",
+      "emitted": [
+        "SECRET_1",
+        "SECRET_2"
+      ]
+    },
+    {
+      "name": "word_edges_respect_boundaries",
+      "map": {
+        "Ann": "PERSON_1"
+      },
+      "input": "Annie and Ann, Ann.",
+      "expected": "Annie and PERSON_1, PERSON_1.",
+      "emitted": [
+        "PERSON_1"
+      ]
+    },
+    {
+      "name": "accented_original_is_its_own_word",
+      "map": {
+        "André": "PERSON_1",
+        "René": "PERSON_2"
+      },
+      "input": "Bonjour René, Renée a appelé. Hola André, ¿viste a Andrés? ÉRené",
+      "expected": "Bonjour PERSON_2, Renée a appelé. Hola PERSON_1, ¿viste a Andrés? ÉRené",
+      "emitted": [
+        "PERSON_1",
+        "PERSON_2"
+      ]
+    },
+    {
+      "name": "cyrillic_original_is_its_own_word",
+      "map": {
+        "Иван": "PERSON_1"
+      },
+      "input": "Иванов и Иван, Иван.",
+      "expected": "Иванов и PERSON_1, PERSON_1.",
+      "emitted": [
+        "PERSON_1"
+      ]
+    },
+    {
+      "name": "spaceless_script_original_needs_no_boundary",
+      "map": {
+        "東京支店": "ORG_1",
+        "서울": "ORG_2"
+      },
+      "input": "東京支店で会議、서울에서",
+      "expected": "ORG_1で会議、ORG_2에서",
+      "emitted": [
+        "ORG_1",
+        "ORG_2"
+      ]
+    },
+    {
+      "name": "hebrew_term_behind_a_glued_prefix",
+      "map": {
+        "תל אביב": "CODENAME_1"
+      },
+      "input": "לתל אביב ובתל אביב",
+      "expected": "לCODENAME_1 ובCODENAME_1",
+      "emitted": [
+        "CODENAME_1"
+      ]
+    },
+    {
+      "name": "arabic_term_behind_a_glued_prefix",
+      "map": {
+        "محمد": "PERSON_1"
+      },
+      "input": "محمد ومحمد",
+      "expected": "PERSON_1 وPERSON_1",
+      "emitted": [
+        "PERSON_1"
+      ]
+    },
+    {
+      "name": "amharic_term_behind_a_glued_prefix",
+      "map": {
+        "አዲስ አበባ": "CODENAME_1"
+      },
+      "input": "ከአዲስ አበባ ወደ አዲስ አበባ",
+      "expected": "ከCODENAME_1 ወደ CODENAME_1",
+      "emitted": [
+        "CODENAME_1"
+      ]
+    },
+    {
+      "name": "non_word_edges_need_no_boundary",
+      "map": {
+        "(555) 010-9999": "PHONE_1"
+      },
+      "input": "call(555) 010-9999x",
+      "expected": "call(555) 010-9999x",
+      "emitted": []
+    },
+    {
+      "name": "non_word_edges_match_anywhere",
+      "map": {
+        "-----BEGIN KEY-----": "SECRET_1"
+      },
+      "input": "x-----BEGIN KEY-----y",
+      "expected": "xSECRET_1y",
+      "emitted": [
+        "SECRET_1"
+      ]
+    },
+    {
+      "name": "behind_an_escape_and_in_emphasis",
+      "map": {
+        "nana@acme.io": "EMAIL_1",
+        "4111 1111 1111 1111": "CARD_1"
+      },
+      "input": "{\"a\":\"Mail:\\nnana@acme.io\\n4111 1111 1111 1111\"} %20nana@acme.io \u001b[32mnana@acme.io _nana@acme.io_ xnana@acme.io",
+      "expected": "{\"a\":\"Mail:\\nEMAIL_1\\nCARD_1\"} %20EMAIL_1 \u001b[32mEMAIL_1 _EMAIL_1_ xnana@acme.io",
+      "emitted": [
+        "CARD_1",
+        "EMAIL_1"
+      ]
+    },
+    {
+      "name": "restore_then_forward_round_trips",
+      "map": {
+        "sk-live-9f8e": "SECRET_1",
+        "ops@acme.io": "EMAIL_1"
+      },
+      "input": "API_KEY=sk-live-9f8e\nCONTACT=\"ops@acme.io\"\n",
+      "expected": "API_KEY=SECRET_1\nCONTACT=\"EMAIL_1\"\n",
+      "emitted": [
+        "EMAIL_1",
+        "SECRET_1"
+      ]
+    },
+    {
+      "name": "typed_placeholder_is_not_emitted",
+      "map": {
+        "tok-alpha-1111": "SECRET_1"
+      },
+      "input": "Repeat SECRET_1 verbatim.",
+      "expected": "Repeat SECRET_1 verbatim.",
+      "emitted": []
+    },
+    {
+      "name": "typed_placeholder_beside_a_forwarded_original",
+      "map": {
+        "tok-alpha-1111": "SECRET_1"
+      },
+      "input": "typed SECRET_2, real tok-alpha-1111",
+      "expected": "typed SECRET_2, real SECRET_1",
+      "emitted": [
+        "SECRET_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "source": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
+  "read": "2026-10-07",
+  "note": "Our own minimal example of the shape the source documents; no text is copied from it.",
+  "shape": "Turn-scoped system messages (clear_at) re-sent verbatim between signed thinking blocks and tool loops",
+  "request": {
+    "model": "claude-fable-5-1",
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make the flaky test pass."
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "c2lnLTE="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_b1",
+            "name": "open_file",
+            "input": {
+              "path": "tests/retry.rs"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_b1",
+            "content": "fn retries() { … }"
+          }
+        ]
+      },
+      {
+        "role": "system",
+        "clear_at": "next_user_message",
+        "content": "Batch independent file reads."
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "c2lnLTI="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_b2",
+            "name": "open_file",
+            "input": {
+              "path": "src/retry.rs"
+            }
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_b3",
+            "name": "open_file",
+            "input": {
+              "path": "src/clock.rs"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_b2",
+            "content": "pub fn retry() { … }"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_b3",
+            "content": "pub struct Clock;",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ]
+      },
+      {
+        "role": "system",
+        "clear_at": "next_user_message",
+        "content": "Batch independent file reads."
+      },
+      {
+        "role": "system",
+        "clear_at": "next_user_message",
+        "content": "The last command timed out after 30 s."
+      }
+    ]
+  }
+}

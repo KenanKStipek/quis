@@ -1,0 +1,20 @@
+---
+source: tests/render_snapshots.rs
+expression: show(&rendered)
+---
+╭──────────────────────────────────────────────────────────────────────╮
+│ ARCHANGEL MICHAEL                                           ◆ MASKED │
+├──────────────────────────────────────────────────────────────────────┤
+│ risk 0.70  ·  policy default v1  ·  1.4 ms                           │
+│ rule pack example.pack v2026.10.1                                    │
+├──────────────────────────────────────────────────────────────────────┤
+│ found (2)                                                            │
+│   ◆ sensitive.secret                                   0.50  [8, 31] │
+│   ◆ sensitive.email                                   0.20  [42, 58] │
+├──────────────────────────────────────────────────────────────────────┤
+│ what is sent                                                         │
+│   Deploy with SECRET_1 and tell EMAIL_1 it is done.                  │
+├──────────────────────────────────────────────────────────────────────┤
+│ masked (2): EMAIL ×1, SECRET ×1                                      │
+│   the real values aren't shown; --emit-map writes them down          │
+╰──────────────────────────────────────────────────────────────────────╯

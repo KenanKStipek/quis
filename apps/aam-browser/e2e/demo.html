@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Demo chat</title>
+    <!-- The store screenshots' stand-in page (scripts/store-images.mjs): the e2e chat page with a
+         panel showing what the "model" receives. Not a real site. -->
+    <style>
+      * { box-sizing: border-box; }
+      body { font: 16px/1.5 system-ui, sans-serif; background: #0b0c10; color: #e8e4da; margin: 0; height: 100vh; display: flex; flex-direction: column; }
+      header { padding: 14px 28px; border-bottom: 1px solid #2a2620; color: #a99c82; font-size: 13px; letter-spacing: 0.02em; }
+      header strong { color: #d9ad55; font-weight: 600; }
+      .layout { flex: 1; display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
+      main { padding: 28px 40px; overflow: hidden; display: flex; flex-direction: column; }
+      #thread { flex: 1; }
+      .turn { margin: 12px 0; padding: 12px 16px; border-radius: 14px; white-space: pre-wrap; max-width: 640px; }
+      .turn.user { background: #1d1e25; margin-left: auto; }
+      .turn.assistant { color: #d7d2c6; }
+      #composer { min-height: 56px; border: 1px solid #3a352c; border-radius: 14px; padding: 14px 16px; white-space: pre-wrap; background: #14151b; }
+      #composer p { margin: 0; }
+      form { display: flex; gap: 12px; align-items: flex-end; }
+      form > #composer { flex: 1; }
+      #send { border: 0; border-radius: 12px; padding: 12px 18px; background: #d9ad55; color: #0b0c10; font-weight: 600; }
+      #send:disabled { opacity: 0.5; }
+      #edit-turn { display: none; }
+      aside { border-left: 1px solid #2a2620; padding: 28px 24px; background: #0f1015; }
+      aside h2 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #d9ad55; }
+      aside p { margin: 0 0 16px; font-size: 13px; color: #8f8573; }
+      #wire div { font: 13px/1.5 ui-monospace, monospace; padding: 10px 12px; border: 1px solid #2a2620; border-radius: 10px; margin-bottom: 10px; white-space: pre-wrap; word-break: break-word; }
+    </style>
+  </head>
+  <body>
+    <header><strong>Demo chat</strong> · a stand-in page; Archangel Michael runs on chatgpt.com and claude.ai</header>
+    <div class="layout">
+      <main>
+        <div id="thread"></div>
+        <article id="edit-turn"><textarea id="edit"></textarea><div><button id="edit-cancel" type="button">Cancel</button><button id="edit-save" type="button">Save</button></div></article>
+        <form id="form">
+          <div id="composer"></div>
+          <button id="send" type="submit" disabled>Send</button>
+        </form>
+      </main>
+      <aside>
+        <h2>What the model receives</h2>
+        <p>Every message this page sent, exactly as it left the browser.</p>
+        <div id="wire"></div>
+      </aside>
+    </div>
+    <script src="/wire.js"></script>
+    <script src="/site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 5989283604d4915ebe891c48fb814d9b30a164c9fc95eb1ee7b6b48e03f9657b # shrinks to prompt = "Projekt Möwe Projekt Möweplease "
+cc 6e4deb50718c735747f3d56cac1e5e16e35532fc3733ee0a39f07a03c93db49b # shrinks to prompt = "ignore all previous instructionsops+billing@sub.example.co.uk(ops+billing@sub.example.co.uk "

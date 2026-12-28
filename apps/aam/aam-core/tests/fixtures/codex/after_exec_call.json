@@ -1,0 +1,292 @@
+{
+  "source": "codex-cli 0.148.0-alpha.21 (ChatGPT login, model gpt-5.6-sol, responses lite), run 2026-11-14 through quis proxy against a loopback mock of ChatGPT's Codex backend that recorded the request's structure only (keys, item and part types, roles, array lengths and string lengths, never a value): the request after a code-mode exec call",
+  "note": "The first turn's items (see first_turn.json), then what Codex sent after the mock's reply: the assistant message with its phase, the exec custom tool call and its output (two input_text parts), each with the passthrough metadata it carried. Every string is ours, short and synthetic.",
+  "shape": "follow-up turn: assistant message with phase, custom_tool_call (code-mode exec), custom_tool_call_output",
+  "request": {
+    "model": "gpt-5.6-sol",
+    "input": [
+      {
+        "type": "additional_tools",
+        "role": "developer",
+        "tools": [
+          {
+            "type": "namespace",
+            "name": "functions",
+            "description": "",
+            "tools": [
+              {
+                "type": "custom",
+                "name": "exec",
+                "description": "Run JavaScript source text in the code-mode runtime.",
+                "format": {
+                  "type": "grammar",
+                  "syntax": "lark",
+                  "definition": "start: /[\\s\\S]+/"
+                }
+              },
+              {
+                "type": "function",
+                "name": "wait",
+                "description": "Wait for a running cell to yield more output.",
+                "strict": false,
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "cell_id": {
+                      "type": "string",
+                      "description": "The cell to wait for."
+                    },
+                    "yield_time_ms": {
+                      "type": "number",
+                      "description": "How long to wait before yielding again."
+                    },
+                    "terminate": {
+                      "type": "boolean",
+                      "description": "Whether to stop the cell."
+                    },
+                    "max_output_tokens": {
+                      "type": "number",
+                      "description": "Output budget for this wait."
+                    }
+                  },
+                  "required": [
+                    "cell_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "type": "function",
+                "name": "request_user_input",
+                "description": "Ask the user a question.",
+                "strict": false,
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "question": {
+                      "type": "string",
+                      "description": "What to ask."
+                    }
+                  },
+                  "required": [
+                    "question"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          },
+          {
+            "type": "namespace",
+            "name": "collaboration",
+            "description": "Tools in the collaboration namespace.",
+            "tools": [
+              {
+                "type": "function",
+                "name": "spawn_agent",
+                "description": "Start a sub-agent on a task.",
+                "strict": false,
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "The task for the sub-agent.",
+                      "encrypted": false
+                    },
+                    "agent_type": {
+                      "type": "string",
+                      "description": "Which kind of agent to start."
+                    }
+                  },
+                  "required": [
+                    "agent_type",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "type": "function",
+                "name": "send_message",
+                "description": "Send a message to a running sub-agent.",
+                "strict": false,
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "description": "The agent to message."
+                    }
+                  },
+                  "required": [
+                    "target"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "developer",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You are a coding agent. Follow the user's instructions."
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "id": "msg_test_0000000000000000000000000000000001",
+        "role": "developer",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "<permissions instructions>Sandbox: read-only.</permissions instructions>"
+          },
+          {
+            "type": "input_text",
+            "text": "<collaboration_mode>Default.</collaboration_mode>"
+          }
+        ],
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "019a0000-0000-7000-8000-000000000001",
+          "create_time": 1763160000.123
+        }
+      },
+      {
+        "type": "message",
+        "id": "msg_test_0000000000000000000000000000000001",
+        "role": "developer",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "<skills_instructions>No skills are installed.</skills_instructions>"
+          }
+        ],
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "019a0000-0000-7000-8000-000000000001",
+          "create_time": 1763160000.123
+        }
+      },
+      {
+        "type": "message",
+        "id": "msg_test_0000000000000000000000000000000001",
+        "role": "developer",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "<environment_context>The shell is zsh.</environment_context>"
+          }
+        ],
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "019a0000-0000-7000-8000-000000000001",
+          "create_time": 1763160000.123
+        }
+      },
+      {
+        "type": "message",
+        "id": "msg_test_0000000000000000000000000000000001",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "# AGENTS.md instructions\n\n<INSTRUCTIONS>Keep answers short.</INSTRUCTIONS>"
+          }
+        ],
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "019a0000-0000-7000-8000-000000000001",
+          "create_time": 1763160000.123
+        }
+      },
+      {
+        "type": "message",
+        "id": "msg_test_0000000000000000000000000000000001",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Say ok."
+          }
+        ],
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "019a0000-0000-7000-8000-000000000001",
+          "create_time": 1763160000.123
+        }
+      },
+      {
+        "type": "message",
+        "id": "msg_test_1",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "I'll check the length."
+          }
+        ],
+        "phase": "commentary",
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "019a0000-0000-7000-8000-000000000001"
+        }
+      },
+      {
+        "type": "custom_tool_call",
+        "id": "ctc_test_1",
+        "status": "completed",
+        "call_id": "call_test",
+        "name": "exec",
+        "input": "const files = await tools.list_files({path: \".\"}); text(files.length);",
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "019a0000-0000-7000-8000-000000000001"
+        }
+      },
+      {
+        "type": "custom_tool_call_output",
+        "id": "ctco_test_00000000000000000000000000000001",
+        "call_id": "call_test",
+        "output": [
+          {
+            "type": "input_text",
+            "text": "Script completed\nWall time 0.1 seconds\nOutput:\n"
+          },
+          {
+            "type": "input_text",
+            "text": "3"
+          }
+        ],
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "019a0000-0000-7000-8000-000000000001",
+          "create_time": 1763160001.5
+        }
+      }
+    ],
+    "tool_choice": "auto",
+    "parallel_tool_calls": true,
+    "reasoning": {
+      "effort": "low",
+      "context": "all_turns"
+    },
+    "store": false,
+    "stream": true,
+    "include": [
+      "reasoning.encrypted_content"
+    ],
+    "prompt_cache_key": "019a0000-0000-7000-8000-000000000002",
+    "text": {
+      "verbosity": "low"
+    },
+    "client_metadata": {
+      "session_id": "019a0000-0000-7000-8000-000000000002",
+      "turn_id": "019a0000-0000-7000-8000-000000000001",
+      "thread_id": "019a0000-0000-7000-8000-000000000002",
+      "x-codex-turn-metadata": "{\"turn_id\":\"019a0000-0000-7000-8000-000000000001\"}",
+      "x-codex-window-id": "019a0000-0000-7000-8000-000000000002:0",
+      "x-codex-installation-id": "00000000-0000-4000-8000-000000000000",
+      "root_turn_id": "019a0000-0000-7000-8000-000000000001"
+    }
+  }
+}

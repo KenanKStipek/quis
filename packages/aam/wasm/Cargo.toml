@@ -1,0 +1,24 @@
+[package]
+name = "aam-engine"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "gate-core as a wasm32-unknown-unknown cdylib with a small C ABI (JSON in, JSON out) for @archangelmichael/aam"
+
+# Its own workspace root: this crate is built for wasm32 only and must not join apps/gate's workspace.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+gate-core = { path = "../../../apps/gate/gate-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

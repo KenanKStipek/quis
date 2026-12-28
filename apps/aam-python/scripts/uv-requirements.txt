@@ -1,0 +1,7 @@
+# uv for the public CI's `python` job (ci.yml), pinned with the SHA-256 of its Linux wheels (x86_64 and
+# aarch64), a version that takes this project's uv.lock unchanged (`uv lock --check`).
+# pip install --require-hashes.
+uv==0.13.4 \
+    --hash=sha256:05e4332791b4d55b6dde8695b7fa6079b26991519f44760887c5dfbd5ca4fe53 \
+    --hash=sha256:e90ab42825587821096cb0d071e387468da38cfa22818c91f9c0b3c0453048e8 \
+    --hash=sha256:7b3cdf868e5415631fe797b648c0d6945d38d388f23367bdd0b6332e80a1fcb0

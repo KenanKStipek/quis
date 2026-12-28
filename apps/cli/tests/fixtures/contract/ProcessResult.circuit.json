@@ -1,0 +1,32 @@
+{
+  "action": "redact",
+  "circuit": {
+    "id": "am.segment",
+    "path": "",
+    "sha256": "4c3aee09a728c8fb192ee918bb5c29230dacf3b45ad1aad87bfc1c9a08634693",
+    "version": "2"
+  },
+  "engine_version": "gate-core/0.3.0",
+  "judging_version": "jv1-0000000000000000000000000000000000000000000000000000000000000000",
+  "latency_ms": 0.0,
+  "output_prompt": "Answer: ",
+  "policy_id": "default",
+  "policy_version": "1",
+  "risk_score": 0.6,
+  "rule_pack": {
+    "id": "claude",
+    "version": "2026.10.02-1"
+  },
+  "signals": [
+    {
+      "category": "pattern",
+      "name": "pattern.ward.fake_completion",
+      "score": 0.6,
+      "span": [
+        8,
+        22
+      ]
+    }
+  ],
+  "terms_version": 0
+}

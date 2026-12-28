@@ -1,0 +1,37 @@
+{
+  "action": "obfuscate",
+  "circuit": null,
+  "engine_version": "gate-core/0.3.0",
+  "judging_version": "jv1-0000000000000000000000000000000000000000000000000000000000000000",
+  "latency_ms": 0.0,
+  "obfuscation_map": {
+    "EMAIL_1": "jane.canary@example.com",
+    "SECRET_1": "sk-test-CANARY-0123456789abcdefXYZ"
+  },
+  "output_prompt": "Deploy with SECRET_1, then mail EMAIL_1 and Project Falcon notes.",
+  "policy_id": "aam.user",
+  "policy_version": "2",
+  "risk_score": 0.0,
+  "rule_pack": null,
+  "signals": [
+    {
+      "category": "sensitive",
+      "name": "sensitive.secret.openai_key",
+      "score": 0.0,
+      "span": [
+        12,
+        46
+      ]
+    },
+    {
+      "category": "sensitive",
+      "name": "sensitive.email",
+      "score": 0.0,
+      "span": [
+        58,
+        81
+      ]
+    }
+  ],
+  "terms_version": 0
+}

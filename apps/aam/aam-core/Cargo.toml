@@ -1,0 +1,52 @@
+[package]
+name = "aam-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "AAM core: session placeholders, scan, stream restorer, provider payload walkers, role pipeline"
+homepage = "https://archangelmichael.app"
+
+[dependencies]
+gate-core = { path = "../../gate/gate-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+# Judgment memory (`memory`): HMAC-SHA-256 fingerprints, HKDF, ChaCha20-Poly1305 sealing and
+# random keys and nonces; the version quis and quis-cli already lock. `libc`: flock, file modes.
+ring = "0.17"
+libc = "0.2"
+# NFKC, as gate-core matches custom terms: a term member's category is told from its value only in
+# text already in that form (members.rs).
+unicode-normalization = "0.1"
+tracing = "0.1"
+# The cleaning circuit (feature `circuit`, docs/aam-plugin.md §7): the am-circuit crate (shared with
+# the hosted gate), on electricity's VM embedded as a library. electricity-value names the shadow
+# state's type here; electricity-yaml and electricity-vm are read by this crate's circuit tests.
+am-circuit = { path = "../../gate/am-circuit", optional = true }
+electricity-value = { git = "https://github.com/KenanKStipek/circuitry", rev = "6fc84ce97cacd8e7cdd2f04bb96a094bff063eb6", optional = true }
+electricity-vm = { git = "https://github.com/KenanKStipek/circuitry", rev = "6fc84ce97cacd8e7cdd2f04bb96a094bff063eb6", optional = true }
+electricity-yaml = { git = "https://github.com/KenanKStipek/circuitry", rev = "6fc84ce97cacd8e7cdd2f04bb96a094bff063eb6", optional = true }
+
+[build-dependencies]
+# The build id (src/build_id.rs): the same sha2 as the crate's own.
+sha2 = "0.10"
+
+[features]
+# The circuit stage (`aam_core::circuit`). quis turns it on; the other users of aam-core don't
+# build electricity.
+circuit = ["dep:am-circuit", "dep:electricity-value", "dep:electricity-vm", "dep:electricity-yaml"]
+
+[dev-dependencies]
+# The lines of defence behind the circuit's lint, for this crate's circuit tests only.
+am-circuit = { path = "../../gate/am-circuit", features = ["testing"] }
+# A signed rule pack round-trip in this crate's build (tests/rulepack_signed.rs).
+base64 = "0.22"
+ed25519-dalek = { version = "2", default-features = false, features = ["fast"] }
+
+[[example]]
+name = "circuit_latency"
+required-features = ["circuit"]
+
+[[example]]
+name = "circuit_steps_latency"
+required-features = ["circuit"]

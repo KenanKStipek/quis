@@ -1,0 +1,6 @@
+# Pinned so the committed aam_engine.wasm is reproducible (scripts/build-wasm.sh). Bump it on
+# purpose, rebuild, and commit the binary and its stamp together.
+[toolchain]
+channel = "1.94.0"
+profile = "minimal"
+targets = ["wasm32-unknown-unknown"]

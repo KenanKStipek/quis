@@ -1,0 +1,14 @@
+{
+  "action": "allow",
+  "circuit": null,
+  "engine_version": "gate-core/0.3.0",
+  "judging_version": "jv1-0000000000000000000000000000000000000000000000000000000000000000",
+  "latency_ms": 0.0,
+  "output_prompt": "What is the capital of France?",
+  "policy_id": "default",
+  "policy_version": "1",
+  "risk_score": 0.0,
+  "rule_pack": null,
+  "signals": [],
+  "terms_version": 0
+}

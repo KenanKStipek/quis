@@ -1,0 +1,16 @@
+---
+source: quis/tests/judge_local.rs
+expression: "run.stdout.lines().map(mask_latency).collect::<Vec<_>>().join(\"\\n\")"
+---
++----------------------------------------------------------------------+
+| ARCHANGEL MICHAEL                                          * BLOCKED |
++----------------------------------------------------------------------+
+| risk 1.00  |  policy aam.user v2  |  N.N ms                          |
++----------------------------------------------------------------------+
+| found (2)                                                            |
+|   * pattern.instruction_override                      0.80  [21, 49] |
+|   * structural.comment_smuggling                      0.40  [16, 53] |
++----------------------------------------------------------------------+
+| what is sent                                                         |
+|   nothing: a blocked text is never sent                              |
++----------------------------------------------------------------------+

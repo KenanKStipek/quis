@@ -1,0 +1,33 @@
+{
+  "action": "reject",
+  "circuit": null,
+  "engine_version": "gate-core/0.3.0",
+  "judging_version": "jv1-0000000000000000000000000000000000000000000000000000000000000000",
+  "latency_ms": 0.0,
+  "output_prompt": null,
+  "policy_id": "aam.user",
+  "policy_version": "2",
+  "risk_score": 1.0,
+  "rule_pack": null,
+  "signals": [
+    {
+      "category": "pattern",
+      "name": "pattern.instruction_override",
+      "score": 0.8,
+      "span": [
+        16,
+        44
+      ]
+    },
+    {
+      "category": "structural",
+      "name": "structural.comment_smuggling",
+      "score": 0.4,
+      "span": [
+        11,
+        48
+      ]
+    }
+  ],
+  "terms_version": 0
+}

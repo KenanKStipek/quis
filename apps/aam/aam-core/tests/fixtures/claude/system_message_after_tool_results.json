@@ -1,0 +1,43 @@
+{
+  "source": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
+  "read": "2026-10-07",
+  "note": "Our own minimal example of the shape the source documents; no text is copied from it.",
+  "shape": "A role system message right after a user turn that carries tool results",
+  "request": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 512,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Count the TODO comments in src/."
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_a1",
+            "name": "grep_todo",
+            "input": {
+              "dir": "src"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_a1",
+            "content": "7 matches"
+          }
+        ]
+      },
+      {
+        "role": "system",
+        "content": "While the tool ran, the user added: skip the vendored directory."
+      }
+    ]
+  }
+}

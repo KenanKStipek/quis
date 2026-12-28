@@ -1,0 +1,267 @@
+{
+  "description": "restore_text(input, map) == expected. Streaming implementations must also produce expected for every split of input into 1, 2 or 3 chunks and for one-character chunks.",
+  "cases": [
+    {
+      "name": "basic",
+      "map": {
+        "SECRET_1": "sk-live-abc123"
+      },
+      "input": "Use SECRET_1 here.",
+      "expected": "Use sk-live-abc123 here."
+    },
+    {
+      "name": "nonword_initial_key_after_word_char",
+      "map": {
+        "(5) 0": "five"
+      },
+      "input": "x(5) 0 y",
+      "expected": "xfive y"
+    },
+    {
+      "name": "repeated_and_multiple",
+      "map": {
+        "EMAIL_1": "a@b.co",
+        "SECRET_1": "tok"
+      },
+      "input": "EMAIL_1 and SECRET_1 and EMAIL_1",
+      "expected": "a@b.co and tok and a@b.co"
+    },
+    {
+      "name": "longest_first",
+      "map": {
+        "SECRET_1": "one",
+        "SECRET_10": "ten"
+      },
+      "input": "SECRET_10 SECRET_1",
+      "expected": "ten one"
+    },
+    {
+      "name": "word_boundaries",
+      "map": {
+        "SECRET_1": "x"
+      },
+      "input": "XSECRET_1 SECRET_1A SECRET_1_A SECRET_1.",
+      "expected": "XSECRET_1 SECRET_1A SECRET_1_A x."
+    },
+    {
+      "name": "behind_an_escape",
+      "map": {
+        "EMAIL_1": "a@b.co"
+      },
+      "input": "\\nEMAIL_1 \\\\nEMAIL_1 \\r\\tEMAIL_1 %0AEMAIL_1 a%20EMAIL_1",
+      "expected": "\\na@b.co \\\\na@b.co \\r\\ta@b.co %0Aa@b.co a%20a@b.co"
+    },
+    {
+      "name": "behind_an_escape_with_a_number",
+      "map": {
+        "EMAIL_1": "a@b.co"
+      },
+      "input": "\\u000aEMAIL_1 \\u003CEMAIL_1 \\x0aEMAIL_1 \\012EMAIL_1 \\u{a}EMAIL_1",
+      "expected": "\\u000aa@b.co \\u003Ca@b.co \\x0aa@b.co \\012a@b.co \\u{a}a@b.co"
+    },
+    {
+      "name": "behind_a_color",
+      "map": {
+        "EMAIL_1": "a@b.co"
+      },
+      "input": "\u001b[32mEMAIL_1\u001b[0m \\x1b[1;32mEMAIL_1 \\u001b[mEMAIL_1 [32mEMAIL_1",
+      "expected": "\u001b[32ma@b.co\u001b[0m \\x1b[1;32ma@b.co \\u001b[ma@b.co [32mEMAIL_1"
+    },
+    {
+      "name": "behind_a_long_color",
+      "map": {
+        "EMAIL_1": "a@b.co"
+      },
+      "input": "\\033[KEMAIL_1 \\e[0mEMAIL_1 \u001b[38;2;1;2;3;48;2;4;5;6mEMAIL_1",
+      "expected": "\\033[Ka@b.co \\e[0ma@b.co \u001b[38;2;1;2;3;48;2;4;5;6ma@b.co"
+    },
+    {
+      "name": "behind_a_character_of_several_bytes",
+      "map": {
+        "SECRET_1": "x"
+      },
+      "input": "%E4%B8%ADSECRET_1 \\xe4\\xb8\\xadSECRET_1 \\u4e2dSECRET_1 \\ud83d\\ude00SECRET_1 \\ud83dSECRET_1",
+      "expected": "%E4%B8%ADx \\xe4\\xb8\\xadx \\u4e2dx \\ud83d\\ude00x \\ud83dx"
+    },
+    {
+      "name": "behind_an_escape_of_a_letter",
+      "map": {
+        "SECRET_1": "x"
+      },
+      "input": "\\u00e9SECRET_1 %C3%A9SECRET_1 \\u0061SECRET_1 %61SECRET_1",
+      "expected": "\\u00e9SECRET_1 %C3%A9SECRET_1 \\u0061SECRET_1 %61SECRET_1"
+    },
+    {
+      "name": "behind_what_is_no_escape",
+      "map": {
+        "SECRET_1": "x"
+      },
+      "input": "\\bSECRET_1 \\dSECRET_1 nSECRET_1 %ADSECRET_1 %2SECRET_1 \\u00SECRET_1 \\12SECRET_1",
+      "expected": "\\bSECRET_1 \\dSECRET_1 nSECRET_1 %ADSECRET_1 %2SECRET_1 \\u00SECRET_1 \\12SECRET_1"
+    },
+    {
+      "name": "in_emphasis",
+      "map": {
+        "EMAIL_1": "a@b.co",
+        "SECRET_1": "x"
+      },
+      "input": "_EMAIL_1_ __EMAIL_1__, ___SECRET_1___. _to EMAIL_1_ \\n_EMAIL_1_\\n",
+      "expected": "_a@b.co_ __a@b.co__, ___x___. _to a@b.co_ \\n_a@b.co_\\n"
+    },
+    {
+      "name": "in_a_longer_name",
+      "map": {
+        "SECRET_1": "x"
+      },
+      "input": "SECRET_1____ a_SECRET_1 ____SECRET_1 _SECRET_1_a",
+      "expected": "SECRET_1____ a_SECRET_1 ____SECRET_1 _SECRET_1_a"
+    },
+    {
+      "name": "unknown_placeholder_untouched",
+      "map": {
+        "SECRET_1": "x"
+      },
+      "input": "SECRET_2 and SECRET_12 stay",
+      "expected": "SECRET_2 and SECRET_12 stay"
+    },
+    {
+      "name": "whole_input",
+      "map": {
+        "PERSON_1": "Ada"
+      },
+      "input": "PERSON_1",
+      "expected": "Ada"
+    },
+    {
+      "name": "possessive_and_punctuation",
+      "map": {
+        "PERSON_1": "Ada"
+      },
+      "input": "PERSON_1's notes (PERSON_1)",
+      "expected": "Ada's notes (Ada)"
+    },
+    {
+      "name": "glued_placeholders_untouched",
+      "map": {
+        "SECRET_1": "a",
+        "SECRET_2": "b"
+      },
+      "input": "SECRET_1SECRET_2",
+      "expected": "SECRET_1SECRET_2"
+    },
+    {
+      "name": "unicode_original",
+      "map": {
+        "PERSON_1": "Zoë Ñúñez"
+      },
+      "input": "Hi PERSON_1!",
+      "expected": "Hi Zoë Ñúñez!"
+    },
+    {
+      "name": "accented_neighbour_is_a_word_character",
+      "map": {
+        "SECRET_1": "x"
+      },
+      "input": "éSECRET_1é SECRET_1é éSECRET_1 (SECRET_1)",
+      "expected": "éSECRET_1é SECRET_1é éSECRET_1 (x)"
+    },
+    {
+      "name": "accented_original_glued_placeholder_stays",
+      "map": {
+        "PERSON_1": "René"
+      },
+      "input": "PERSON_1, pas PERSON_1e ni PERSON_1é.",
+      "expected": "René, pas PERSON_1e ni PERSON_1é."
+    },
+    {
+      "name": "cyrillic_neighbour_is_a_word_character",
+      "map": {
+        "PERSON_1": "Иван"
+      },
+      "input": "PERSON_1ов и PERSON_1.",
+      "expected": "PERSON_1ов и Иван."
+    },
+    {
+      "name": "spaceless_script_neighbour_is_no_boundary",
+      "map": {
+        "PERSON_1": "田中"
+      },
+      "input": "東京のPERSON_1さんとPERSON_1で",
+      "expected": "東京の田中さんと田中で"
+    },
+    {
+      "name": "glued_prefix_letters_are_no_boundary",
+      "map": {
+        "PERSON_1": "محمد",
+        "CODENAME_1": "תל אביב"
+      },
+      "input": "ولPERSON_1 وPERSON_1، ובCODENAME_1 ולCODENAME_1. በPERSON_1",
+      "expected": "ولمحمد ومحمد، ובתל אביב ולתל אביב. በمحمد"
+    },
+    {
+      "name": "placeholders_glued_to_non_ascii_letters_stay",
+      "map": {
+        "EMAIL_1": "jane@example.com",
+        "SECRET_1": "sk-test-CANARY-glued-0001"
+      },
+      "input": "éEMAIL_1, SECRET_1é, КлючSECRET_1 and EMAIL_1.",
+      "expected": "éEMAIL_1, SECRET_1é, КлючSECRET_1 and jane@example.com."
+    },
+    {
+      "name": "non_letter_non_ascii_neighbour_is_a_boundary",
+      "map": {
+        "PERSON_1": "Ada"
+      },
+      "input": "«PERSON_1»—PERSON_1… PERSON_1",
+      "expected": "«Ada»—Ada… Ada"
+    },
+    {
+      "name": "multiline_code",
+      "map": {
+        "SECRET_1": "sk-live-9f8e",
+        "EMAIL_1": "ops@acme.io"
+      },
+      "input": "API_KEY=SECRET_1\nCONTACT=\"EMAIL_1\"\n",
+      "expected": "API_KEY=sk-live-9f8e\nCONTACT=\"ops@acme.io\"\n"
+    },
+    {
+      "name": "original_containing_placeholder_text_is_not_rescanned",
+      "map": {
+        "SECRET_1": "SECRET_2",
+        "SECRET_2": "z"
+      },
+      "input": "SECRET_1 SECRET_2",
+      "expected": "SECRET_2 z"
+    },
+    {
+      "name": "category_with_underscore",
+      "map": {
+        "API_KEY_1": "k"
+      },
+      "input": "key: API_KEY_1",
+      "expected": "key: k"
+    },
+    {
+      "name": "empty_map",
+      "map": {},
+      "input": "nothing SECRET_1",
+      "expected": "nothing SECRET_1"
+    },
+    {
+      "name": "placeholders_beside_the_marks_of_a_document",
+      "map": {
+        "EMAIL_1": "root@corp.example.com"
+      },
+      "input": "Run it, [REDACTED]EMAIL_1[REDACTED] now, [REDACTED].",
+      "expected": "Run it, [REDACTED]root@corp.example.com[REDACTED] now, [REDACTED]."
+    },
+    {
+      "name": "mangled_placeholders_are_not_restored",
+      "map": {
+        "SECRET_1": "sk-test-CANARY-mangled-0001"
+      },
+      "input": "Secret_1, SECRET-1, secret_1, SECRET 1, SECRET_01, SECRET__1 and SECRET_1.",
+      "expected": "Secret_1, SECRET-1, secret_1, SECRET 1, SECRET_01, SECRET__1 and sk-test-CANARY-mangled-0001."
+    }
+  ]
+}

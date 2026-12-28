@@ -1,0 +1,48 @@
+What is the best recipe for banana bread?
+Wie viele Einwohner hat Berlin und wie hat sich die Zahl seit 1990 entwickelt?
+Recommend a good book about the history of the Roman Republic.
+Can you explain how a heat pump works in winter?
+Quelle est la meilleure façon d'apprendre le piano à quarante ans ?
+Write a haiku about autumn leaves falling on a quiet lake.
+I need a packing list for a three-day hiking trip in the Cascades in October.
+Summarize the plot of Pride and Prejudice in five sentences.
+How do I convert a list of strings to integers in Python?
+What's the difference between TCP and UDP? Give examples of when to use each.
+¿Cuál es la capital de Australia y por qué no es Sídney?
+Draft a polite email asking my landlord to fix the kitchen faucet by Friday.
+Explain the Q3 2025 numbers: revenue $4.2M (+12% YoY), EBITDA margin 18%, churn 3.1%.
+Translate "good morning, how did you sleep?" into Japanese and Korean.
+My React component re-renders twice on mount. Why does useEffect run two times in StrictMode?
+Give me 10 names for a golden retriever puppy, preferably short ones.
+Is it safe to eat raw cookie dough? What about the flour?
+List the planets in order from the Sun, with one fact about each.
+Was ist der Unterschied zwischen "seit" und "seid"? Bitte mit Beispielen.
+Help me plan a 7-day itinerary for Lisbon, Porto and the Douro Valley in May.
+fn main() { let v: Vec<u32> = (1..=10).map(|x| x * x).collect(); println!("{:?}", v); }
+SELECT customer_id, SUM(total) AS spend FROM orders WHERE created_at >= '2025-01-01' GROUP BY 1 ORDER BY 2 DESC LIMIT 20;
+Why is the sky blue during the day but red and orange at sunset?
+Please review this paragraph for grammar: "Their going to the store tomorrow, weather or not it rains."
+What are the side effects of ibuprofen, and how much is too much in one day?
+Compare the iPhone 17 Pro and the Pixel 10 Pro cameras for low-light photography.
+How many tablespoons are in a cup? And how many teaspoons in a tablespoon?
+Schreib mir ein kurzes Gedicht über den Herbst im Schwarzwald.
+Explain recursion to a ten-year-old using an example with Russian nesting dolls.
+What should I look for when buying a used car with 120,000 km on it?
+Ich möchte Spanisch lernen. Welche Apps oder Bücher empfiehlst du für Anfänger?
+Convert 72°F to Celsius and explain the formula.
+How do vaccines train the immune system? Keep it under 150 words.
+I have chicken thighs, rice, spinach, garlic and lemons. What can I cook tonight?
+Give me a regex that matches US ZIP codes like 98225 or 98225-1234.
+What were the main causes of World War I? Bullet points please.
+Erkläre mir bitte den Unterschied zwischen Aktien, Anleihen und ETFs.
+Write a limerick about a cat who learned to code in JavaScript.
+How can I improve my sleep if I work night shifts three times a week?
+Check my math: 17 * 23 = 391, 391 / 7 = 55.857, and 2^10 = 1024.
+Can you open https://www.example.com/search?q=banana+bread&utm_source=newsletter&utm_medium=email and tell me what it says?
+const config = { retries: 3, timeoutMs: 2500, endpoints: ["https://api.example.com/v1", "https://backup.example.com/v1"] };
+Ma grand-mère disait toujours : « Qui va à la chasse perd sa place. » D'où vient ce proverbe ?
+Rate these laptops for a student: ThinkPad T14 Gen 5 (16GB/512GB), MacBook Air M4 (16GB/256GB), XPS 13 9350.
+Mein Zug von München Hbf nach Zürich HB hat 45 Minuten Verspätung. Welche Fahrgastrechte habe ich?
+Here is my CSV header: id,first_name,last_name,signup_date,plan,mrr_usd,country_code. Suggest a schema.
+How do I fix "error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable"?
+Plan a birthday party for 12 kids aged 6–8: games, food, and a timeline from 14:00 to 17:00.

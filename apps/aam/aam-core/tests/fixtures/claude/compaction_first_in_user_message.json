@@ -1,0 +1,26 @@
+{
+  "source": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand",
+  "read": "2026-10-07",
+  "note": "Our own minimal example of the shape the source documents; no text is copied from it.",
+  "shape": "Continue from the summary: the signed compaction block may be the first content block of the first message, a user message; our own minimal example",
+  "request": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 512,
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "compaction",
+            "content": "Summary: we picked a SQLite schema with three tables for the todo app.",
+            "signature": "c2lnLWV4YW1wbGU="
+          },
+          {
+            "type": "text",
+            "text": "Add a due-date column next."
+          }
+        ]
+      }
+    ]
+  }
+}

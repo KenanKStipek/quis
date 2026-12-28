@@ -1,0 +1,30 @@
+{
+  "source": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand",
+  "read": "2026-10-07",
+  "note": "Our own minimal example of the shape the source documents; no text is copied from it.",
+  "shape": "A signed compaction block first, in an assistant message of its own",
+  "request": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "compaction",
+            "content": "Summary: the user is renaming the config module and has moved two of five files.",
+            "signature": "c2lnLWNvbXBhY3Q="
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "The third file is next."
+      },
+      {
+        "role": "user",
+        "content": "Go ahead with the fourth too."
+      }
+    ]
+  }
+}

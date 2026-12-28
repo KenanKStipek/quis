@@ -1,0 +1,47 @@
+[package]
+name = "am-circuit"
+version = "0.3.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "The cleaning circuit: a Circuitry document of native am_* steps over gate-core's stages, its lint, per-path specialisation and latency estimate"
+homepage = "https://archangelmichael.app"
+
+# A member of the gate workspace (gate-server links it); quis builds it through aam-core (apps/aam).
+# It has no [dev-dependencies]. Its cost and latency tests, which need a thread's CPU clock, live in
+# aam-core's tests.
+
+[dependencies]
+gate-core = { path = "../gate-core" }
+# The regex engine gate-core's packs run on (through `regex`, the same version and features): the
+# estimate replays what its meta engine builds for a pack's set, a lazy DFA and the Thompson NFA, to
+# count a pack's matching work (`packcost`). Pinned exactly, with `regex` and `regex-syntax`, so a
+# resolver can't move them: the pack cost model is fitted on these versions. Before moving any of
+# them, refit it (the latency example's `--zoo` and `--estimate` runs, in aam-core) and pin its new
+# counts (tests:
+# `a_regex_engine_change_needs_a_refit`, `the_counts_are_pinned`).
+regex-automata = { version = "=0.4.18", default-features = false, features = ["std", "syntax", "perf", "meta", "hybrid", "nfa-thompson", "unicode"] }
+regex = { version = "=1.13.1", default-features = false, features = ["std"] }
+regex-syntax = { version = "=0.8.11", default-features = false }
+sha2 = "0.10"
+# Circuitry (docs/aam-plugin.md §7): electricity's VM, embedded as a library. MIT, pinned to one
+# commit of github.com/KenanKStipek/circuitry (origin/main, 2026-10-17).
+# Only the crates the embedding needs; no adapters, no runtime plugins.
+electricity-bytecode = { git = "https://github.com/KenanKStipek/circuitry", rev = "6fc84ce97cacd8e7cdd2f04bb96a094bff063eb6" }
+electricity-compiler = { git = "https://github.com/KenanKStipek/circuitry", rev = "6fc84ce97cacd8e7cdd2f04bb96a094bff063eb6" }
+electricity-tools = { git = "https://github.com/KenanKStipek/circuitry", rev = "6fc84ce97cacd8e7cdd2f04bb96a094bff063eb6" }
+electricity-value = { git = "https://github.com/KenanKStipek/circuitry", rev = "6fc84ce97cacd8e7cdd2f04bb96a094bff063eb6" }
+electricity-vm = { git = "https://github.com/KenanKStipek/circuitry", rev = "6fc84ce97cacd8e7cdd2f04bb96a094bff063eb6" }
+electricity-yaml = { git = "https://github.com/KenanKStipek/circuitry", rev = "6fc84ce97cacd8e7cdd2f04bb96a094bff063eb6" }
+async-trait = "0.1"
+# The CEL parser electricity evaluates with (through electricity-cel, the same version and
+# features): the lint reads each condition's parse tree to bound its cost.
+cel = { version = "0.15", default-features = false, features = ["regex", "chrono"] }
+# The YAML parser electricity-yaml composes from (the same version): the pre-load check reads a
+# circuit's event stream, which names anchors and aliases without resolving them, before
+# electricity builds anything from it.
+saphyr-parser = "=0.1.2"
+
+[features]
+# The lines of defence behind the lint, reachable for tests only (aam-core's dev builds turn it
+# on): compiling without the lint, the raw VM run, the state walkers. Never in a shipped build.
+testing = []

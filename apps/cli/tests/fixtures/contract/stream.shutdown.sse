@@ -1,0 +1,11 @@
+event: error
+id: 0
+data: {"code":"not_ready","message":"This replica is shutting down: this item was not judged; send it again."}
+
+event: error
+id: 1
+data: {"code":"not_ready","message":"This replica is shutting down: this item was not judged; send it again."}
+
+event: end
+data: {"reason":"shutdown"}
+

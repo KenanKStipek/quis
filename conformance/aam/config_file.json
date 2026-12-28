@@ -1,0 +1,1109 @@
+{
+  "description": "Booleans in the config file (docs/aam-plugin.md §7), the same for every boolean key: judge_system, names, restore.taint. Write a config file with each key set to the case's yaml text (restore.taint under restore:) and resolve it with no environment. expected is the value of all three keys, or \"error\": the configuration is invalid (a problem, never quoting the value). Only a YAML 1.2 boolean is a boolean; a string, quoted or not (unquoted yes/no/on/off/y/n are strings in YAML 1.2, not YAML 1.1 booleans), a number, or no value at all (empty, ~, null) is a problem.",
+  "keys": [
+    "judge_system",
+    "names",
+    "restore.taint"
+  ],
+  "cases": [
+    {
+      "name": "file_bool_true",
+      "yaml": "true",
+      "expected": true
+    },
+    {
+      "name": "file_bool_True",
+      "yaml": "True",
+      "expected": true
+    },
+    {
+      "name": "file_bool_TRUE",
+      "yaml": "TRUE",
+      "expected": true
+    },
+    {
+      "name": "file_bool_false",
+      "yaml": "false",
+      "expected": false
+    },
+    {
+      "name": "file_bool_False",
+      "yaml": "False",
+      "expected": false
+    },
+    {
+      "name": "file_bool_FALSE",
+      "yaml": "FALSE",
+      "expected": false
+    },
+    {
+      "name": "file_bool_quoted_true",
+      "yaml": "\"true\"",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_quoted_TRUE",
+      "yaml": "\"TRUE\"",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_quoted_false",
+      "yaml": "'false'",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_quoted_yes",
+      "yaml": "\"yes\"",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_quoted_on",
+      "yaml": "\"on\"",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_quoted_1",
+      "yaml": "\"1\"",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_number_1",
+      "yaml": "1",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_number_0",
+      "yaml": "0",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_y",
+      "yaml": "y",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_word",
+      "yaml": "CANARY-bool",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_unquoted_yes",
+      "yaml": "yes",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_unquoted_no",
+      "yaml": "no",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_unquoted_on",
+      "yaml": "on",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_unquoted_off",
+      "yaml": "off",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_unquoted_Yes",
+      "yaml": "Yes",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_unquoted_NO",
+      "yaml": "NO",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_unquoted_n",
+      "yaml": "n",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_empty",
+      "yaml": "",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_tilde",
+      "yaml": "~",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_null",
+      "yaml": "null",
+      "expected": "error"
+    },
+    {
+      "name": "file_bool_Null",
+      "yaml": "Null",
+      "expected": "error"
+    }
+  ],
+  "top_level_keys_description": "Every top-level key of the config file (2026-11-16, so the readers can't drift): `shared` are read by every port (Rust, TypeScript, Python) and `quis_only` by quis alone (the others refuse them as unknown keys); the menu-bar app's reader, which reads quis's file, knows both. Any other top-level key is a problem.",
+  "top_level_keys": {
+    "shared": [
+      "policies",
+      "judge_system",
+      "judge_tools",
+      "fail_mode",
+      "custom_terms",
+      "names",
+      "restore",
+      "remote",
+      "judgment_memory",
+      "claude_code",
+      "activity",
+      "egress_guard"
+    ],
+    "quis_only": [
+      "circuit",
+      "rule_packs",
+      "upstream"
+    ]
+  },
+  "string_description": "String keys, YAML 1.2 core semantics: write a config file whose one custom term is `- value: <yaml>` with `category: CODENAME` (each on its own line) and resolve it with no environment. expected is the term's value, or \"error\": a plain scalar the YAML 1.2 core schema reads as null (~, null, empty), a boolean, an integer ([-+]?[0-9]+, 0o…, 0x…) or a float is a problem telling the user to quote it; any other plain scalar is the string as written (no YAML 1.1 readings: 1:20, dates, 1_000, yes, = stay strings), and an explicit !!str tag makes the scalar after it a string as written. A term value with surrounding whitespace (space or tab) is a problem, never trimmed.",
+  "string_cases": [
+    {
+      "name": "file_string_word",
+      "yaml": "Acme",
+      "expected": "Acme"
+    },
+    {
+      "name": "file_string_leading_zero",
+      "yaml": "0777",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_octal",
+      "yaml": "0o17",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_hex",
+      "yaml": "0x1F",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_negative",
+      "yaml": "-12",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_plus",
+      "yaml": "+3",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_decimal",
+      "yaml": "1.5",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_exponent",
+      "yaml": "-1.5e3",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_dot_five",
+      "yaml": ".5",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_bare_exponent",
+      "yaml": "1e3",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_inf",
+      "yaml": ".inf",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_neg_inf",
+      "yaml": "-.Inf",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_nan",
+      "yaml": ".nan",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_tilde",
+      "yaml": "~",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_null",
+      "yaml": "null",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_Null",
+      "yaml": "Null",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_empty",
+      "yaml": "",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_true",
+      "yaml": "true",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_FALSE",
+      "yaml": "FALSE",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_sexagesimal",
+      "yaml": "1:20",
+      "expected": "1:20"
+    },
+    {
+      "name": "file_string_date",
+      "yaml": "2026-10-07",
+      "expected": "2026-10-07"
+    },
+    {
+      "name": "file_string_underscored",
+      "yaml": "1_000",
+      "expected": "1_000"
+    },
+    {
+      "name": "file_string_binary",
+      "yaml": "0b101",
+      "expected": "0b101"
+    },
+    {
+      "name": "file_string_not_octal",
+      "yaml": "0o8",
+      "expected": "0o8"
+    },
+    {
+      "name": "file_string_not_hex",
+      "yaml": "0xG",
+      "expected": "0xG"
+    },
+    {
+      "name": "file_string_value_tag",
+      "yaml": "=",
+      "expected": "="
+    },
+    {
+      "name": "file_string_yes",
+      "yaml": "yes",
+      "expected": "yes"
+    },
+    {
+      "name": "file_string_off",
+      "yaml": "off",
+      "expected": "off"
+    },
+    {
+      "name": "file_string_digits_then_letters",
+      "yaml": "12abc",
+      "expected": "12abc"
+    },
+    {
+      "name": "file_string_quoted_number",
+      "yaml": "\"0777\"",
+      "expected": "0777"
+    },
+    {
+      "name": "file_string_quoted_tilde",
+      "yaml": "'~'",
+      "expected": "~"
+    },
+    {
+      "name": "file_string_quoted_null",
+      "yaml": "'null'",
+      "expected": "null"
+    },
+    {
+      "name": "file_string_quoted_true",
+      "yaml": "\"true\"",
+      "expected": "true"
+    },
+    {
+      "name": "file_string_str_tag_number",
+      "yaml": "!!str 0777",
+      "expected": "0777"
+    },
+    {
+      "name": "file_string_str_tag_tilde",
+      "yaml": "!!str ~",
+      "expected": "~"
+    },
+    {
+      "name": "file_string_str_tag_true",
+      "yaml": "!!str true",
+      "expected": "true"
+    },
+    {
+      "name": "file_string_inner_space",
+      "yaml": "Project Falcon",
+      "expected": "Project Falcon"
+    },
+    {
+      "name": "file_string_surrounding_spaces",
+      "yaml": "\"  Falcon  \"",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_leading_space",
+      "yaml": "' Falcon'",
+      "expected": "error"
+    },
+    {
+      "name": "file_string_trailing_tab",
+      "yaml": "\"Falcon\t\"",
+      "expected": "error"
+    }
+  ],
+  "file_description": "Whole config files (`file`), resolved with no environment: \"ok\" or \"error\". Every string key takes only a YAML string; remote.url alone also takes null (off). A `<<` merge key is an unknown key, never a merge.",
+  "file_cases": [
+    {
+      "name": "remote_url_null_is_off",
+      "file": "remote:\n  url: null\n",
+      "expected": "ok"
+    },
+    {
+      "name": "remote_url_tilde_is_off",
+      "file": "remote:\n  url: ~\n",
+      "expected": "ok"
+    },
+    {
+      "name": "remote_url_empty_is_off",
+      "file": "remote:\n  url:\n",
+      "expected": "ok"
+    },
+    {
+      "name": "remote_url_number",
+      "file": "remote:\n  url: 8080\n",
+      "expected": "error"
+    },
+    {
+      "name": "remote_url_set_is_an_error",
+      "file": "remote:\n  url: https://gate.example.com\n",
+      "expected": "error"
+    },
+    {
+      "name": "remote_api_key_env_null",
+      "file": "remote:\n  api_key_env: ~\n",
+      "expected": "error"
+    },
+    {
+      "name": "fail_mode_null",
+      "file": "fail_mode: ~\n",
+      "expected": "error"
+    },
+    {
+      "name": "fail_mode_empty",
+      "file": "fail_mode:\n",
+      "expected": "error"
+    },
+    {
+      "name": "judge_tools_number",
+      "file": "judge_tools: 0x1F\n",
+      "expected": "error"
+    },
+    {
+      "name": "policies_user_null",
+      "file": "policies:\n  user: null\n",
+      "expected": "error"
+    },
+    {
+      "name": "policies_document_number",
+      "file": "policies:\n  document: 12\n",
+      "expected": "error"
+    },
+    {
+      "name": "restore_tool_calls_null",
+      "file": "restore:\n  tool_calls: ~\n",
+      "expected": "error"
+    },
+    {
+      "name": "restore_category_mode_number",
+      "file": "restore:\n  categories: { SECRET: 1 }\n",
+      "expected": "error"
+    },
+    {
+      "name": "restore_category_key_lowercase",
+      "file": "restore:\n  categories: { secret: prose_only }\n",
+      "expected": "error"
+    },
+    {
+      "name": "custom_term_category_null",
+      "file": "custom_terms:\n  - { value: Acme, category: ~ }\n",
+      "expected": "error"
+    },
+    {
+      "name": "merge_key_is_an_unknown_key",
+      "file": "custom_terms:\n  - &t { value: Acme, category: ORG }\n  - <<: *t\n    value: Beta\n",
+      "expected": "error"
+    },
+    {
+      "name": "value_tag_is_a_string",
+      "file": "custom_terms:\n  - { value: =, category: ORG }\n",
+      "expected": "ok"
+    },
+    {
+      "name": "a_top_level_key_appears_once",
+      "file": "fail_mode: closed\nfail_mode: open\n",
+      "expected": "error"
+    },
+    {
+      "name": "a_nested_key_appears_once",
+      "file": "policies:\n  user: aam.user\n  user: default\n",
+      "expected": "error"
+    },
+    {
+      "name": "str_tag_number_is_a_string",
+      "file": "custom_terms:\n  - { value: !!str 0777, category: ORG }\n",
+      "expected": "ok"
+    },
+    {
+      "name": "str_tag_tilde_is_a_string",
+      "file": "fail_mode: closed\ncustom_terms:\n  - value: !!str ~\n    category: ORG\n",
+      "expected": "ok"
+    },
+    {
+      "name": "policies_unknown_key",
+      "file": "policies:\n  documnet: aam.document\n",
+      "expected": "error"
+    },
+    {
+      "name": "remote_unknown_key",
+      "file": "remote:\n  urll: null\n",
+      "expected": "error"
+    },
+    {
+      "name": "custom_term_unknown_key",
+      "file": "custom_terms:\n  - { value: Acme, category: ORG, extra: 1 }\n",
+      "expected": "error"
+    },
+    {
+      "name": "restore_unknown_key",
+      "file": "restore:\n  tainted: false\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs",
+      "file": "claude_code:\n  exclude_dirs: [/srv/jane/src/am, \"/opt/x y\"]\n",
+      "expected": "ok"
+    },
+    {
+      "name": "claude_code_empty_section",
+      "file": "claude_code:\n",
+      "expected": "ok"
+    },
+    {
+      "name": "claude_code_empty_mapping",
+      "file": "claude_code: {}\n",
+      "expected": "ok"
+    },
+    {
+      "name": "claude_code_exclude_dirs_null",
+      "file": "claude_code:\n  exclude_dirs: ~\n",
+      "expected": "ok"
+    },
+    {
+      "name": "claude_code_exclude_dirs_empty",
+      "file": "claude_code:\n  exclude_dirs: []\n",
+      "expected": "ok"
+    },
+    {
+      "name": "claude_code_exclude_dirs_root",
+      "file": "claude_code:\n  exclude_dirs: [/]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_root_slashes",
+      "file": "claude_code:\n  exclude_dirs: [\"//\"]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_root_dotdot",
+      "file": "claude_code:\n  exclude_dirs: [/srv/..]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_dot_is_kept",
+      "file": "claude_code:\n  exclude_dirs: [/srv/./jane/]\n",
+      "expected": "ok"
+    },
+    {
+      "name": "claude_code_exclude_dirs_relative",
+      "file": "claude_code:\n  exclude_dirs: [src/am]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_tilde",
+      "file": "claude_code:\n  exclude_dirs: [~/code/am]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_number",
+      "file": "claude_code:\n  exclude_dirs: [12]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_null_entry",
+      "file": "claude_code:\n  exclude_dirs: [~]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_control",
+      "file": "claude_code:\n  exclude_dirs: [\"/a\\tb\"]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_not_a_list",
+      "file": "claude_code:\n  exclude_dirs: /a\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_not_a_mapping",
+      "file": "claude_code: [/a]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_unknown_key",
+      "file": "claude_code:\n  exclude_dir: [/a]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_1024_bytes",
+      "file": "claude_code:\n  exclude_dirs: [/éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééa]\n",
+      "expected": "ok"
+    },
+    {
+      "name": "claude_code_exclude_dirs_1025_bytes",
+      "file": "claude_code:\n  exclude_dirs: [/éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé]\n",
+      "expected": "error"
+    },
+    {
+      "name": "claude_code_exclude_dirs_64",
+      "file": "claude_code:\n  exclude_dirs: [/d0, /d1, /d2, /d3, /d4, /d5, /d6, /d7, /d8, /d9, /d10, /d11, /d12, /d13, /d14, /d15, /d16, /d17, /d18, /d19, /d20, /d21, /d22, /d23, /d24, /d25, /d26, /d27, /d28, /d29, /d30, /d31, /d32, /d33, /d34, /d35, /d36, /d37, /d38, /d39, /d40, /d41, /d42, /d43, /d44, /d45, /d46, /d47, /d48, /d49, /d50, /d51, /d52, /d53, /d54, /d55, /d56, /d57, /d58, /d59, /d60, /d61, /d62, /d63]\n",
+      "expected": "ok"
+    },
+    {
+      "name": "claude_code_exclude_dirs_65",
+      "file": "claude_code:\n  exclude_dirs: [/d0, /d1, /d2, /d3, /d4, /d5, /d6, /d7, /d8, /d9, /d10, /d11, /d12, /d13, /d14, /d15, /d16, /d17, /d18, /d19, /d20, /d21, /d22, /d23, /d24, /d25, /d26, /d27, /d28, /d29, /d30, /d31, /d32, /d33, /d34, /d35, /d36, /d37, /d38, /d39, /d40, /d41, /d42, /d43, /d44, /d45, /d46, /d47, /d48, /d49, /d50, /d51, /d52, /d53, /d54, /d55, /d56, /d57, /d58, /d59, /d60, /d61, /d62, /d63, /d64]\n",
+      "expected": "error"
+    }
+  ],
+  "term_set_description": "Named custom_terms sets: resolve the file with no environment. expected is \"error\", or the custom terms applied ([value, category], the set default only), how many named sets and terms were parsed and not applied, and the warnings: TypeScript and Python give exactly these; quis gives its own notice at start (it applies a named set only where a circuit names it). A set name is [a-z0-9][a-z0-9._-], at most 64 bytes, and appears once; at most 32 sets; each term is checked as a listed term.",
+  "term_set_cases": [
+    {
+      "name": "a_list_is_the_set_default",
+      "file": "custom_terms:\n  - { value: Project Falcon, category: CODENAME }\n",
+      "expected": {
+        "custom_terms": [
+          [
+            "Project Falcon",
+            "CODENAME"
+          ]
+        ],
+        "named_sets": 0,
+        "named_terms": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "a_mapping_with_default",
+      "file": "custom_terms:\n  default:\n    - { value: Project Falcon, category: CODENAME }\n",
+      "expected": {
+        "custom_terms": [
+          [
+            "Project Falcon",
+            "CODENAME"
+          ]
+        ],
+        "named_sets": 0,
+        "named_terms": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "a_named_set_is_parsed_and_not_applied",
+      "file": "custom_terms:\n  default:\n    - { value: Project Falcon, category: CODENAME }\n  vendor-codenames:\n    - { value: Bluebird, category: CODENAME }\n    - { value: Kestrel Ridge, category: PROJECT }\n",
+      "expected": {
+        "custom_terms": [
+          [
+            "Project Falcon",
+            "CODENAME"
+          ]
+        ],
+        "named_sets": 1,
+        "named_terms": 2,
+        "warnings": [
+          "custom_terms: 1 named term set (2 terms) applies only in quis with a circuit; ignored here"
+        ]
+      }
+    },
+    {
+      "name": "named_sets_without_default_apply_nothing",
+      "file": "custom_terms:\n  a.b_c-1:\n    - { value: Bluebird, category: CODENAME }\n  z9:\n    - { value: Wren, category: CODENAME }\n    - { value: Heron, category: CODENAME }\n",
+      "expected": {
+        "custom_terms": [],
+        "named_sets": 2,
+        "named_terms": 3,
+        "warnings": [
+          "custom_terms: 2 named term sets (3 terms) apply only in quis with a circuit; ignored here"
+        ]
+      }
+    },
+    {
+      "name": "a_named_sets_term_is_checked",
+      "file": "custom_terms:\n  s:\n    - { value: Acme, category: lower }\n",
+      "expected": "error"
+    },
+    {
+      "name": "a_named_sets_term_is_a_string",
+      "file": "custom_terms:\n  s:\n    - { value: Acme, category: ~ }\n",
+      "expected": "error"
+    },
+    {
+      "name": "a_set_name_is_plain",
+      "file": "custom_terms:\n  Bad_Name:\n    - { value: Acme, category: ORG }\n",
+      "expected": "error"
+    },
+    {
+      "name": "a_set_is_a_list",
+      "file": "custom_terms:\n  s: { value: Acme, category: ORG }\n",
+      "expected": "error"
+    },
+    {
+      "name": "default_is_a_list",
+      "file": "custom_terms:\n  default: Acme\n",
+      "expected": "error"
+    },
+    {
+      "name": "at_most_32_sets",
+      "file": "custom_terms:\n  s0:\n    - { value: v0, category: ORG }\n  s1:\n    - { value: v1, category: ORG }\n  s2:\n    - { value: v2, category: ORG }\n  s3:\n    - { value: v3, category: ORG }\n  s4:\n    - { value: v4, category: ORG }\n  s5:\n    - { value: v5, category: ORG }\n  s6:\n    - { value: v6, category: ORG }\n  s7:\n    - { value: v7, category: ORG }\n  s8:\n    - { value: v8, category: ORG }\n  s9:\n    - { value: v9, category: ORG }\n  s10:\n    - { value: v10, category: ORG }\n  s11:\n    - { value: v11, category: ORG }\n  s12:\n    - { value: v12, category: ORG }\n  s13:\n    - { value: v13, category: ORG }\n  s14:\n    - { value: v14, category: ORG }\n  s15:\n    - { value: v15, category: ORG }\n  s16:\n    - { value: v16, category: ORG }\n  s17:\n    - { value: v17, category: ORG }\n  s18:\n    - { value: v18, category: ORG }\n  s19:\n    - { value: v19, category: ORG }\n  s20:\n    - { value: v20, category: ORG }\n  s21:\n    - { value: v21, category: ORG }\n  s22:\n    - { value: v22, category: ORG }\n  s23:\n    - { value: v23, category: ORG }\n  s24:\n    - { value: v24, category: ORG }\n  s25:\n    - { value: v25, category: ORG }\n  s26:\n    - { value: v26, category: ORG }\n  s27:\n    - { value: v27, category: ORG }\n  s28:\n    - { value: v28, category: ORG }\n  s29:\n    - { value: v29, category: ORG }\n  s30:\n    - { value: v30, category: ORG }\n  s31:\n    - { value: v31, category: ORG }\n  s32:\n    - { value: v32, category: ORG }\n",
+      "expected": "error"
+    },
+    {
+      "name": "thirty_two_sets",
+      "file": "custom_terms:\n  s0:\n    - { value: v0, category: ORG }\n  s1:\n    - { value: v1, category: ORG }\n  s2:\n    - { value: v2, category: ORG }\n  s3:\n    - { value: v3, category: ORG }\n  s4:\n    - { value: v4, category: ORG }\n  s5:\n    - { value: v5, category: ORG }\n  s6:\n    - { value: v6, category: ORG }\n  s7:\n    - { value: v7, category: ORG }\n  s8:\n    - { value: v8, category: ORG }\n  s9:\n    - { value: v9, category: ORG }\n  s10:\n    - { value: v10, category: ORG }\n  s11:\n    - { value: v11, category: ORG }\n  s12:\n    - { value: v12, category: ORG }\n  s13:\n    - { value: v13, category: ORG }\n  s14:\n    - { value: v14, category: ORG }\n  s15:\n    - { value: v15, category: ORG }\n  s16:\n    - { value: v16, category: ORG }\n  s17:\n    - { value: v17, category: ORG }\n  s18:\n    - { value: v18, category: ORG }\n  s19:\n    - { value: v19, category: ORG }\n  s20:\n    - { value: v20, category: ORG }\n  s21:\n    - { value: v21, category: ORG }\n  s22:\n    - { value: v22, category: ORG }\n  s23:\n    - { value: v23, category: ORG }\n  s24:\n    - { value: v24, category: ORG }\n  s25:\n    - { value: v25, category: ORG }\n  s26:\n    - { value: v26, category: ORG }\n  s27:\n    - { value: v27, category: ORG }\n  s28:\n    - { value: v28, category: ORG }\n  s29:\n    - { value: v29, category: ORG }\n  s30:\n    - { value: v30, category: ORG }\n  s31:\n    - { value: v31, category: ORG }\n",
+      "expected": {
+        "custom_terms": [],
+        "named_sets": 32,
+        "named_terms": 32,
+        "warnings": [
+          "custom_terms: 32 named term sets (32 terms) apply only in quis with a circuit; ignored here"
+        ]
+      }
+    },
+    {
+      "name": "default_appears_once",
+      "file": "custom_terms:\n  default:\n    - { value: Alpha Secret, category: CODENAME }\n  default: []\n",
+      "expected": "error"
+    },
+    {
+      "name": "a_named_set_appears_once",
+      "file": "custom_terms:\n  outside:\n    - { value: Alpha, category: CODENAME }\n  outside:\n    - { value: Beta, category: CODENAME }\n",
+      "expected": "error"
+    }
+  ],
+  "term_length_description": "A custom term's length once NFKC-normalised, the form the engine matches (2026-11-29): resolve the file with no environment. expected is \"ok\", or the problem every port gives, word for word, as its own problem (TypeScript may add its \" (line N)\"): a term over 1,024 bytes once NFKC-normalised is refused, in the list form and in a named set, whatever its bytes as written; the hosted gate refuses the same terms (422 invalid_term).",
+  "term_length_cases": [
+    {
+      "name": "plain_text_of_1024_bytes_is_fine",
+      "file": "custom_terms:\n  - { value: Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Fa, category: CODENAME }\n",
+      "expected": "ok"
+    },
+    {
+      "name": "plain_text_of_1025_bytes_is_refused",
+      "file": "custom_terms:\n  - { value: Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Falcon Fal, category: CODENAME }\n",
+      "expected": {
+        "problem": "custom_terms[0].value is over 1,024 bytes once NFKC-normalised (terms are matched in that form)"
+      }
+    },
+    {
+      "name": "a_term_of_1024_bytes_once_normalised_is_fine",
+      "file": "custom_terms:\n  - { value: Nﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺ, category: CODENAME }\n",
+      "expected": "ok"
+    },
+    {
+      "name": "a_term_that_grows_past_1024_bytes_once_normalised_is_refused",
+      "file": "custom_terms:\n  - { value: NNﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺ, category: CODENAME }\n",
+      "expected": {
+        "problem": "custom_terms[0].value is over 1,024 bytes once NFKC-normalised (terms are matched in that form)"
+      }
+    },
+    {
+      "name": "cjk_squares_past_1024_bytes_once_normalised_are_refused",
+      "file": "custom_terms:\n  - { value: ㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖㌖, category: CODENAME }\n",
+      "expected": {
+        "problem": "custom_terms[0].value is over 1,024 bytes once NFKC-normalised (terms are matched in that form)"
+      }
+    },
+    {
+      "name": "in_a_named_set_too",
+      "file": "custom_terms:\n  vendor:\n    - { value: NNﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺ, category: CODENAME }\n",
+      "expected": {
+        "problem": "custom_terms.vendor[0].value is over 1,024 bytes once NFKC-normalised (terms are matched in that form)"
+      }
+    },
+    {
+      "name": "in_a_named_set_the_normalised_length_is_named",
+      "file": "custom_terms:\n  vendor:\n    - { value: ﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺﷺ, category: CODENAME }\n",
+      "expected": {
+        "problem": "custom_terms.vendor[0].value is over 1,024 bytes once NFKC-normalised (terms are matched in that form)"
+      }
+    },
+    {
+      "name": "fullwidth_letters_are_fine",
+      "file": "custom_terms:\n  - { value: Ｆｕｌｌｗｉｄｔｈ Ｃｏｒｐ, category: CODENAME }\n",
+      "expected": "ok"
+    },
+    {
+      "name": "ligatures_are_fine",
+      "file": "custom_terms:\n  - { value: ﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁﬁ, category: CODENAME }\n",
+      "expected": "ok"
+    }
+  ],
+  "judgment_memory_description": "judgment_memory (`docs/aam-plugin.md` §6): resolve the file with no environment. expected is \"error\" (a problem naming the key, never quoting the value) or the four settings: enabled (a YAML boolean; null when unset, each integration's default), dir (an absolute path, a YAML string, no ~), ttl_days (a whole number from 1 to 365, default 30), max_bytes (a whole number from 1048576 to 17179869184, default 268435456). An unknown key under it is a problem. TypeScript and Python parse it the same way before their stores exist.",
+  "judgment_memory_cases": [
+    {
+      "name": "absent_is_the_defaults",
+      "file": "fail_mode: closed\n",
+      "expected": {
+        "enabled": null,
+        "dir": null,
+        "ttl_days": 30,
+        "max_bytes": 268435456
+      }
+    },
+    {
+      "name": "an_empty_mapping_is_the_defaults",
+      "file": "judgment_memory: {}\n",
+      "expected": {
+        "enabled": null,
+        "dir": null,
+        "ttl_days": 30,
+        "max_bytes": 268435456
+      }
+    },
+    {
+      "name": "an_empty_section_is_the_defaults",
+      "file": "judgment_memory:\n",
+      "expected": {
+        "enabled": null,
+        "dir": null,
+        "ttl_days": 30,
+        "max_bytes": 268435456
+      }
+    },
+    {
+      "name": "every_key",
+      "file": "judgment_memory:\n  enabled: false\n  dir: /var/cache/aam\n  ttl_days: 7\n  max_bytes: 1048576\n",
+      "expected": {
+        "enabled": false,
+        "dir": "/var/cache/aam",
+        "ttl_days": 7,
+        "max_bytes": 1048576
+      }
+    },
+    {
+      "name": "enabled_true",
+      "file": "judgment_memory:\n  enabled: true\n",
+      "expected": {
+        "enabled": true,
+        "dir": null,
+        "ttl_days": 30,
+        "max_bytes": 268435456
+      }
+    },
+    {
+      "name": "ttl_days_bounds",
+      "file": "judgment_memory:\n  ttl_days: 365\n",
+      "expected": {
+        "enabled": null,
+        "dir": null,
+        "ttl_days": 365,
+        "max_bytes": 268435456
+      }
+    },
+    {
+      "name": "ttl_days_one",
+      "file": "judgment_memory:\n  ttl_days: 1\n",
+      "expected": {
+        "enabled": null,
+        "dir": null,
+        "ttl_days": 1,
+        "max_bytes": 268435456
+      }
+    },
+    {
+      "name": "max_bytes_largest",
+      "file": "judgment_memory:\n  max_bytes: 17179869184\n",
+      "expected": {
+        "enabled": null,
+        "dir": null,
+        "ttl_days": 30,
+        "max_bytes": 17179869184
+      }
+    },
+    {
+      "name": "dir_quoted",
+      "file": "judgment_memory:\n  dir: \"/var/tmp/aam-cache\"\n",
+      "expected": {
+        "enabled": null,
+        "dir": "/var/tmp/aam-cache",
+        "ttl_days": 30,
+        "max_bytes": 268435456
+      }
+    },
+    {
+      "name": "enabled_quoted",
+      "file": "judgment_memory:\n  enabled: \"true\"\n",
+      "expected": "error"
+    },
+    {
+      "name": "enabled_unquoted_yes",
+      "file": "judgment_memory:\n  enabled: yes\n",
+      "expected": "error"
+    },
+    {
+      "name": "enabled_null",
+      "file": "judgment_memory:\n  enabled: ~\n",
+      "expected": "error"
+    },
+    {
+      "name": "enabled_number",
+      "file": "judgment_memory:\n  enabled: 1\n",
+      "expected": "error"
+    },
+    {
+      "name": "dir_relative",
+      "file": "judgment_memory:\n  dir: cache/aam\n",
+      "expected": "error"
+    },
+    {
+      "name": "dir_tilde",
+      "file": "judgment_memory:\n  dir: ~/cache/aam\n",
+      "expected": "error"
+    },
+    {
+      "name": "dir_null",
+      "file": "judgment_memory:\n  dir: ~\n",
+      "expected": "error"
+    },
+    {
+      "name": "dir_number",
+      "file": "judgment_memory:\n  dir: 12\n",
+      "expected": "error"
+    },
+    {
+      "name": "ttl_days_zero",
+      "file": "judgment_memory:\n  ttl_days: 0\n",
+      "expected": "error"
+    },
+    {
+      "name": "ttl_days_past_a_year",
+      "file": "judgment_memory:\n  ttl_days: 366\n",
+      "expected": "error"
+    },
+    {
+      "name": "ttl_days_negative",
+      "file": "judgment_memory:\n  ttl_days: -1\n",
+      "expected": "error"
+    },
+    {
+      "name": "ttl_days_quoted",
+      "file": "judgment_memory:\n  ttl_days: \"30\"\n",
+      "expected": "error"
+    },
+    {
+      "name": "ttl_days_float",
+      "file": "judgment_memory:\n  ttl_days: 30.0\n",
+      "expected": "error"
+    },
+    {
+      "name": "ttl_days_null",
+      "file": "judgment_memory:\n  ttl_days: ~\n",
+      "expected": "error"
+    },
+    {
+      "name": "max_bytes_below_a_mib",
+      "file": "judgment_memory:\n  max_bytes: 1048575\n",
+      "expected": "error"
+    },
+    {
+      "name": "max_bytes_past_16_gib",
+      "file": "judgment_memory:\n  max_bytes: 17179869185\n",
+      "expected": "error"
+    },
+    {
+      "name": "max_bytes_with_a_unit",
+      "file": "judgment_memory:\n  max_bytes: 256MiB\n",
+      "expected": "error"
+    },
+    {
+      "name": "an_unknown_key",
+      "file": "judgment_memory:\n  ttl: 30\n",
+      "expected": "error"
+    },
+    {
+      "name": "not_a_mapping",
+      "file": "judgment_memory: true\n",
+      "expected": "error"
+    },
+    {
+      "name": "a_key_appears_once",
+      "file": "judgment_memory:\n  ttl_days: 3\n  ttl_days: 4\n",
+      "expected": "error"
+    }
+  ],
+  "activity_description": "activity (activity.json: what quis counts about its own work, on this machine only): resolve the file with no environment. expected is \"error\" or its one setting, local (a YAML boolean, true when unset).",
+  "activity_cases": [
+    {
+      "name": "absent_is_on",
+      "file": "fail_mode: closed\n",
+      "expected": {
+        "local": true
+      }
+    },
+    {
+      "name": "an_empty_mapping_is_on",
+      "file": "activity: {}\n",
+      "expected": {
+        "local": true
+      }
+    },
+    {
+      "name": "an_empty_section_is_on",
+      "file": "activity:\n",
+      "expected": {
+        "local": true
+      }
+    },
+    {
+      "name": "off",
+      "file": "activity:\n  local: false\n",
+      "expected": {
+        "local": false
+      }
+    },
+    {
+      "name": "on",
+      "file": "activity:\n  local: true\n",
+      "expected": {
+        "local": true
+      }
+    },
+    {
+      "name": "quoted",
+      "file": "activity:\n  local: \"false\"\n",
+      "expected": "error"
+    },
+    {
+      "name": "unquoted_no",
+      "file": "activity:\n  local: no\n",
+      "expected": "error"
+    },
+    {
+      "name": "null",
+      "file": "activity:\n  local: ~\n",
+      "expected": "error"
+    },
+    {
+      "name": "number",
+      "file": "activity:\n  local: 0\n",
+      "expected": "error"
+    },
+    {
+      "name": "an_unknown_key",
+      "file": "activity:\n  locale: false\n",
+      "expected": "error"
+    },
+    {
+      "name": "not_a_mapping",
+      "file": "activity: false\n",
+      "expected": "error"
+    },
+    {
+      "name": "a_key_appears_once",
+      "file": "activity:\n  local: false\n  local: true\n",
+      "expected": "error"
+    }
+  ],
+  "egress_guard_description": "egress_guard (docs/aam-plugin.md §7: asking before a real SECRET that AAM would put into a tool call can leave this computer): resolve the file with no environment. expected is ask, deny or off, or \"error\": exactly one problem, which names egress_guard and never quotes the value (a repeated key and a mapping may be worded as for any key: quis gives their place only).",
+  "egress_guard_cases": [
+    {
+      "name": "absent_is_ask",
+      "file": "fail_mode: closed\n",
+      "expected": "ask"
+    },
+    {
+      "name": "ask",
+      "file": "egress_guard: ask\n",
+      "expected": "ask"
+    },
+    {
+      "name": "deny",
+      "file": "egress_guard: deny\n",
+      "expected": "deny"
+    },
+    {
+      "name": "off_unquoted",
+      "file": "egress_guard: off\n",
+      "expected": "off"
+    },
+    {
+      "name": "off_quoted",
+      "file": "egress_guard: \"off\"\n",
+      "expected": "off"
+    },
+    {
+      "name": "case_is_an_error",
+      "file": "egress_guard: Off\n",
+      "expected": "error"
+    },
+    {
+      "name": "space_is_an_error",
+      "file": "egress_guard: \" ask\"\n",
+      "expected": "error"
+    },
+    {
+      "name": "another_word_is_an_error",
+      "file": "egress_guard: CANARY-allow\n",
+      "expected": "error"
+    },
+    {
+      "name": "empty_string_is_an_error",
+      "file": "egress_guard: \"\"\n",
+      "expected": "error"
+    },
+    {
+      "name": "no_value_is_an_error",
+      "file": "egress_guard:\n",
+      "expected": "error"
+    },
+    {
+      "name": "false_is_an_error",
+      "file": "egress_guard: false\n",
+      "expected": "error"
+    },
+    {
+      "name": "a_mapping_is_an_error",
+      "file": "egress_guard: { mode: ask }\n",
+      "expected": "error"
+    },
+    {
+      "name": "a_key_appears_once",
+      "file": "egress_guard: ask\negress_guard: off\n",
+      "expected": "error"
+    }
+  ]
+}

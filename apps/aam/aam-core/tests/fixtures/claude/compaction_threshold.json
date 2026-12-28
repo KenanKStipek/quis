@@ -1,0 +1,36 @@
+{
+  "source": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold",
+  "read": "2026-10-07",
+  "note": "Our own minimal example of the shape the source documents; no text is copied from it.",
+  "shape": "An API-written compaction block (no signature) with cache_control, followed by the reply text",
+  "request": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Plan the database migration."
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "compaction",
+            "content": "Summary: three migration steps agreed.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Step one is the schema change."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "And step two?"
+      }
+    ]
+  }
+}

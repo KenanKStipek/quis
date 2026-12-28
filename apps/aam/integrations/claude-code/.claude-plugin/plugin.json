@@ -1,0 +1,39 @@
+{
+  "name": "quis",
+  "version": "0.3.0",
+  "description": "Checks what Claude Code sends its model, on your computer: API keys and personal data become placeholders and come back in what Claude runs and writes, known attack phrases are removed from what it reads, and quis asks before a command sends a password or key away. It needs quis on the same computer",
+  "author": {
+    "name": "Archangel Michael",
+    "url": "https://archangelmichael.app"
+  },
+  "homepage": "https://archangelmichael.app",
+  "license": "Apache-2.0",
+  "keywords": ["security", "privacy", "prompt-injection", "secrets"],
+  "types": "./types/quis.d.ts",
+  "userConfig": {
+    "require_routing": {
+      "type": "boolean",
+      "title": "Send only through quis",
+      "description": "Block every prompt while Claude Code is not sent through quis (/quis:setup).",
+      "default": false
+    },
+    "on_sensitive": {
+      "type": "string",
+      "title": "Prompts with secrets or personal data",
+      "description": "Where quis can't replace them (an older Claude Code, or the option mod off): block (the default) stops such a prompt and says what it holds, in counts; warn sends it as typed with a message. Prompts with attack phrases are always blocked.",
+      "default": "block"
+    },
+    "egress_guard": {
+      "type": "string",
+      "title": "Secrets in outgoing tool calls",
+      "description": "When a shell command (Bash, PowerShell, Monitor), WebFetch, WebSearch or an MCP tool call carries a secret, or a shell command would send a file with one: ask (the default) asks you first, deny refuses the call, off does nothing.",
+      "default": "ask"
+    },
+    "mod": {
+      "type": "string",
+      "title": "Check in this session",
+      "description": "on (the default): quis checks what you type and what Claude Code reads and runs, and blocks prompts while it can't (quis is missing or has stopped). off: it checks none of that, and a session that isn't sent through quis is NOT protected. Needs Claude Code 2.1.287 or later.",
+      "default": "on"
+    }
+  }
+}

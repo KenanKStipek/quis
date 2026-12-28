@@ -1,0 +1,94 @@
+{
+  "description": "The names setting (docs/aam-plugin.md §7: personal names, an experimental opt-in, off by default). For each case, judge raw with the implementation's real engine under policy, with names on or off as given: the action, output_prompt and map (placeholder -> original, {} for none) must be exactly these. Then absorb the judgment into a fresh session (output_prompt is unchanged) and restore reply with the session's reverse map: it must equal expected_reply.",
+  "cases": [
+    {
+      "name": "names_off_a_name_passes_as_typed",
+      "names": false,
+      "policy": "aam.user",
+      "raw": "Can you email Jennifer about the launch?",
+      "action": "allow",
+      "output_prompt": "Can you email Jennifer about the launch?",
+      "map": {},
+      "reply": "I emailed Jennifer.",
+      "expected_reply": "I emailed Jennifer."
+    },
+    {
+      "name": "names_off_other_values_are_still_obfuscated",
+      "names": false,
+      "policy": "aam.user",
+      "raw": "Mail Jennifer Kowalski at jane@example.com today.",
+      "action": "obfuscate",
+      "output_prompt": "Mail Jennifer Kowalski at EMAIL_1 today.",
+      "map": {
+        "EMAIL_1": "jane@example.com"
+      },
+      "reply": "Sent to EMAIL_1 for Jennifer Kowalski.",
+      "expected_reply": "Sent to jane@example.com for Jennifer Kowalski."
+    },
+    {
+      "name": "names_on_a_name_becomes_a_placeholder",
+      "names": true,
+      "policy": "aam.user",
+      "raw": "Can you email Jennifer about the launch?",
+      "action": "obfuscate",
+      "output_prompt": "Can you email PERSON_1 about the launch?",
+      "map": {
+        "PERSON_1": "Jennifer"
+      },
+      "reply": "Drafted a note to PERSON_1.",
+      "expected_reply": "Drafted a note to Jennifer."
+    },
+    {
+      "name": "names_on_document_policy",
+      "names": true,
+      "policy": "aam.document",
+      "raw": "Can you email Jennifer about the launch?",
+      "action": "obfuscate",
+      "output_prompt": "Can you email PERSON_1 about the launch?",
+      "map": {
+        "PERSON_1": "Jennifer"
+      },
+      "reply": "PERSON_1's launch",
+      "expected_reply": "Jennifer's launch"
+    },
+    {
+      "name": "names_on_full_name_and_email",
+      "names": true,
+      "policy": "aam.user",
+      "raw": "Mail Jennifer Kowalski at jane@example.com today.",
+      "action": "obfuscate",
+      "output_prompt": "Mail PERSON_1 PERSON_2 at EMAIL_1 today.",
+      "map": {
+        "PERSON_1": "Jennifer",
+        "PERSON_2": "Kowalski",
+        "EMAIL_1": "jane@example.com"
+      },
+      "reply": "To: PERSON_1 PERSON_2 <EMAIL_1>",
+      "expected_reply": "To: Jennifer Kowalski <jane@example.com>"
+    },
+    {
+      "name": "names_on_an_accented_name_is_its_own_word",
+      "names": true,
+      "policy": "aam.user",
+      "raw": "Bonjour René, Renée a appelé hier soir.",
+      "action": "obfuscate",
+      "output_prompt": "Bonjour PERSON_1, Renée a appelé hier soir.",
+      "map": {
+        "PERSON_1": "René"
+      },
+      "reply": "PERSON_1, pas PERSON_1e.",
+      "expected_reply": "René, pas PERSON_1e."
+    },
+    {
+      "name": "names_on_an_everyday_word_at_a_sentence_start_is_left_alone",
+      "names": true,
+      "policy": "aam.user",
+      "raw": "Frank feedback is welcome.",
+      "action": "allow",
+      "output_prompt": "Frank feedback is welcome.",
+      "map": {},
+      "reply": "Frank feedback, noted.",
+      "expected_reply": "Frank feedback, noted."
+    }
+  ]
+}

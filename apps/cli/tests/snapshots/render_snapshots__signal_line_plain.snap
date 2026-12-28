@@ -1,0 +1,5 @@
+---
+source: tests/render_snapshots.rs
+expression: "render::signal_stream_line(Style::PLAIN, &s)"
+---
+* pattern.instruction_override  0.80  [3, 9]

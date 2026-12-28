@@ -1,0 +1,27 @@
+{
+  "action": "obfuscate",
+  "circuit": null,
+  "engine_version": "gate-core/0.3.0",
+  "judging_version": "jv1-0000000000000000000000000000000000000000000000000000000000000000",
+  "latency_ms": 0.0,
+  "obfuscation_map": {
+    "EMAIL_1": "ｊａｎｅ.canary@example.com"
+  },
+  "output_prompt": "x² ﬁle 👩‍🔬 — mail EMAIL_1",
+  "policy_id": "aam.user",
+  "policy_version": "2",
+  "risk_score": 0.0,
+  "rule_pack": null,
+  "signals": [
+    {
+      "category": "sensitive",
+      "name": "sensitive.email",
+      "score": 0.0,
+      "span": [
+        31,
+        62
+      ]
+    }
+  ],
+  "terms_version": 0
+}

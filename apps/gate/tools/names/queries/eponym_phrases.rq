@@ -1,0 +1,17 @@
+# Entity phrases (second look, names v1): the labels and aliases in {LANG} of well-known items (at least
+# {MIN_SITELINKS} sitelinks) named after a human (P138 → an instance of Q5): eponymous methods, laws,
+# theorems, tests, institutions, prizes, places. phrases.py filters and ranks them with entity_phrases.
+# Items that are humans (Q5) or Wikimedia-internal pages are excluded (second-look review B2).
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT DISTINCT ?item ?sl ?l ?t WHERE {
+  ?item wdt:P138 ?eponym . ?eponym wdt:P31 wd:Q5 .
+  ?item wikibase:sitelinks ?sl . FILTER(xsd:integer(?sl) >= {MIN_SITELINKS})
+  FILTER NOT EXISTS { ?item wdt:P31 wd:Q5 }
+  FILTER NOT EXISTS { ?item wdt:P31 ?page . VALUES ?page { wd:Q4167410 wd:Q11266439 wd:Q4167836 wd:Q13406463 wd:Q17442446 } }
+  { ?item @{LANG}@rdfs:label ?l BIND("label" AS ?t) } UNION { ?item @{LANG}@skos:altLabel ?l BIND("alias" AS ?t) }
+}

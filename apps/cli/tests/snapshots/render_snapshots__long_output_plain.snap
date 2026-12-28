@@ -1,0 +1,18 @@
+---
+source: tests/render_snapshots.rs
+expression: "render::verdict_frame(Style::PLAIN, &long_output())"
+---
++----------------------------------------------------------------------+
+| ARCHANGEL MICHAEL                                           * PASSED |
++----------------------------------------------------------------------+
+| risk 0.00  |  policy default v1  |  1.4 ms                           |
++----------------------------------------------------------------------+
+| what is sent                                                         |
+|   The quick brown fox jumps over the lazy dog. The quick brown fox   |
+|   jumps over the lazy dog. The quick brown fox jumps over the lazy   |
+|   dog. The quick brown fox jumps over the lazy dog. The quick brown  |
+|   fox jumps over the lazy dog. The quick brown fox jumps over the    |
+|   lazy dog.                                                          |
+|   Averyveryveryveryveryveryveryveryveryveryveryveryveryveryveryveryl |
+|   ongunbrokenwordthatmustbesplit.                                    |
++----------------------------------------------------------------------+

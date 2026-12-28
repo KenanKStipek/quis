@@ -1,0 +1,250 @@
+: The event sequence of a gpt-5.6-sol reply as ChatGPT's Codex backend streamed it (codex-cli
+: 0.148.0-alpha.21, 2026-11-14; recorded structure only: event types, their order and counts,
+: and the custom_tool_call's keys). Every string is ours and synthetic. The backend sends this
+: stream with no Content-Type header. 12 text deltas, then 57 custom_tool_call_input deltas
+: with SECRET_1 split across several of them, input.done, output_item.done, response.metadata
+: and completed. Made by a script from these rules; the call has no namespace.
+
+event: response.created
+data: {"type":"response.created","response":{"id":"resp_synthetic_1","object":"response","created_at":1763000000,"status":"in_progress","model":"gpt-5.6-sol","output":[]},"sequence_number":0}
+
+event: response.in_progress
+data: {"type":"response.in_progress","response":{"id":"resp_synthetic_1","object":"response","created_at":1763000000,"status":"in_progress","model":"gpt-5.6-sol","output":[]},"sequence_number":1}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","output_index":0,"item":{"type":"message","id":"msg_synthetic_1","role":"assistant","status":"in_progress","phase":"commentary","content":[]},"sequence_number":2}
+
+event: response.content_part.added
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.content_part.added","part":{"type":"output_text","text":"","annotations":[]},"sequence_number":3}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"I'll","sequence_number":4}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":" wri","sequence_number":5}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"te t","sequence_number":6}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"hat ","sequence_number":7}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"key ","sequence_number":8}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"int","sequence_number":9}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"o k","sequence_number":10}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"ey-","sequence_number":11}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"out","sequence_number":12}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":".tx","sequence_number":13}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"t n","sequence_number":14}
+
+event: response.output_text.delta
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.delta","delta":"ow.","sequence_number":15}
+
+event: response.output_text.done
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.output_text.done","text":"I'll write that key into key-out.txt now.","sequence_number":16}
+
+event: response.content_part.done
+data: {"item_id":"msg_synthetic_1","output_index":0,"content_index":0,"type":"response.content_part.done","part":{"type":"output_text","text":"I'll write that key into key-out.txt now.","annotations":[]},"sequence_number":17}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","output_index":0,"item":{"type":"message","id":"msg_synthetic_1","role":"assistant","status":"completed","phase":"commentary","content":[{"type":"output_text","text":"I'll write that key into key-out.txt now.","annotations":[]}]},"sequence_number":18}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","output_index":1,"item":{"type":"custom_tool_call","id":"ctc_synthetic_1","status":"in_progress","call_id":"call_synthetic_1","name":"exec","input":"","metadata":{},"internal_chat_message_metadata_passthrough":{}},"sequence_number":19}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"co","sequence_number":20}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ns","sequence_number":21}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"t ","sequence_number":22}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"r ","sequence_number":23}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"= ","sequence_number":24}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"aw","sequence_number":25}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ai","sequence_number":26}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"t ","sequence_number":27}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"to","sequence_number":28}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ol","sequence_number":29}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"s.","sequence_number":30}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ex","sequence_number":31}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ec","sequence_number":32}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"_c","sequence_number":33}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"om","sequence_number":34}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ma","sequence_number":35}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"nd","sequence_number":36}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"({","sequence_number":37}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"cm","sequence_number":38}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"d:","sequence_number":39}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":" \"","sequence_number":40}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"pr","sequence_number":41}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"in","sequence_number":42}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"tf","sequence_number":43}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":" %","sequence_number":44}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"s ","sequence_number":45}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"'S","sequence_number":46}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"EC","sequence_number":47}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"RE","sequence_number":48}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"T_","sequence_number":49}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"1'","sequence_number":50}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":" >","sequence_number":51}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":" k","sequence_number":52}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ey","sequence_number":53}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"-o","sequence_number":54}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ut","sequence_number":55}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":".t","sequence_number":56}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"xt","sequence_number":57}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"\"}","sequence_number":58}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":");","sequence_number":59}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"\nt","sequence_number":60}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ex","sequence_number":61}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"t(","sequence_number":62}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"r.","sequence_number":63}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ou","sequence_number":64}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"tp","sequence_number":65}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ut","sequence_number":66}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":" ?","sequence_number":67}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"? ","sequence_number":68}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"\"w","sequence_number":69}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"ri","sequence_number":70}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"tt","sequence_number":71}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"e","sequence_number":72}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"n","sequence_number":73}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":"\"","sequence_number":74}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":")","sequence_number":75}
+
+event: response.custom_tool_call_input.delta
+data: {"type":"response.custom_tool_call_input.delta","item_id":"ctc_synthetic_1","output_index":1,"delta":";","sequence_number":76}
+
+event: response.custom_tool_call_input.done
+data: {"type":"response.custom_tool_call_input.done","item_id":"ctc_synthetic_1","output_index":1,"input":"const r = await tools.exec_command({cmd: \"printf %s 'SECRET_1' > key-out.txt\"});\ntext(r.output ?? \"written\");","sequence_number":77}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","output_index":1,"item":{"type":"custom_tool_call","id":"ctc_synthetic_1","status":"completed","call_id":"call_synthetic_1","name":"exec","input":"const r = await tools.exec_command({cmd: \"printf %s 'SECRET_1' > key-out.txt\"});\ntext(r.output ?? \"written\");","metadata":{},"internal_chat_message_metadata_passthrough":{}},"sequence_number":78}
+
+event: response.metadata
+data: {"type":"response.metadata","response_id":"resp_synthetic_1","metadata":{"type":"synthetic"},"sequence_number":79}
+
+event: response.completed
+data: {"type":"response.completed","response":{"id":"resp_synthetic_1","object":"response","created_at":1763000000,"status":"completed","model":"gpt-5.6-sol","output":[{"type":"message","id":"msg_synthetic_1","role":"assistant","status":"completed","phase":"commentary","content":[{"type":"output_text","text":"I'll write that key into key-out.txt now.","annotations":[]}]},{"type":"custom_tool_call","id":"ctc_synthetic_1","status":"completed","call_id":"call_synthetic_1","name":"exec","input":"const r = await tools.exec_command({cmd: \"printf %s 'SECRET_1' > key-out.txt\"});\ntext(r.output ?? \"written\");","metadata":{},"internal_chat_message_metadata_passthrough":{}}],"usage":{"input_tokens":1200,"input_tokens_details":{"cached_tokens":0},"output_tokens":80,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":1280}},"sequence_number":80}
+
