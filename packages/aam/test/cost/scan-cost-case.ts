@@ -14,7 +14,7 @@
 // `a` × n (comparing every key that starts with `a` at every position costs seconds; none occurs).
 
 import { Session } from '../../src/session.js';
-import { cpuMs } from './measure.js';
+import { costOfOneRun } from './measure.js';
 
 type Case = { session: Session; text: string };
 
@@ -48,9 +48,7 @@ function build(spec: string): Case {
 
 function cpuTimed(c: Case): number {
   (globalThis as { gc?: () => void }).gc?.();
-  const started = cpuMs();
-  c.session.forward(c.text);
-  return cpuMs() - started;
+  return costOfOneRun(() => c.session.forward(c.text));
 }
 
 if (process.argv[2] === 'scale') {

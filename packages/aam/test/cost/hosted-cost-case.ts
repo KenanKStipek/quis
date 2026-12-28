@@ -24,7 +24,7 @@ import {
   type LocalJudgment,
 } from '../../src/hosted.js';
 import { parseResult } from '../../src/hosted-http.js';
-import { cpuMs } from './measure.js';
+import { costOfOneRun } from './measure.js';
 
 /** A seeded LCG, as aam-core's `hosted_cost.rs` (the same texts are not needed, only the same shape). */
 function lcg(seed: number): (n: number) => number {
@@ -467,9 +467,7 @@ function timed([local, pieces, probes]: Case): { ms: number; keys: number; outpu
  */
 function cpuTimed([local, pieces, probes]: Case): number {
   (globalThis as { gc?: () => void }).gc?.();
-  const started = cpuMs();
-  merge(local, pieces, probes);
-  return cpuMs() - started;
+  return costOfOneRun(() => merge(local, pieces, probes));
 }
 
 if (process.argv[2] === 'scale') {

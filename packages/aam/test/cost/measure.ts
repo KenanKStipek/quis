@@ -28,6 +28,18 @@ export async function costOf(work: () => unknown): Promise<number> {
  */
 const ENOUGH_MS = 60;
 
+/** The processor time of one run of `work`, in ms: work that can be done again as it is, and doesn't wait for anything. */
+export function costOfOneRun(work: () => unknown): number {
+  const started = cpuMs();
+  let [spent, runs] = [0, 0];
+  do {
+    work();
+    runs++;
+    spent = cpuMs() - started;
+  } while (spent < ENOUGH_MS && runs < 5000);
+  return spent / runs;
+}
+
 /** The processor time of one run of the work that `make` prepares for `size`, in ms. */
 async function costOfOne(
   make: (size: number) => (() => unknown) | Promise<() => unknown>,

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { growth } from './cost/measure.js';
+import { costOfOneRun, growth } from './cost/measure.js';
 
 /** A thread's clock as Linux keeps it: it goes by the tick, and what ends before the next one took no time at all. */
 function byTheTick(tickMs: number) {
@@ -25,4 +25,17 @@ describe('how the work grows with the text', () => {
     expect(linear).toBeLessThan(50);
     expect(await growth(80, sizes, (n) => () => spend(n * n * 2e-7))).toBeGreaterThan(160);
   });
+
+  // The same day, `scan-cost-case.ts`: two of five short runs "took 0", and the long one 1,697 times as long.
+  it.each([1, 4, 10])(
+    'one run of short work takes its time on a clock that goes by %s ms',
+    (tick) => {
+      const spend = byTheTick(tick);
+      for (const ms of [0.05, 0.6, 2.5, 90]) {
+        const measured = costOfOneRun(() => spend(ms));
+        expect(measured / ms, `${ms} ms`).toBeGreaterThan(0.75);
+        expect(measured / ms, `${ms} ms`).toBeLessThan(1.25);
+      }
+    },
+  );
 });
